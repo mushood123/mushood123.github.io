@@ -486,12 +486,24 @@ chatFab.addEventListener("click", toggleChat);
 chatCloseBtn.addEventListener("click", toggleChat);
 
 // Escape closes the panel, the way every other dialog on the web does, unless
-// something above it (the category dropdown) already used the key
+// something above it (the category dropdown) already used the key. The panel is
+// not modal, so it only answers to Esc while focus is in it, on its button, or
+// nowhere (<body>); in the contact form or the nav, Esc is not meant for it and
+// closing would also yank focus out of the field the visitor is typing in.
 document.addEventListener("keydown", function (event) {
   if (
-    event.key === "Escape" &&
-    !event.defaultPrevented &&
-    chatContainer.classList.contains("active")
+    event.key !== "Escape" ||
+    event.defaultPrevented ||
+    !chatContainer.classList.contains("active")
+  ) {
+    return;
+  }
+
+  const active = document.activeElement;
+  if (
+    chatContainer.contains(active) ||
+    active === chatFab ||
+    active === document.body
   ) {
     toggleChat();
   }
