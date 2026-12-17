@@ -619,5 +619,16 @@ chatForm.addEventListener("submit", async function (e) {
 
   // re-enable input
   setChatPending(false);
-  chatInput.focus();
+
+  // Hand focus back to the input only if it is still in the chat (or nowhere,
+  // on <body>) and the panel is open. A visitor who moved on while waiting, to
+  // the contact form or the nav, keeps their place and their typing; the reply
+  // is announced through the live region either way.
+  const active = document.activeElement;
+  if (
+    chatContainer.classList.contains("active") &&
+    (chatContainer.contains(active) || active === document.body)
+  ) {
+    chatInput.focus();
+  }
 });
