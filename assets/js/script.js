@@ -373,7 +373,9 @@ function toggleChat() {
   );
 
   if (isOpen) {
-    chatInput.focus();
+    // .chat-container.active flips visibility immediately (see the CSS), so the
+    // input is focusable right now. preventScroll: the panel is fixed.
+    chatInput.focus({ preventScroll: true });
   } else {
     // hand focus back to the trigger rather than dropping it on <body>
     chatFab.focus();
