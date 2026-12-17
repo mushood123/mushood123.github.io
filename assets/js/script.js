@@ -90,10 +90,20 @@ const elementToggleFunc = function (elem) {
 // sidebar variables
 const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+const sidebarBtnLabel = document.querySelector("[data-sidebar-btn-label]");
 
 // sidebar toggle functionality for mobile
 sidebarBtn.addEventListener("click", function () {
   elementToggleFunc(sidebar);
+
+  // read the state back from the class, which is the single source of truth.
+  // The visible text only shows from 580px up; below that the aria-label is the
+  // button's only name, so both are kept in step.
+  const isExpanded = sidebar.classList.contains("active");
+  const label = isExpanded ? "Hide Contacts" : "Show Contacts";
+  sidebarBtn.setAttribute("aria-expanded", String(isExpanded));
+  sidebarBtn.setAttribute("aria-label", label);
+  sidebarBtnLabel.textContent = label;
 });
 
 // custom select variables
@@ -102,19 +112,66 @@ const selectItems = document.querySelectorAll("[data-select-item]");
 const selectValue = document.querySelector("[data-selecct-value]");
 const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
+const selectBox = select.closest(".filter-select-box");
+
+// the .active class drives the list's visibility, aria-expanded mirrors it
+const setSelectOpen = function (isOpen) {
+  select.classList.toggle("active", isOpen);
+  select.setAttribute("aria-expanded", String(isOpen));
+};
+
 select.addEventListener("click", function () {
-  elementToggleFunc(this);
+  setSelectOpen(!select.classList.contains("active"));
 });
 
 // add event in all select items
 for (let i = 0; i < selectItems.length; i++) {
   selectItems[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
+    setSelectOpen(false);
+    // the item is hidden along with the list, so hand focus back to the trigger
+    select.focus();
+    setCategory(this.innerText);
   });
 }
+
+// Esc closes an open list, unless focus is somewhere else that owns Esc (the
+// chat panel). Focus on <body> counts as ours: a mouse click on a button does
+// not focus it in Safari.
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || !select.classList.contains("active")) return;
+
+  const active = document.activeElement;
+  if (selectBox.contains(active) || active === document.body) {
+    // mark the key as handled so the chat panel's Esc handler leaves it alone:
+    // one Esc closes one layer
+    event.preventDefault();
+    setSelectOpen(false);
+    select.focus();
+  }
+});
+
+// Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
+// left open with no key that dismisses it. relatedTarget is the element gaining
+// focus: null for a click on the list's padding, or in Safari, where a mouse
+// click doesn't focus a button, so those never count as leaving.
+selectBox.addEventListener("focusout", function (event) {
+  if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
+    setSelectOpen(false);
+  }
+});
+
+// Back/Forward changes the section without a click, so close the list there too
+window.addEventListener("hashchange", function () {
+  setSelectOpen(false);
+});
+
+// a click anywhere outside the dropdown closes it; focus stays where the
+// visitor clicked
+document.addEventListener("click", function (event) {
+  if (!selectBox.contains(event.target)) {
+    setSelectOpen(false);
+  }
+});
 
 // filter variables
 const filterItems = document.querySelectorAll("[data-filter-item]");
@@ -131,18 +188,28 @@ const filterFunc = function (selectedValue) {
   }
 };
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
+// The selected category is one piece of state shown by two controls (the button
+// bar from 768px up, the dropdown below), and only one of them is visible at a
+// time. Every selection goes through here so both always say the same thing.
+const setCategory = function (category) {
+  const selectedValue = category.trim().toLowerCase();
 
+  filterFunc(selectedValue);
+
+  for (let i = 0; i < filterBtn.length; i++) {
+    const isSelected =
+      filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
+    filterBtn[i].classList.toggle("active", isSelected);
+    filterBtn[i].setAttribute("aria-pressed", String(isSelected));
+  }
+
+  selectValue.innerText = category.trim();
+};
+
+// add event in all filter button items for large screen
 for (let i = 0; i < filterBtn.length; i++) {
   filterBtn[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
+    setCategory(this.innerText);
   });
 }
 
@@ -155,15 +222,32 @@ const formStatus = document.querySelector("[data-form-status]");
 
 const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
 
+// `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
+// A custom validity error counts for checkValidity() (button stays disabled)
+// and for :user-invalid (the field shows the error style after interaction).
+// Empty values are left to `required`; email fields are already stripped.
+const checkBlankInput = function (input) {
+  const isBlank = input.value !== "" && input.value.trim() === "";
+  input.setCustomValidity(isBlank ? "This field can't be blank." : "");
+};
+
+// True while a submission is in flight. The button stays disabled for that
+// whole time, whatever the visitor types, so a second request can't be sent.
+let isFormSending = false;
+
+// The button is enabled only for a valid form and never mid-send. Every change
+// to either goes through here so the two can't disagree.
+const syncFormBtn = function () {
+  formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
+};
+
 // add event to all form input field
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
+    checkBlankInput(this);
+
     // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
+    syncFormBtn();
   });
 }
 
@@ -175,16 +259,41 @@ const setFormStatus = function (message, state) {
   }
 };
 
+// Disabling the focused submit button (and resetting the form) drops focus on
+// <body>, so keyboard and screen-reader users lose their place. Put it back on
+// the given element, unless the visitor has already moved focus somewhere else
+// while the request was in flight.
+const restoreFocus = function (target) {
+  const active = document.activeElement;
+  if (active === document.body || active === formBtn) {
+    target.focus();
+  }
+};
+
 // submit over fetch so the page never navigates away from the answer
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
+
+  // one request at a time (Enter in a field can still submit mid-send)
+  if (isFormSending) return;
+
+  for (let i = 0; i < formInputs.length; i++) {
+    checkBlankInput(formInputs[i]);
+  }
 
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
   }
 
-  formBtn.setAttribute("disabled", "");
+  // send the text the visitor meant, without stray leading/trailing spaces
+  const formData = new FormData(form);
+  for (let i = 0; i < formInputs.length; i++) {
+    formData.set(formInputs[i].name, formInputs[i].value.trim());
+  }
+
+  isFormSending = true;
+  syncFormBtn();
   formBtnLabel.textContent = "Sending";
   setFormStatus("");
 
@@ -192,7 +301,7 @@ form.addEventListener("submit", async function (event) {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { Accept: "application/json" },
-      body: new FormData(form),
+      body: formData,
     });
 
     if (!response.ok) {
@@ -200,17 +309,28 @@ form.addEventListener("submit", async function (event) {
     }
 
     form.reset();
+    // reset empties the fields but not a custom error set while sending
+    for (let i = 0; i < formInputs.length; i++) {
+      checkBlankInput(formInputs[i]);
+    }
+    isFormSending = false;
+    syncFormBtn();
     setFormStatus(
       "Message sent. I'll reply within a couple of days.",
       "is-success",
     );
+    // the button is disabled again (empty form), so the message takes focus
+    restoreFocus(formStatus);
   } catch (error) {
     console.error("Contact form error:", error);
-    formBtn.removeAttribute("disabled");
+    isFormSending = false;
+    syncFormBtn();
     setFormStatus(
       "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
       "is-error",
     );
+    // the button is live again for a retry
+    restoreFocus(formBtn);
   } finally {
     formBtnLabel.textContent = "Send message";
   }
@@ -220,6 +340,9 @@ form.addEventListener("submit", async function (event) {
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 const navbar = document.querySelector("[data-navbar]");
+
+// the About page is the default and keeps the plain title
+const baseTitle = document.title;
 
 // Publish the nav bar's real height so the chat button and the page's bottom
 // margin can clear it. The bar rewraps on narrow screens and its type scale
@@ -269,19 +392,39 @@ const showPage = function (name) {
   }
 
   for (let i = 0; i < navigationLinks.length; i++) {
-    navigationLinks[i].classList.toggle(
-      "active",
-      navigationLinks[i].dataset.navLink === name,
-    );
+    const isCurrent = navigationLinks[i].dataset.navLink === name;
+    navigationLinks[i].classList.toggle("active", isCurrent);
+
+    // expose the current tab to assistive technology, and put the section in
+    // the title so a switch is perceivable without sight
+    if (isCurrent) {
+      navigationLinks[i].setAttribute("aria-current", "page");
+      document.title =
+        name === "about"
+          ? baseTitle
+          : navigationLinks[i].textContent.trim() + " | " + baseTitle;
+    } else {
+      navigationLinks[i].removeAttribute("aria-current");
+    }
   }
 
   return true;
 };
 
+// A hand-typed or mangled hash like #%E0%A4%A is not valid percent-encoding and
+// makes decodeURIComponent throw; at load that would halt the whole script.
+// Treat it like any other unknown hash: no page name. No hash at all (or a bare
+// "#") is not unknown, it is the default URL, so it maps to About: Back to the
+// entry before the first tab click lands there.
 const pageFromHash = function () {
-  return decodeURIComponent(
-    window.location.hash.replace(/^#/, ""),
-  ).toLowerCase();
+  const raw = window.location.hash.replace(/^#/, "");
+  if (raw === "") return "about";
+
+  try {
+    return decodeURIComponent(raw).toLowerCase();
+  } catch (error) {
+    return "";
+  }
 };
 
 // add event to all nav link
@@ -330,7 +473,9 @@ function toggleChat() {
   );
 
   if (isOpen) {
-    chatInput.focus();
+    // .chat-container.active flips visibility immediately (see the CSS), so the
+    // input is focusable right now. preventScroll: the panel is fixed.
+    chatInput.focus({ preventScroll: true });
   } else {
     // hand focus back to the trigger rather than dropping it on <body>
     chatFab.focus();
@@ -340,9 +485,26 @@ function toggleChat() {
 chatFab.addEventListener("click", toggleChat);
 chatCloseBtn.addEventListener("click", toggleChat);
 
-// Escape closes the panel, the way every other dialog on the web does
+// Escape closes the panel, the way every other dialog on the web does, unless
+// something above it (the category dropdown) already used the key. The panel is
+// not modal, so it only answers to Esc while focus is in it, on its button, or
+// nowhere (<body>); in the contact form or the nav, Esc is not meant for it and
+// closing would also yank focus out of the field the visitor is typing in.
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && chatContainer.classList.contains("active")) {
+  if (
+    event.key !== "Escape" ||
+    event.defaultPrevented ||
+    !chatContainer.classList.contains("active")
+  ) {
+    return;
+  }
+
+  const active = document.activeElement;
+  if (
+    chatContainer.contains(active) ||
+    active === chatFab ||
+    active === document.body
+  ) {
     toggleChat();
   }
 });
@@ -368,8 +530,17 @@ function addTypingIndicator() {
   typingDiv.className = "chat-message bot typing";
   typingDiv.id = "typingIndicator";
 
+  // #chatMessages is a live region, so this text is what a screen reader
+  // announces while the reply is pending; the dots are decoration
+  const typingLabel = document.createElement("p");
+  typingLabel.className = "visually-hidden";
+  typingLabel.textContent = "Assistant is typing";
+  typingDiv.appendChild(typingLabel);
+
   for (let i = 0; i < 3; i++) {
-    typingDiv.appendChild(document.createElement("span"));
+    const dot = document.createElement("span");
+    dot.setAttribute("aria-hidden", "true");
+    typingDiv.appendChild(dot);
   }
 
   chatMessages.appendChild(typingDiv);
@@ -400,6 +571,15 @@ async function sendMessage(message) {
     }
 
     const data = await response.json();
+    // a 200 can still carry nothing usable (empty, null, a number, an object);
+    // only real text is shown, anything else takes the same fallback as a failure
+    if (
+      !data ||
+      typeof data.response !== "string" ||
+      data.response.trim() === ""
+    ) {
+      throw new Error("Chat API returned no reply text");
+    }
     return data.response;
   } catch (error) {
     console.error("Chat API error:", error);
@@ -421,9 +601,23 @@ if (chatSuggestions) {
   }
 }
 
+// True while a reply is pending. The input is readonly and the send button
+// aria-disabled during that time, not disabled: a disabled control can't hold
+// focus, so focus would fall back to <body> and a screen reader would go quiet.
+// Both stay clickable/submittable, so the submit handler checks this flag.
+let isChatPending = false;
+
+const setChatPending = function (pending) {
+  isChatPending = pending;
+  chatInput.readOnly = pending;
+  chatSendBtn.setAttribute("aria-disabled", String(pending));
+};
+
 // handle form submit
 chatForm.addEventListener("submit", async function (e) {
   e.preventDefault();
+
+  if (isChatPending) return;
 
   const message = chatInput.value.trim();
   if (!message) return;
@@ -433,9 +627,10 @@ chatForm.addEventListener("submit", async function (e) {
     chatSuggestions.remove();
   }
 
-  // disable input while processing
-  chatInput.disabled = true;
-  chatSendBtn.disabled = true;
+  // block sending while processing, but keep focus inside the form. A clicked
+  // suggestion was just removed, which also leaves focus on <body>.
+  setChatPending(true);
+  chatInput.focus();
 
   // add user message
   addMessage(message, true);
@@ -452,7 +647,29 @@ chatForm.addEventListener("submit", async function (e) {
   addMessage(response);
 
   // re-enable input
-  chatInput.disabled = false;
-  chatSendBtn.disabled = false;
-  chatInput.focus();
+  setChatPending(false);
+
+  // Hand focus back to the input only if it is still in the chat (or nowhere,
+  // on <body>) and the panel is open. A visitor who moved on while waiting, to
+  // the contact form or the nav, keeps their place and their typing; the reply
+  // is announced through the live region either way.
+  const active = document.activeElement;
+  if (
+    chatContainer.classList.contains("active") &&
+    (chatContainer.contains(active) || active === document.body)
+  ) {
+    chatInput.focus();
+  } else {
+    // WebKit keeps the text caret parked beside the readonly input while focus
+    // is on a button, and typing lands in the input once it turns editable
+    // again. Drop that caret, but not a highlight the visitor made elsewhere.
+    const selection = window.getSelection();
+    if (
+      selection.isCollapsed &&
+      selection.anchorNode &&
+      chatForm.contains(selection.anchorNode)
+    ) {
+      selection.removeAllRanges();
+    }
+  }
 });

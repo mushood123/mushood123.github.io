@@ -670,14 +670,20 @@
             <p class="title">Software Engineer</p>
           </div>
 
-          <button class="info_more-btn" data-sidebar-btn aria-label="Show Contacts">
-            <span>Show Contacts</span>
+          <button
+            class="info_more-btn"
+            data-sidebar-btn
+            aria-label="Show Contacts"
+            aria-expanded="false"
+            aria-controls="sidebarContacts"
+          >
+            <span data-sidebar-btn-label>Show Contacts</span>
 
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
           </button>
         </div>
 
-        <div class="sidebar-info_more">
+        <div class="sidebar-info_more" id="sidebarContacts">
           <div class="separator"></div>
 
           <ul class="contacts-list">
@@ -692,7 +698,7 @@
                 <a
                   href="mailto:khawaja.muhammad.mushood@gmail.com"
                   class="contact-link"
-                  >khawaja.muhammad.mushood@gmail.com</a
+                  >khawaja.<wbr />muhammad.<wbr />mushood<wbr />@gmail.com</a
                 >
               </div>
             </li>
@@ -790,7 +796,7 @@
         <nav class="navbar" data-navbar>
           <ul class="navbar-list">
             <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link="about">About</button>
+              <button class="navbar-link active" data-nav-link="about" aria-current="page">About</button>
             </li>
 
             <li class="navbar-item">
@@ -1805,26 +1811,31 @@
           <section class="projects">
             <ul class="filter-list">
               <li class="filter-item">
-                <button class="active" data-filter-btn>All</button>
+                <button class="active" data-filter-btn aria-pressed="true">All</button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Web design</button>
+                <button data-filter-btn aria-pressed="false">Web design</button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Applications</button>
+                <button data-filter-btn aria-pressed="false">Applications</button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Web development</button>
+                <button data-filter-btn aria-pressed="false">Web development</button>
               </li>
             </ul>
 
             <div class="filter-select-box">
-              <button class="filter-select" data-select>
+              <button
+                class="filter-select"
+                data-select
+                aria-expanded="false"
+                aria-controls="selectList"
+              >
                 <div class="select-value" data-selecct-value>
-                  Select category
+                  All
                 </div>
 
                 <div class="select-icon">
@@ -1832,7 +1843,7 @@
                 </div>
               </button>
 
-              <ul class="select-list">
+              <ul class="select-list" id="selectList">
                 <li class="select-item">
                   <button data-select-item>All</button>
                 </li>
@@ -2480,7 +2491,7 @@
                   <div>
                     <p class="contact-title">Email</p>
                     <span class="contact-direct-value"
-                      >khawaja.muhammad.mushood@gmail.com</span
+                      >khawaja.<wbr />muhammad.<wbr />mushood<wbr />@gmail.com</span
                     >
                   </div>
                 </a>
@@ -2591,7 +2602,7 @@
               ></textarea>
 
               <div class="form-footer">
-                <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+                <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
 
                 <button class="form-btn" type="submit" disabled data-form-btn>
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper-plane"></use></svg>
@@ -2643,7 +2654,12 @@
         </button>
       </div>
 
-      <div class="chat-messages" id="chatMessages">
+      <div
+        class="chat-messages"
+        id="chatMessages"
+        role="log"
+        aria-label="Chat messages"
+      >
         <div class="chat-message bot">
           <p>
             I answer questions about Mushood's work — the stack he uses, what he

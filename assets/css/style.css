@@ -27,6 +27,9 @@
   --color-surface-muted: hsl(36, 4%, 17%);
   --color-border: hsl(36, 5%, 20%);
   --color-border-strong: hsl(38, 7%, 27%);
+  /* Form-control outline (WCAG 1.4.11, 3:1): 3.25:1 or better on every
+     surface a field sits on. --color-border is decorative and far too faint. */
+  --color-border-input: hsl(36, 6%, 44%);
   --color-border-strong-transparent: hsla(38, 7%, 27%, 0);
   --color-text-primary: hsl(40, 12%, 97%);
   --color-text-secondary: hsl(38, 8%, 82%);
@@ -50,6 +53,10 @@
   /* accent — `ink` is for text/borders, the gold swatches are for fills.
      In dark they are the same colour; in light they must diverge. */
   --color-accent-ink: hsl(45, 100%, 72%);
+
+  /* error text — the red --bittersweet-shimmer is only 3.4:1 on the dark card
+     (fine for the field border, which needs 3:1, not for 15px text). */
+  --color-error-ink: hsl(0, 78%, 70%);
 
   /* gradient */
 
@@ -173,6 +180,7 @@
   --color-surface-muted: hsl(40, 20%, 93%);
   --color-border: hsl(38, 18%, 87%);
   --color-border-strong: hsl(38, 24%, 85%);
+  --color-border-input: hsl(32, 8%, 52%);
   --color-border-strong-transparent: hsla(38, 24%, 85%, 0);
   --color-text-primary: hsl(30, 14%, 12%);
   --color-text-secondary: hsl(30, 9%, 30%);
@@ -195,6 +203,7 @@
   --color-gradient-jet-end: hsla(38, 40%, 97%, 0);
   --color-select-hover-bg: hsl(40, 24%, 94%);
   --color-accent-ink: hsl(30, 88%, 35%);
+  --color-error-ink: var(--bittersweet-shimmer);
   --orange-yellow-crayola: hsl(42, 98%, 58%);
   --vegas-gold: hsl(38, 92%, 50%);
   --text-gradient-yellow: linear-gradient(
@@ -472,15 +481,37 @@ main {
   #SIDEBAR
 \*-----------------------------------*/
 
+/* The collapsed height is the portrait's height (80px wide, 300x412 image, so
+   about 110px) plus the 15px padding and 1px border on each side. It was 112px
+   when the avatar was square, which cut the portrait's bottom off. */
 .sidebar {
   margin-bottom: 15px;
-  max-height: 112px;
+  max-height: 142px;
   overflow: hidden;
   transition: var(--transition-2);
 }
 
+/* max-height only drives the open/close animation, so it is a ceiling, not a
+   size: keep it well above the tallest expanded content (about 635px, 580-767px
+   wide) so wrapped text or an extra contact row cannot be clipped. */
 .sidebar.active {
-  max-height: 405px;
+  max-height: 800px;
+}
+
+/* The ceiling above only needs to be big enough, but a ceiling far above the
+   content squeezes the 0.5s transition into the part where the height really
+   changes: collapse stalls before moving and expand ends early. Where the
+   browser can animate to an intrinsic size, expand to the content's own height
+   (so it can never clip) and the whole duration is used. Elsewhere the ceiling
+   stands. At 1250px and up the desktop rule below sets max-content as well. */
+@supports (interpolate-size: allow-keywords) {
+  .sidebar {
+    interpolate-size: allow-keywords;
+  }
+
+  .sidebar.active {
+    max-height: max-content;
+  }
 }
 
 .sidebar-info {
@@ -610,6 +641,12 @@ main {
 
 .contact-info address {
   font-style: normal;
+}
+
+/* The address is one unbreakable token. <wbr> hints in the markup give it
+   sensible break points; anywhere is only the last resort at very narrow widths. */
+.contact-info .contact-link {
+  overflow-wrap: anywhere;
 }
 
 .social-list {
@@ -1459,7 +1496,9 @@ main {
 
 .blog-posts-list {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr) lets tracks shrink below their content's min-content width,
+     so one long unbreakable title cannot widen the grid. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1501,6 +1540,8 @@ main {
 
 .blog-content {
   padding: 15px;
+  /* Titles/excerpts come from the Medium feed; break long tokens instead of overflowing. */
+  overflow-wrap: anywhere;
 }
 
 .blog-meta {
@@ -1607,6 +1648,8 @@ main {
   color: var(--white-2);
   font-size: var(--fs-7);
   line-height: 1.4;
+  /* <wbr> hints in the email give it sensible break points; anywhere is only
+     the last resort for a token with none (same approach as the sidebar). */
   overflow-wrap: anywhere;
 }
 
@@ -1651,7 +1694,7 @@ main {
 }
 
 .form-status.is-error {
-  color: var(--bittersweet-shimmer);
+  color: var(--color-error-ink);
 }
 
 .form-title {
@@ -1670,17 +1713,25 @@ main {
   font-size: var(--fs-6);
   font-weight: var(--fw-400);
   padding: 13px 20px;
-  border: 1px solid var(--jet);
+  border: 1px solid var(--color-border-input);
   border-radius: 14px;
   outline: none;
 }
 
 .form-input::placeholder {
+  /* The labels are visually hidden, so the placeholder is the field's only
+     visible name. Set the colour explicitly (the browser default grey is 3.69:1
+     on the dark surface); opacity: 1 stops Firefox dimming it further. */
+  color: var(--light-gray-70);
+  opacity: 1;
   font-weight: var(--fw-500);
 }
 
+/* outline is off on fields, so focus must not rest on hue alone: the
+   box-shadow adds a second pixel to the boundary (no layout shift). */
 .form-input:focus {
   border-color: var(--color-accent-ink);
+  box-shadow: 0 0 0 1px var(--color-accent-ink);
 }
 
 textarea.form-input {
@@ -1695,8 +1746,14 @@ textarea.form-input::-webkit-resizer {
   display: none;
 }
 
-.form-input:focus:invalid {
+/* :user-invalid, not :invalid: an empty required field is invalid from the
+   first paint, so :invalid would paint the error before anyone has typed.
+   This waits for interaction (typing, or blurring after it). It also stays red
+   once the field loses focus, so the error doesn't vanish when the user moves
+   on. Must stay after :focus so the error colour wins on a focused field. */
+.form-input:user-invalid {
   border-color: var(--bittersweet-shimmer);
+  box-shadow: 0 0 0 1px var(--bittersweet-shimmer);
 }
 
 .form-btn {
@@ -1842,13 +1899,10 @@ textarea.form-input::-webkit-resizer {
    * #SIDEBAR
    */
 
+  /* the portrait is 120px wide here (about 165px tall) with 30px padding */
   .sidebar {
-    max-height: 180px;
+    max-height: 227px;
     margin-bottom: 30px;
-  }
-
-  .sidebar.active {
-    max-height: 584px;
   }
 
   .sidebar-info {
@@ -2203,9 +2257,12 @@ textarea.form-input::-webkit-resizer {
 
   /* portfolio and blog grid */
 
-  .project-list,
-  .blog-posts-list {
+  .project-list {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .blog-posts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* certifications grid */
@@ -2247,6 +2304,26 @@ textarea.form-input::-webkit-resizer {
   .form-btn {
     width: max-content;
     margin-left: auto;
+  }
+}
+
+/* From 1024px the trigger sits bottom-right of the viewport, and on an 800px-tall
+   window that is exactly where the right-aligned Send button lands at the
+   default scroll (nothing to scroll to reveal it). Keep the button on the
+   form's left edge so the two can never share a corner at any window height.
+   The footer goes back to a column (status above the button) rather than the
+   row above: in the row, space-between threw the button to the right edge as
+   soon as a status message appeared, so its x depended on the status. */
+@media (min-width: 1024px) {
+  .form-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
+  }
+
+  .form-btn {
+    margin-left: 0;
   }
 }
 
@@ -2373,15 +2450,16 @@ textarea.form-input::-webkit-resizer {
   }
 }
 
-/**
- * responsive larger than 1250px screen
- */
+/* The custom page scrollbar is 20px wide, so it must not share a media query
+   with the desktop layout. In WebKit a classic scrollbar is not part of the
+   width a min-width query sees, so a 20px bar turned the 1250px layout off
+   (1250-1269px windows), which dropped the bar, which turned the layout back
+   on, and so on: the sidebar stuck in the narrow layout, with its max-height
+   transitions running for seconds. Starting the bar at 1270px (1250 + 20)
+   means a viewport that gets it still has at least 1250px left, so the
+   layout never depends on whether the bar is there. */
 
-@media (min-width: 1250px) {
-  /**
-   * RESET
-   */
-
+@media (min-width: 1270px) {
   body::-webkit-scrollbar {
     width: 20px;
   }
@@ -2406,7 +2484,13 @@ textarea.form-input::-webkit-resizer {
   body::-webkit-scrollbar-button {
     height: 60px;
   }
+}
 
+/**
+ * responsive larger than 1250px screen
+ */
+
+@media (min-width: 1250px) {
   /**
    * REUSED STYLE
    */
@@ -2443,7 +2527,10 @@ textarea.form-input::-webkit-resizer {
    * SIDEBAR
    */
 
-  .sidebar {
+  /* .sidebar.active (the mobile expanded state) is listed too, so a sidebar
+     expanded below 1250px cannot cap the desktop height after a resize. */
+  .sidebar,
+  .sidebar.active {
     position: sticky;
     top: 60px;
     max-height: max-content;
@@ -2481,12 +2568,6 @@ textarea.form-input::-webkit-resizer {
 
   .contacts-list {
     grid-template-columns: 1fr;
-  }
-
-  .contact-info :is(.contact-link) {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .contact-info :is(.contact-link, time, address) {
@@ -2602,9 +2683,28 @@ textarea.form-input::-webkit-resizer {
 }
 
 .chat-container.active {
+  /* Opening: leave visibility out of the transition so it flips at once. A
+     visibility transition from hidden is still "hidden" at progress 0, which
+     makes focus() on the input a no-op in the same tick, even at the 0.01ms
+     duration of prefers-reduced-motion. Closing keeps the base rule's
+     visibility transition, so the fade-out stays visible. */
+  transition-property: opacity, transform;
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
+}
+
+/* Anything inside the panel that transitions "all" also transitions the
+   visibility it inherits from the panel, so on open each ancestor of the input
+   would still be hidden for a moment and focus() would be a no-op. The four
+   controls say transition: all themselves, and under prefers-reduced-motion
+   the global 0.01ms rule gives every other element a transition on all too.
+   List only properties that really animate. (The second selector outranks the
+   controls' own single-class rules.) */
+.chat-container *,
+.chat-container
+  :is(.chat-close-btn, .chat-suggestion, .chat-input, .chat-send-btn) {
+  transition-property: color, background-color, border-color, box-shadow, opacity;
 }
 
 .chat-header {
@@ -2714,6 +2814,9 @@ textarea.form-input::-webkit-resizer {
   border-radius: 14px;
   font-size: var(--fs-7);
   line-height: 1.55;
+  /* a pasted URL or token has no break points and would run out of the bubble;
+     anywhere only splits a word that cannot fit on a line of its own */
+  overflow-wrap: anywhere;
   animation: fadeIn 0.3s ease;
 }
 
@@ -2821,7 +2924,7 @@ textarea.form-input::-webkit-resizer {
   flex: 1;
   min-width: 0;
   background: var(--color-surface-raised);
-  border: 1px solid var(--jet);
+  border: 1px solid var(--color-border-input);
   border-radius: 12px;
   padding: 11px 14px;
   color: var(--white-2);
@@ -2836,6 +2939,7 @@ textarea.form-input::-webkit-resizer {
 
 .chat-input:focus {
   border-color: var(--color-accent-ink);
+  box-shadow: 0 0 0 1px var(--color-accent-ink);
 }
 
 .chat-send-btn {
@@ -2858,7 +2962,7 @@ textarea.form-input::-webkit-resizer {
   background: var(--vegas-gold);
 }
 
-.chat-send-btn:disabled {
+.chat-send-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -2872,6 +2976,14 @@ textarea.form-input::-webkit-resizer {
 @media (max-width: 1023px) {
   .chat-fab {
     bottom: calc(var(--nav-h, 60px) + 20px);
+  }
+
+  /* Scroll room for the trigger: the page used to end 20-40px above the nav,
+     so at the very bottom the trigger (52px tall, 20px above the nav) sat on
+     the end of the contact form's Send button. Reserve the nav, the trigger's
+     offset and height, and a 16px gap, so the last control clears it. */
+  main {
+    margin-bottom: calc(var(--nav-h, 60px) + 88px);
   }
 
   .chat-container {
