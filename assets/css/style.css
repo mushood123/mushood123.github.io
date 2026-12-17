@@ -490,6 +490,22 @@ main {
   max-height: 800px;
 }
 
+/* The ceiling above only needs to be big enough, but a ceiling far above the
+   content squeezes the 0.5s transition into the part where the height really
+   changes: collapse stalls before moving and expand ends early. Where the
+   browser can animate to an intrinsic size, expand to the content's own height
+   (so it can never clip) and the whole duration is used. Elsewhere the ceiling
+   stands. At 1250px and up the desktop rule below sets max-content as well. */
+@supports (interpolate-size: allow-keywords) {
+  .sidebar {
+    interpolate-size: allow-keywords;
+  }
+
+  .sidebar.active {
+    max-height: max-content;
+  }
+}
+
 .sidebar-info {
   position: relative;
   display: flex;
