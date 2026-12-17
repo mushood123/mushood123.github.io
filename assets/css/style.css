@@ -476,9 +476,12 @@ main {
   #SIDEBAR
 \*-----------------------------------*/
 
+/* The collapsed height is the portrait's height (80px wide, 300x412 image, so
+   about 110px) plus the 15px padding and 1px border on each side. It was 112px
+   when the avatar was square, which cut the portrait's bottom off. */
 .sidebar {
   margin-bottom: 15px;
-  max-height: 112px;
+  max-height: 142px;
   overflow: hidden;
   transition: var(--transition-2);
 }
@@ -1891,8 +1894,9 @@ textarea.form-input::-webkit-resizer {
    * #SIDEBAR
    */
 
+  /* the portrait is 120px wide here (about 165px tall) with 30px padding */
   .sidebar {
-    max-height: 180px;
+    max-height: 227px;
     margin-bottom: 30px;
   }
 
