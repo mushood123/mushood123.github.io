@@ -454,6 +454,15 @@ async function sendMessage(message) {
     }
 
     const data = await response.json();
+    // a 200 can still carry nothing usable (empty, null, a number, an object);
+    // only real text is shown, anything else takes the same fallback as a failure
+    if (
+      !data ||
+      typeof data.response !== "string" ||
+      data.response.trim() === ""
+    ) {
+      throw new Error("Chat API returned no reply text");
+    }
     return data.response;
   } catch (error) {
     console.error("Chat API error:", error);
