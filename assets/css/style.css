@@ -2302,6 +2302,26 @@ textarea.form-input::-webkit-resizer {
   }
 }
 
+/* From 1024px the trigger sits bottom-right of the viewport, and on an 800px-tall
+   window that is exactly where the right-aligned Send button lands at the
+   default scroll (nothing to scroll to reveal it). Keep the button on the
+   form's left edge so the two can never share a corner at any window height.
+   The footer goes back to a column (status above the button) rather than the
+   row above: in the row, space-between threw the button to the right edge as
+   soon as a status message appeared, so its x depended on the status. */
+@media (min-width: 1024px) {
+  .form-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
+  }
+
+  .form-btn {
+    margin-left: 0;
+  }
+}
+
 /**
  * responsive larger than 1024px screen
  */
@@ -2944,6 +2964,14 @@ textarea.form-input::-webkit-resizer {
 @media (max-width: 1023px) {
   .chat-fab {
     bottom: calc(var(--nav-h, 60px) + 20px);
+  }
+
+  /* Scroll room for the trigger: the page used to end 20-40px above the nav,
+     so at the very bottom the trigger (52px tall, 20px above the nav) sat on
+     the end of the contact form's Send button. Reserve the nav, the trigger's
+     offset and height, and a 16px gap, so the last control clears it. */
+  main {
+    margin-bottom: calc(var(--nav-h, 60px) + 88px);
   }
 
   .chat-container {
