@@ -413,8 +413,17 @@ function addTypingIndicator() {
   typingDiv.className = "chat-message bot typing";
   typingDiv.id = "typingIndicator";
 
+  // #chatMessages is a live region, so this text is what a screen reader
+  // announces while the reply is pending; the dots are decoration
+  const typingLabel = document.createElement("p");
+  typingLabel.className = "visually-hidden";
+  typingLabel.textContent = "Assistant is typing";
+  typingDiv.appendChild(typingLabel);
+
   for (let i = 0; i < 3; i++) {
-    typingDiv.appendChild(document.createElement("span"));
+    const dot = document.createElement("span");
+    dot.setAttribute("aria-hidden", "true");
+    typingDiv.appendChild(dot);
   }
 
   chatMessages.appendChild(typingDiv);
@@ -466,9 +475,23 @@ if (chatSuggestions) {
   }
 }
 
+// True while a reply is pending. The input is readonly and the send button
+// aria-disabled during that time, not disabled: a disabled control can't hold
+// focus, so focus would fall back to <body> and a screen reader would go quiet.
+// Both stay clickable/submittable, so the submit handler checks this flag.
+let isChatPending = false;
+
+const setChatPending = function (pending) {
+  isChatPending = pending;
+  chatInput.readOnly = pending;
+  chatSendBtn.setAttribute("aria-disabled", String(pending));
+};
+
 // handle form submit
 chatForm.addEventListener("submit", async function (e) {
   e.preventDefault();
+
+  if (isChatPending) return;
 
   const message = chatInput.value.trim();
   if (!message) return;
@@ -478,9 +501,10 @@ chatForm.addEventListener("submit", async function (e) {
     chatSuggestions.remove();
   }
 
-  // disable input while processing
-  chatInput.disabled = true;
-  chatSendBtn.disabled = true;
+  // block sending while processing, but keep focus inside the form. A clicked
+  // suggestion was just removed, which also leaves focus on <body>.
+  setChatPending(true);
+  chatInput.focus();
 
   // add user message
   addMessage(message, true);
@@ -497,7 +521,6 @@ chatForm.addEventListener("submit", async function (e) {
   addMessage(response);
 
   // re-enable input
-  chatInput.disabled = false;
-  chatSendBtn.disabled = false;
+  setChatPending(false);
   chatInput.focus();
 });

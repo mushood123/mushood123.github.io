@@ -2910,7 +2910,7 @@ textarea.form-input::-webkit-resizer {
   background: var(--vegas-gold);
 }
 
-.chat-send-btn:disabled {
+.chat-send-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
 }
