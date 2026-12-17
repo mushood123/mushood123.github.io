@@ -186,6 +186,17 @@ const setFormStatus = function (message, state) {
   }
 };
 
+// Disabling the focused submit button (and resetting the form) drops focus on
+// <body>, so keyboard and screen-reader users lose their place. Put it back on
+// the given element, unless the visitor has already moved focus somewhere else
+// while the request was in flight.
+const restoreFocus = function (target) {
+  const active = document.activeElement;
+  if (active === document.body || active === formBtn) {
+    target.focus();
+  }
+};
+
 // submit over fetch so the page never navigates away from the answer
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -225,6 +236,8 @@ form.addEventListener("submit", async function (event) {
       "Message sent. I'll reply within a couple of days.",
       "is-success",
     );
+    // the button is disabled again (empty form), so the message takes focus
+    restoreFocus(formStatus);
   } catch (error) {
     console.error("Contact form error:", error);
     formBtn.removeAttribute("disabled");
@@ -232,6 +245,8 @@ form.addEventListener("submit", async function (event) {
       "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
       "is-error",
     );
+    // the button is live again for a retry
+    restoreFocus(formBtn);
   } finally {
     formBtnLabel.textContent = "Send message";
   }
