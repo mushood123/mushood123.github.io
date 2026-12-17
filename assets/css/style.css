@@ -1624,6 +1624,8 @@ main {
   color: var(--white-2);
   font-size: var(--fs-7);
   line-height: 1.4;
+  /* <wbr> hints in the email give it sensible break points; anywhere is only
+     the last resort for a token with none (same approach as the sidebar). */
   overflow-wrap: anywhere;
 }
 
