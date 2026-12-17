@@ -90,10 +90,20 @@ const elementToggleFunc = function (elem) {
 // sidebar variables
 const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+const sidebarBtnLabel = document.querySelector("[data-sidebar-btn-label]");
 
 // sidebar toggle functionality for mobile
 sidebarBtn.addEventListener("click", function () {
   elementToggleFunc(sidebar);
+
+  // read the state back from the class, which is the single source of truth.
+  // The visible text only shows from 580px up; below that the aria-label is the
+  // button's only name, so both are kept in step.
+  const isExpanded = sidebar.classList.contains("active");
+  const label = isExpanded ? "Hide Contacts" : "Show Contacts";
+  sidebarBtn.setAttribute("aria-expanded", String(isExpanded));
+  sidebarBtn.setAttribute("aria-label", label);
+  sidebarBtnLabel.textContent = label;
 });
 
 // custom select variables
