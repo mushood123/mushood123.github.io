@@ -155,9 +155,20 @@ const formStatus = document.querySelector("[data-form-status]");
 
 const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
 
+// `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
+// A custom validity error counts for checkValidity() (button stays disabled)
+// and for :user-invalid (the field shows the error style after interaction).
+// Empty values are left to `required`; email fields are already stripped.
+const checkBlankInput = function (input) {
+  const isBlank = input.value !== "" && input.value.trim() === "";
+  input.setCustomValidity(isBlank ? "This field can't be blank." : "");
+};
+
 // add event to all form input field
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
+    checkBlankInput(this);
+
     // check form validation
     if (form.checkValidity()) {
       formBtn.removeAttribute("disabled");
@@ -179,9 +190,19 @@ const setFormStatus = function (message, state) {
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  for (let i = 0; i < formInputs.length; i++) {
+    checkBlankInput(formInputs[i]);
+  }
+
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
+  }
+
+  // send the text the visitor meant, without stray leading/trailing spaces
+  const formData = new FormData(form);
+  for (let i = 0; i < formInputs.length; i++) {
+    formData.set(formInputs[i].name, formInputs[i].value.trim());
   }
 
   formBtn.setAttribute("disabled", "");
@@ -192,7 +213,7 @@ form.addEventListener("submit", async function (event) {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { Accept: "application/json" },
-      body: new FormData(form),
+      body: formData,
     });
 
     if (!response.ok) {
