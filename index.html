@@ -1828,7 +1828,12 @@
             </ul>
 
             <div class="filter-select-box">
-              <button class="filter-select" data-select>
+              <button
+                class="filter-select"
+                data-select
+                aria-expanded="false"
+                aria-controls="selectList"
+              >
                 <div class="select-value" data-selecct-value>
                   Select category
                 </div>
@@ -1838,7 +1843,7 @@
                 </div>
               </button>
 
-              <ul class="select-list">
+              <ul class="select-list" id="selectList">
                 <li class="select-item">
                   <button data-select-item>All</button>
                 </li>

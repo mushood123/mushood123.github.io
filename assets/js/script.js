@@ -112,8 +112,16 @@ const selectItems = document.querySelectorAll("[data-select-item]");
 const selectValue = document.querySelector("[data-selecct-value]");
 const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
+const selectBox = select.closest(".filter-select-box");
+
+// the .active class drives the list's visibility, aria-expanded mirrors it
+const setSelectOpen = function (isOpen) {
+  select.classList.toggle("active", isOpen);
+  select.setAttribute("aria-expanded", String(isOpen));
+};
+
 select.addEventListener("click", function () {
-  elementToggleFunc(this);
+  setSelectOpen(!select.classList.contains("active"));
 });
 
 // add event in all select items
@@ -121,10 +129,51 @@ for (let i = 0; i < selectItems.length; i++) {
   selectItems[i].addEventListener("click", function () {
     let selectedValue = this.innerText.toLowerCase();
     selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
+    setSelectOpen(false);
+    // the item is hidden along with the list, so hand focus back to the trigger
+    select.focus();
     filterFunc(selectedValue);
   });
 }
+
+// Esc closes an open list, unless focus is somewhere else that owns Esc (the
+// chat panel). Focus on <body> counts as ours: a mouse click on a button does
+// not focus it in Safari.
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || !select.classList.contains("active")) return;
+
+  const active = document.activeElement;
+  if (selectBox.contains(active) || active === document.body) {
+    // mark the key as handled so the chat panel's Esc handler leaves it alone:
+    // one Esc closes one layer
+    event.preventDefault();
+    setSelectOpen(false);
+    select.focus();
+  }
+});
+
+// Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
+// left open with no key that dismisses it. relatedTarget is the element gaining
+// focus: null for a click on the list's padding, or in Safari, where a mouse
+// click doesn't focus a button, so those never count as leaving.
+selectBox.addEventListener("focusout", function (event) {
+  if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
+    setSelectOpen(false);
+  }
+});
+
+// Back/Forward changes the section without a click, so close the list there too
+window.addEventListener("hashchange", function () {
+  setSelectOpen(false);
+});
+
+// a click anywhere outside the dropdown closes it; focus stays where the
+// visitor clicked
+document.addEventListener("click", function (event) {
+  if (!selectBox.contains(event.target)) {
+    setSelectOpen(false);
+  }
+});
 
 // filter variables
 const filterItems = document.querySelectorAll("[data-filter-item]");
@@ -395,9 +444,14 @@ function toggleChat() {
 chatFab.addEventListener("click", toggleChat);
 chatCloseBtn.addEventListener("click", toggleChat);
 
-// Escape closes the panel, the way every other dialog on the web does
+// Escape closes the panel, the way every other dialog on the web does, unless
+// something above it (the category dropdown) already used the key
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && chatContainer.classList.contains("active")) {
+  if (
+    event.key === "Escape" &&
+    !event.defaultPrevented &&
+    chatContainer.classList.contains("active")
+  ) {
     toggleChat();
   }
 });
