@@ -396,9 +396,12 @@ const showPage = function (name) {
 
 // A hand-typed or mangled hash like #%E0%A4%A is not valid percent-encoding and
 // makes decodeURIComponent throw; at load that would halt the whole script.
-// Treat it like any other unknown hash: no page name.
+// Treat it like any other unknown hash: no page name. No hash at all (or a bare
+// "#") is not unknown, it is the default URL, so it maps to About: Back to the
+// entry before the first tab click lands there.
 const pageFromHash = function () {
   const raw = window.location.hash.replace(/^#/, "");
+  if (raw === "") return "about";
 
   try {
     return decodeURIComponent(raw).toLowerCase();
