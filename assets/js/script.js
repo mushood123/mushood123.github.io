@@ -231,17 +231,23 @@ const checkBlankInput = function (input) {
   input.setCustomValidity(isBlank ? "This field can't be blank." : "");
 };
 
+// True while a submission is in flight. The button stays disabled for that
+// whole time, whatever the visitor types, so a second request can't be sent.
+let isFormSending = false;
+
+// The button is enabled only for a valid form and never mid-send. Every change
+// to either goes through here so the two can't disagree.
+const syncFormBtn = function () {
+  formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
+};
+
 // add event to all form input field
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
     checkBlankInput(this);
 
     // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
+    syncFormBtn();
   });
 }
 
@@ -268,6 +274,9 @@ const restoreFocus = function (target) {
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  // one request at a time (Enter in a field can still submit mid-send)
+  if (isFormSending) return;
+
   for (let i = 0; i < formInputs.length; i++) {
     checkBlankInput(formInputs[i]);
   }
@@ -283,7 +292,8 @@ form.addEventListener("submit", async function (event) {
     formData.set(formInputs[i].name, formInputs[i].value.trim());
   }
 
-  formBtn.setAttribute("disabled", "");
+  isFormSending = true;
+  syncFormBtn();
   formBtnLabel.textContent = "Sending";
   setFormStatus("");
 
@@ -299,6 +309,12 @@ form.addEventListener("submit", async function (event) {
     }
 
     form.reset();
+    // reset empties the fields but not a custom error set while sending
+    for (let i = 0; i < formInputs.length; i++) {
+      checkBlankInput(formInputs[i]);
+    }
+    isFormSending = false;
+    syncFormBtn();
     setFormStatus(
       "Message sent. I'll reply within a couple of days.",
       "is-success",
@@ -307,7 +323,8 @@ form.addEventListener("submit", async function (event) {
     restoreFocus(formStatus);
   } catch (error) {
     console.error("Contact form error:", error);
-    formBtn.removeAttribute("disabled");
+    isFormSending = false;
+    syncFormBtn();
     setFormStatus(
       "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
       "is-error",
