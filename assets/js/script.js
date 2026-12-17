@@ -314,10 +314,17 @@ const showPage = function (name) {
   return true;
 };
 
+// A hand-typed or mangled hash like #%E0%A4%A is not valid percent-encoding and
+// makes decodeURIComponent throw; at load that would halt the whole script.
+// Treat it like any other unknown hash: no page name.
 const pageFromHash = function () {
-  return decodeURIComponent(
-    window.location.hash.replace(/^#/, ""),
-  ).toLowerCase();
+  const raw = window.location.hash.replace(/^#/, "");
+
+  try {
+    return decodeURIComponent(raw).toLowerCase();
+  } catch (error) {
+    return "";
+  }
 };
 
 // add event to all nav link
