@@ -2743,6 +2743,9 @@ textarea.form-input::-webkit-resizer {
   border-radius: 14px;
   font-size: var(--fs-7);
   line-height: 1.55;
+  /* a pasted URL or token has no break points and would run out of the bubble;
+     anywhere only splits a word that cannot fit on a line of its own */
+  overflow-wrap: anywhere;
   animation: fadeIn 0.3s ease;
 }
 
