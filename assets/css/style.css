@@ -1689,6 +1689,11 @@ main {
 }
 
 .form-input::placeholder {
+  /* The labels are visually hidden, so the placeholder is the field's only
+     visible name. Set the colour explicitly (the browser default grey is 3.69:1
+     on the dark surface); opacity: 1 stops Firefox dimming it further. */
+  color: var(--light-gray-70);
+  opacity: 1;
   font-weight: var(--fw-500);
 }
 
