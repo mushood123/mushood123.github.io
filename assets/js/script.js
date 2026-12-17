@@ -127,12 +127,10 @@ select.addEventListener("click", function () {
 // add event in all select items
 for (let i = 0; i < selectItems.length; i++) {
   selectItems[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
     setSelectOpen(false);
     // the item is hidden along with the list, so hand focus back to the trigger
     select.focus();
-    filterFunc(selectedValue);
+    setCategory(this.innerText);
   });
 }
 
@@ -190,18 +188,28 @@ const filterFunc = function (selectedValue) {
   }
 };
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
+// The selected category is one piece of state shown by two controls (the button
+// bar from 768px up, the dropdown below), and only one of them is visible at a
+// time. Every selection goes through here so both always say the same thing.
+const setCategory = function (category) {
+  const selectedValue = category.trim().toLowerCase();
 
+  filterFunc(selectedValue);
+
+  for (let i = 0; i < filterBtn.length; i++) {
+    const isSelected =
+      filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
+    filterBtn[i].classList.toggle("active", isSelected);
+    filterBtn[i].setAttribute("aria-pressed", String(isSelected));
+  }
+
+  selectValue.innerText = category.trim();
+};
+
+// add event in all filter button items for large screen
 for (let i = 0; i < filterBtn.length; i++) {
   filterBtn[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
+    setCategory(this.innerText);
   });
 }
 
