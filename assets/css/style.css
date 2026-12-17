@@ -2455,7 +2455,10 @@ textarea.form-input::-webkit-resizer {
    * SIDEBAR
    */
 
-  .sidebar {
+  /* .sidebar.active (the mobile expanded state) is listed too, so a sidebar
+     expanded below 1250px cannot cap the desktop height after a resize. */
+  .sidebar,
+  .sidebar.active {
     position: sticky;
     top: 60px;
     max-height: max-content;
