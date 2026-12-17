@@ -659,5 +659,17 @@ chatForm.addEventListener("submit", async function (e) {
     (chatContainer.contains(active) || active === document.body)
   ) {
     chatInput.focus();
+  } else {
+    // WebKit keeps the text caret parked beside the readonly input while focus
+    // is on a button, and typing lands in the input once it turns editable
+    // again. Drop that caret, but not a highlight the visitor made elsewhere.
+    const selection = window.getSelection();
+    if (
+      selection.isCollapsed &&
+      selection.anchorNode &&
+      chatForm.contains(selection.anchorNode)
+    ) {
+      selection.removeAllRanges();
+    }
   }
 });
