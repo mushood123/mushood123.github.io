@@ -2445,15 +2445,16 @@ textarea.form-input::-webkit-resizer {
   }
 }
 
-/**
- * responsive larger than 1250px screen
- */
+/* The custom page scrollbar is 20px wide, so it must not share a media query
+   with the desktop layout. In WebKit a classic scrollbar is not part of the
+   width a min-width query sees, so a 20px bar turned the 1250px layout off
+   (1250-1269px windows), which dropped the bar, which turned the layout back
+   on, and so on: the sidebar stuck in the narrow layout, with its max-height
+   transitions running for seconds. Starting the bar at 1270px (1250 + 20)
+   means a viewport that gets it still has at least 1250px left, so the
+   layout never depends on whether the bar is there. */
 
-@media (min-width: 1250px) {
-  /**
-   * RESET
-   */
-
+@media (min-width: 1270px) {
   body::-webkit-scrollbar {
     width: 20px;
   }
@@ -2478,7 +2479,13 @@ textarea.form-input::-webkit-resizer {
   body::-webkit-scrollbar-button {
     height: 60px;
   }
+}
 
+/**
+ * responsive larger than 1250px screen
+ */
+
+@media (min-width: 1250px) {
   /**
    * REUSED STYLE
    */
