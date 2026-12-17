@@ -324,6 +324,9 @@ const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 const navbar = document.querySelector("[data-navbar]");
 
+// the About page is the default and keeps the plain title
+const baseTitle = document.title;
+
 // Publish the nav bar's real height so the chat button and the page's bottom
 // margin can clear it. The bar rewraps on narrow screens and its type scale
 // changes at 580px and 768px, so a hard-coded offset drifts out of date.
@@ -372,10 +375,20 @@ const showPage = function (name) {
   }
 
   for (let i = 0; i < navigationLinks.length; i++) {
-    navigationLinks[i].classList.toggle(
-      "active",
-      navigationLinks[i].dataset.navLink === name,
-    );
+    const isCurrent = navigationLinks[i].dataset.navLink === name;
+    navigationLinks[i].classList.toggle("active", isCurrent);
+
+    // expose the current tab to assistive technology, and put the section in
+    // the title so a switch is perceivable without sight
+    if (isCurrent) {
+      navigationLinks[i].setAttribute("aria-current", "page");
+      document.title =
+        name === "about"
+          ? baseTitle
+          : navigationLinks[i].textContent.trim() + " | " + baseTitle;
+    } else {
+      navigationLinks[i].removeAttribute("aria-current");
+    }
   }
 
   return true;
