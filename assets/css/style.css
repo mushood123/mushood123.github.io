@@ -1459,7 +1459,9 @@ main {
 
 .blog-posts-list {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr) lets tracks shrink below their content's min-content width,
+     so one long unbreakable title cannot widen the grid. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -1501,6 +1503,8 @@ main {
 
 .blog-content {
   padding: 15px;
+  /* Titles/excerpts come from the Medium feed; break long tokens instead of overflowing. */
+  overflow-wrap: anywhere;
 }
 
 .blog-meta {
@@ -2203,9 +2207,12 @@ textarea.form-input::-webkit-resizer {
 
   /* portfolio and blog grid */
 
-  .project-list,
-  .blog-posts-list {
+  .project-list {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .blog-posts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* certifications grid */
