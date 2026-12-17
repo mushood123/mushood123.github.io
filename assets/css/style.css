@@ -479,8 +479,11 @@ main {
   transition: var(--transition-2);
 }
 
+/* max-height only drives the open/close animation, so it is a ceiling, not a
+   size: keep it well above the tallest expanded content (about 635px, 580-767px
+   wide) so wrapped text or an extra contact row cannot be clipped. */
 .sidebar.active {
-  max-height: 405px;
+  max-height: 800px;
 }
 
 .sidebar-info {
@@ -610,6 +613,12 @@ main {
 
 .contact-info address {
   font-style: normal;
+}
+
+/* The address is one unbreakable token. <wbr> hints in the markup give it
+   sensible break points; anywhere is only the last resort at very narrow widths. */
+.contact-info .contact-link {
+  overflow-wrap: anywhere;
 }
 
 .social-list {
@@ -1851,10 +1860,6 @@ textarea.form-input::-webkit-resizer {
     margin-bottom: 30px;
   }
 
-  .sidebar.active {
-    max-height: 584px;
-  }
-
   .sidebar-info {
     gap: 25px;
   }
@@ -2488,12 +2493,6 @@ textarea.form-input::-webkit-resizer {
 
   .contacts-list {
     grid-template-columns: 1fr;
-  }
-
-  .contact-info :is(.contact-link) {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .contact-info :is(.contact-link, time, address) {
