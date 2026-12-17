@@ -1720,7 +1720,12 @@ textarea.form-input::-webkit-resizer {
   display: none;
 }
 
-.form-input:focus:invalid {
+/* :user-invalid, not :invalid: an empty required field is invalid from the
+   first paint, so :invalid would paint the error before anyone has typed.
+   This waits for interaction (typing, or blurring after it). It also stays red
+   once the field loses focus, so the error doesn't vanish when the user moves
+   on. Must stay after :focus so the error colour wins on a focused field. */
+.form-input:user-invalid {
   border-color: var(--bittersweet-shimmer);
   box-shadow: 0 0 0 1px var(--bittersweet-shimmer);
 }
