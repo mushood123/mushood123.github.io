@@ -3,7 +3,7 @@
 
   <!-- Homepage -->
   <url>
-    <loc>https://mushood123.github.io/</loc>
+    <loc>https://mushood.axentra.dev/</loc>
     <lastmod>2025-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +11,7 @@
 
   <!-- Resume PDF -->
   <url>
-    <loc>https://mushood123.github.io/assets/resume/KhawajaMuhammadMushoodResume.pdf</loc>
+    <loc>https://mushood.axentra.dev/assets/resume/KhawajaMuhammadMushoodResume.pdf</loc>
     <lastmod>2025-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

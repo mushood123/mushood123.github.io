@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FEED_URL = "https://medium.com/feed/@khawaja.muhammad.mushood";
-const SITE_URL = "https://mushood123.github.io";
+const SITE_URL = "https://mushood.axentra.dev";
 const IMAGE_DIR = join(ROOT, "assets", "images", "blog");
 const FALLBACK_IMAGE = "./assets/images/blog-6.jpg";
 const EXCERPT_MAX = 200;
@@ -473,7 +473,7 @@ const indentOf = (html, marker) => {
 const main = async () => {
   console.log(`Fetching ${FEED_URL}`);
   const response = await fetch(FEED_URL, {
-    headers: { "User-Agent": "mushood123.github.io blog sync" },
+    headers: { "User-Agent": "mushood.axentra.dev blog sync" },
   });
   if (!response.ok) throw new Error(`Feed request failed: ${response.status}`);
 

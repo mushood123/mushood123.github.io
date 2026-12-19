@@ -45,8 +45,8 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 
 ## Site
 
-- [Portfolio](https://mushood123.github.io/): The single-page site itself. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
-- [Resume (PDF)](https://mushood123.github.io/assets/resume/KhawajaMuhammadMushoodResume.pdf): Downloadable CV, also linked from the Resume section.
+- [Portfolio](https://mushood.axentra.dev/): The single-page site itself. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
+- [Resume (PDF)](https://mushood.axentra.dev/assets/resume/KhawajaMuhammadMushoodResume.pdf): Downloadable CV, also linked from the Resume section.
 
 ## Writing
 
@@ -94,5 +94,5 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 ## Optional
 
 - [Site source](https://github.com/mushood123/mushood123.github.io): The repository behind this site — vanilla HTML, CSS and JavaScript, no build step. See its README for structure and local setup.
-- [Sitemap](https://mushood123.github.io/sitemap.xml): The site's only sitemap; covers the home page and the resume PDF.
-- [robots.txt](https://mushood123.github.io/robots.txt): Crawl directives.
+- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page and the resume PDF.
+- [robots.txt](https://mushood.axentra.dev/robots.txt): Crawl directives.
