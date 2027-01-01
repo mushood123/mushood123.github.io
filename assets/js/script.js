@@ -51,7 +51,7 @@ if (document.querySelector("[data-select]")) {
       setSelectOpen(false);
       // the item is hidden along with the list, so hand focus back to the trigger
       select.focus();
-      setCategory(this.innerText);
+      setCategory(this.textContent);
     });
   }
 
@@ -130,7 +130,7 @@ if (document.querySelector("[data-select]")) {
   // add event in all filter button items for large screen
   for (let i = 0; i < filterBtn.length; i++) {
     filterBtn[i].addEventListener("click", function () {
-      setCategory(this.innerText);
+      setCategory(this.textContent);
     });
   }
 }
@@ -354,27 +354,30 @@ const pageFromHash = function () {
 };
 
 /**
- * Make the page match the address: an article at /blog/<slug>/, otherwise the
- * section named by the hash.
+ * Make the page match the address: an article at /blog/<slug>/ or a project at
+ * /portfolio/<slug>/, otherwise the section named by the hash.
  */
 const route = function () {
-  if (isArticlePath(window.location.pathname)) {
-    showPage("blog");
+  const panel = panelForPath(window.location.pathname);
+  if (panel) {
+    showPage(panel.name);
     showArticle(window.location.pathname);
     return;
   }
 
-  const wasReading = closeArticle();
+  const closed = closeArticle();
   const name = pageFromHash();
-  const wasOnBlog = blogPost.closest("[data-page]").classList.contains("active");
+  const wasOnBlog = blogPanel.post
+    .closest("[data-page]")
+    .classList.contains("active");
   if (!showPage(name)) return;
 
   const pageChanged = name === "blog" && showListPage(listPageFromHash());
 
-  if (name === "blog" && wasReading && !pageChanged) {
-    restoreListPosition();
+  if (closed && closed.panel.name === name && !pageChanged) {
+    restoreListPosition(closed);
   } else if (pageChanged && wasOnBlog) {
-    scrollToBlogPanel();
+    scrollToPanel(blogPanel);
   } else {
     window.scrollTo(0, 0);
   }
@@ -386,13 +389,15 @@ for (let i = 0; i < navigationLinks.length; i++) {
     const target = "/#" + this.dataset.navLink;
 
     // an article's own page has no other sections to switch to
-    if (!blogList) {
+    if (!isHomepage) {
       window.location.assign(target);
       return;
     }
 
     // from an open article, the tab means the top of the section
-    listScroll = 0;
+    articlePanels.forEach(function (panel) {
+      panel.listScroll = 0;
+    });
 
     // a history entry per section, so the back button walks them
     if (window.location.pathname + window.location.hash !== target) {
@@ -406,7 +411,7 @@ for (let i = 0; i < navigationLinks.length; i++) {
 window.addEventListener("popstate", route);
 
 // honour a deep link like /#resume on first paint
-if (blogList) {
+if (isHomepage) {
   showPage(pageFromHash());
   showListPage(listPageFromHash());
 }

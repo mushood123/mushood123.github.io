@@ -1,17 +1,31 @@
 "use strict";
 
-// Opens blog articles inside the Blog panel. Every article is also a real page
-// at /blog/<slug>/ with the same layout, so this only saves the page load: if
-// anything here fails, the link still works.
+// Opens blog articles and portfolio projects inside their own panels. Each one
+// is also a real page at /blog/<slug>/ or /portfolio/<slug>/ with the same
+// layout, so this only saves the page load: if anything here fails, the link
+// still works.
 //
 // Loaded before script.js, whose router calls showArticle and closeArticle.
 
-const blogPost = document.querySelector("[data-blog-post]");
-// null on an article's own page, which ships without the card list
-const blogList = document.querySelector("[data-blog-list]");
+// One entry per section that opens articles. `list` is null on an article's own
+// page, which ships without the cards.
+const articlePanels = ["blog", "portfolio"].map(function (name) {
+  return {
+    name: name,
+    path: new RegExp("^/" + name + "/[^/]+/?$"),
+    list: document.querySelector('[data-article-list="' + name + '"]'),
+    post: document.querySelector('[data-article="' + name + '"]'),
+    listScroll: 0,
+  };
+});
+const blogPanel = articlePanels[0];
+const isHomepage = Boolean(blogPanel.list);
 
-const isArticlePath = function (path) {
-  return /^\/blog\/[^/]+\/?$/.test(path);
+/** The panel an article path opens in; undefined for any other path. */
+const panelForPath = function (path) {
+  return articlePanels.find(function (panel) {
+    return panel.path.test(path);
+  });
 };
 
 // a copy button on every code block
@@ -66,7 +80,7 @@ const loadArticle = async function (path) {
     await response.text(),
     "text/html",
   );
-  const element = page.querySelector("[data-blog-post] > .post");
+  const element = page.querySelector("[data-article] > .post");
   if (!element) throw new Error("No article in " + path);
 
   const article = { title: page.title, element: document.adoptNode(element) };
@@ -138,23 +152,24 @@ const showListPage = function (number) {
 
 // On narrow screens the contact card sits above the panel; skip past it when it
 // is tall enough to push the panel down.
-const scrollToBlogPanel = function () {
-  const panel = blogPost.closest("[data-page]");
-  const top = panel.getBoundingClientRect().top + window.scrollY;
+const scrollToPanel = function (panel) {
+  const section = panel.post.closest("[data-page]");
+  const top = section.getBoundingClientRect().top + window.scrollY;
   window.scrollTo(0, top > 200 ? top - 12 : 0);
 };
 
 // bumped on every navigation, so a slow response can't replace a newer choice
 let latestRequest = 0;
-let listScroll = 0;
-let openPath = null;
+// the article on screen: { panel, path }
+let openArticle = null;
 
 const setLoading = function (isLoading) {
   document.documentElement.classList.toggle("is-loading", isLoading);
 };
 
-/** Show an article in the panel. `push` adds a history entry for it. */
+/** Show an article in its panel. `push` adds a history entry for it. */
 const showArticle = async function (path, push) {
+  const panel = panelForPath(path);
   const request = ++latestRequest;
   let article;
 
@@ -169,49 +184,57 @@ const showArticle = async function (path, push) {
   if (request !== latestRequest) return;
   setLoading(false);
 
-  if (blogList && !blogList.hidden) {
-    listScroll = window.scrollY;
-    blogList.hidden = true;
+  // coming from the other section's article
+  if (openArticle && openArticle.panel !== panel) closeArticle();
+
+  if (panel.list && !panel.list.hidden) {
+    panel.listScroll = window.scrollY;
+    panel.list.hidden = true;
   }
   if (push) window.history.pushState(null, "", path);
 
-  openPath = path;
-  blogPost.replaceChildren(article.element);
-  blogPost.hidden = false;
+  openArticle = { panel: panel, path: path };
+  panel.post.replaceChildren(article.element);
+  panel.post.hidden = false;
+  showPage(panel.name);
   document.title = article.title;
 
-  scrollToBlogPanel();
+  scrollToPanel(panel);
   article.element
     .querySelector(".post-title")
     .focus({ preventScroll: true });
 };
 
-/** Put the card list back. Returns true if an article was open. */
+/** Put the card list back. Returns the article that was open, or null. */
 const closeArticle = function () {
   latestRequest += 1;
   setLoading(false);
-  if (!openPath || !blogList) return false;
+  if (!openArticle) return null;
 
-  blogPost.hidden = true;
-  blogPost.replaceChildren();
-  blogList.hidden = false;
-  return true;
+  const closed = openArticle;
+  openArticle = null;
+  closed.panel.post.hidden = true;
+  closed.panel.post.replaceChildren();
+  if (closed.panel.list) closed.panel.list.hidden = false;
+  return closed;
 };
 
 /** Return to where the visitor was in the list, on the card they opened. */
-const restoreListPosition = function () {
-  window.scrollTo(0, listScroll);
-  const card = blogList.querySelector('a[href="' + openPath + '"]');
+const restoreListPosition = function (closed) {
+  window.scrollTo(0, closed.panel.listScroll);
+  const card = closed.panel.list.querySelector('a[href="' + closed.path + '"]');
   if (card) card.focus({ preventScroll: true });
 };
 
-// an article's own page arrives with the article already in the panel
-if (!blogPost.hidden) {
-  openPath = window.location.pathname;
-  const element = blogPost.querySelector(".post");
+// an article's own page arrives with the article already in its panel
+articlePanels.forEach(function (panel) {
+  if (panel.post.hidden) return;
+
+  openArticle = { panel: panel, path: window.location.pathname };
+  const element = panel.post.querySelector(".post");
   addCopyButtons(element);
-  articles.set(openPath, { title: document.title, element: element });
-}
+  articles.set(openArticle.path, { title: document.title, element: element });
+});
 
 document.addEventListener("click", function (event) {
   // leave new-tab, new-window and download clicks to the browser
@@ -229,13 +252,14 @@ document.addEventListener("click", function (event) {
   const link = event.target.closest("a[href]");
   if (!link || link.target || link.origin !== window.location.origin) return;
 
-  if (isArticlePath(link.pathname)) {
+  if (panelForPath(link.pathname)) {
     event.preventDefault();
     showArticle(link.pathname, true);
-  } else if (link.hasAttribute("data-blog-back") && blogList) {
+  } else if (link.hasAttribute("data-list-back") && isHomepage) {
     event.preventDefault();
-    // the page they left, which may not be the one this article is on
-    window.history.pushState(null, "", listHref(listPage));
+    // for the blog, the page they left, which may not be the one this article is on
+    const isBlog = openArticle.panel === blogPanel;
+    window.history.pushState(null, "", isBlog ? listHref(listPage) : "/#portfolio");
     route();
   }
 });

@@ -1,5 +1,5 @@
 /*
- * A blog article open in the Blog panel. Loaded after style.css, whose global
+ * A blog article or portfolio project open in its panel. Loaded after style.css, whose global
  * rules (display: block on span/a/img/time, no list markers) are undone here.
  */
 
@@ -80,6 +80,32 @@
 /* focused by script when an article opens, never by tabbing */
 .post-title:focus {
   outline: none;
+}
+
+/* a project: name, one-line summary, then links out */
+.project-page-title {
+  margin-bottom: 10px;
+}
+
+.project-tagline {
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 16px 28px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-6);
+}
+
+.project-links a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .post-body {

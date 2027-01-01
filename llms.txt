@@ -4,7 +4,8 @@
 
 About, Resume, Portfolio, Blog and Contact are switched client-side on the
 homepage, so they share its one URL. The facts that have no URL of their own are
-recorded here instead. Each blog post has its own page under /blog/.
+recorded here instead. Each blog post has its own page under /blog/, and each
+project under /portfolio/.
 
 Currently Senior Software Engineer at [Axentra](https://axentra.dev/) (Dec 2026 –
 present), an AI-native software development agency: full-stack work from React
@@ -35,9 +36,8 @@ Skills, as grouped on the site:
 Services offered: frontend development, backend development, cross-platform
 mobile apps, and AI/automation work.
 
-The Portfolio section shows nine projects — Finance, Orizon, Fundo, Brawlhalla,
-DSM., MetaSpark, Summary, Task Manager and Arrival — across web development, web
-design and applications. They are showcase pieces without individual pages. The
+The Portfolio section shows projects built by the team at Axentra; each has its
+own page under /portfolio/ and is listed below. The
 writing listed below is published on this site; recurring subjects are CI/CD and
 deployment, backend architecture and caching, databases, AI engineering, React
 and frontend patterns, and developer tooling.
@@ -48,6 +48,13 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 
 - [Blog RSS feed](https://mushood.axentra.dev/feed.xml): New posts as they are published.
 - [Portfolio](https://mushood.axentra.dev/): The homepage. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
+
+## Projects
+
+Built by the team at [Axentra](https://axentra.dev/).
+
+<!-- LLMS_PROJECTS:START -->
+<!-- LLMS_PROJECTS:END -->
 
 ## Writing
 
@@ -82,5 +89,5 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 ## Optional
 
 - [Site source](https://github.com/mushood123/mushood123.github.io): The repository behind this site — vanilla HTML, CSS and JavaScript, no build step. See its README for structure and local setup.
-- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page and blog posts.
+- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page, blog posts and projects.
 - [robots.txt](https://mushood.axentra.dev/robots.txt): Crawl directives.
