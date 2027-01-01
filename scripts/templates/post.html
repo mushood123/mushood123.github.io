@@ -1,0 +1,29 @@
+<div class="post">
+  <a class="post-back" href="{{list}}" data-blog-back>← All posts</a>
+
+  <header class="post-header">
+    <p class="post-meta">
+      <span class="post-category">{{category}}</span>
+      <time datetime="{{published}}">{{date}}</time>
+      <span>{{minutes}} min read</span>
+    </p>
+    <h1 class="post-title" tabindex="-1">{{title}}</h1>
+  </header>
+
+  <div class="post-body">
+{{content}}
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-author">
+      <img src="/assets/images/mushood-96.webp" alt="" width="48" height="48" loading="lazy" />
+      <span>Written by <a href="/">Khawaja Muhammad Mushood</a>, a full-stack software engineer.</span>
+    </p>
+    {{medium}}
+  </footer>
+
+  <nav class="post-pager" aria-label="More posts">
+    {{older}}
+    {{newer}}
+  </nav>
+</div>

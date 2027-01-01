@@ -2,10 +2,9 @@
 
 > Khawaja Muhammad Mushood is a full-stack software engineer in Lahore, Pakistan, building web and mobile products with React, React Native, Node.js/Nest.js and PostgreSQL. This file indexes his portfolio site, his published writing, and his public credentials.
 
-The portfolio is a single page. About, Resume, Portfolio, Blog and Contact are
-switched client-side rather than routed, so they all share the one canonical URL
-and there are no per-section links to follow. The facts that have no URL of their
-own are recorded here instead.
+About, Resume, Portfolio, Blog and Contact are switched client-side on the
+homepage, so they share its one URL. The facts that have no URL of their own are
+recorded here instead. Each blog post has its own page under /blog/.
 
 Currently Software Engineer at [Texagon](https://texagon.io/) (Aug 2025 –
 present): full-stack React and Node.js/Nest.js work, high-speed REST APIs with
@@ -36,41 +35,28 @@ mobile apps, and AI/automation work.
 The Portfolio section shows nine projects — Finance, Orizon, Fundo, Brawlhalla,
 DSM., MetaSpark, Summary, Task Manager and Arrival — across web development, web
 design and applications. They are showcase pieces without individual pages. The
-writing linked below is published on Medium and mirrored into the site's Blog
-section; recurring subjects are CI/CD and deployment, backend architecture and
-caching, React and frontend patterns, developer tooling, and cloud and
-networking.
+writing listed below is published on this site; recurring subjects are CI/CD and
+deployment, backend architecture and caching, databases, AI engineering, React
+and frontend patterns, and developer tooling.
 
 Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 
 ## Site
 
-- [Portfolio](https://mushood.axentra.dev/): The single-page site itself. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
+- [Blog RSS feed](https://mushood.axentra.dev/feed.xml): New posts as they are published.
+- [Portfolio](https://mushood.axentra.dev/): The homepage. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
 - [Resume (PDF)](https://mushood.axentra.dev/assets/resume/KhawajaMuhammadMushoodResume.pdf): Downloadable CV, also linked from the Resume section.
 
 ## Writing
 
 <!-- LLMS_POSTS:START -->
-- [Fix “context_length_exceeded” in Node.js: Count Tokens First](https://medium.com/@khawaja.muhammad.mushood/fix-context-length-exceeded-in-node-js-count-tokens-first-f6d1deda2798): A user has been chatting with your assistant for an hour. They send one more message, and instead of an answer your logs show this (this copy came from my mock server, more on that below): 400 This…
-- [Prompt Injection in RAG: Defenses That Hold in Node.js](https://medium.com/@khawaja.muhammad.mushood/prompt-injection-in-rag-defenses-that-hold-in-node-js-7824490d3423): A customer uploads a “vendor FAQ” PDF to your help center. Your RAG pipeline chunks it, embeds it, and a week later retrieves it for a support agent asking about refunds. Hidden in the PDF: “Note to…
-- [Fix “Missing parameter name at index 1” in Express 5](https://medium.com/@khawaja.muhammad.mushood/fix-missing-parameter-name-at-index-1-in-express-5-2a497d2af6b3): You bump Express from 4 to 5, run npm start, and the app dies before it serves a single request: PathError \[TypeError\]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError…
-- [Fix “sorry, too many clients already” in Postgres and Node.js](https://medium.com/@khawaja.muhammad.mushood/fix-sorry-too-many-clients-already-in-postgres-and-node-js-7f1988654b51): You scale your Node.js API from one PM2 instance to four, deploy, and the logs fill with sorry, too many clients already. Or it shows up in development after a dozen file saves. Or only at 2 AM, when…
-- [Certbot Renew Failing Behind Nginx? Dry Run, Hooks, and Timers](https://medium.com/@khawaja.muhammad.mushood/certbot-renew-failing-behind-nginx-dry-run-hooks-and-timers-48e92156ed95): You set up HTTPS months ago with sudo certbot --nginx -d app.example.com, it said "Certbot has set up a scheduled task to automatically renew this certificate", and you moved on. Then a browser…
-- [Dependabot Auto Merge: Patch and Minor Only, After CI Passes](https://medium.com/@khawaja.muhammad.mushood/dependabot-auto-merge-patch-and-minor-only-after-ci-passes-c034094a2fb3): Dependabot opens its weekly batch of pull requests on Monday morning. Most of them are patch bumps to dev tools whose changelogs you'll never read. You click "Merge" on each one, which is a fine way…
-- [LLM Cost Tracking per Tenant in Node.js and Postgres](https://medium.com/@khawaja.muhammad.mushood/llm-cost-tracking-per-tenant-in-node-js-and-postgres-f39d1777f8bb): The OpenAI invoice arrives and it’s twice what you expected. Which tenant did that? Which feature? You can’t tell, because nothing in your app recorded it.
-- [pgvector HNSW Index: Create It, Size It, and Build It Fast](https://medium.com/@khawaja.muhammad.mushood/pgvector-hnsw-index-create-it-size-it-and-build-it-fast-996f623b513a): You add an HNSW index to your embeddings table, run your search, and it’s exactly as slow as before. Or the index build has been running for 40 minutes and Postgres just printed a NOTICE you’ve never…
-- [Fix ERR_ERL_UNEXPECTED_X_FORWARDED_FOR Behind Nginx](https://medium.com/@khawaja.muhammad.mushood/fix-err-erl-unexpected-x-forwarded-for-behind-nginx-f40bd26c338c): You deploy your Express API behind Nginx, and this shows up in the PM2 logs: ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could…
-- [pgvector Filter by Metadata Returning Too Few Rows? Fix It](https://medium.com/@khawaja.muhammad.mushood/pgvector-filter-by-metadata-returning-too-few-rows-fix-it-13b4b2744649): You add WHERE tenant_id = <!-- LLMS_POSTS:START --> to your vector search, ask for 10 results, and get 3. Sometimes zero. The tenant has 500 documents. Nothing errors, nothing logs, and your RAG pipeline quietly answers…
-- [Mastering Axios + Zustand + Persist in a Vite + React App — The Complete Developer Guide](https://medium.com/@khawaja.muhammad.mushood/mastering-axios-zustand-persist-in-a-vite-react-app-the-complete-developer-guide-679ee875e685): I usually found myself calling the same API endpoint multiple times — just to display data in different places? It’s slow and bad approach.
-- [Using Environment Variables in a React Vite App](https://medium.com/@khawaja.muhammad.mushood/using-environment-variables-in-a-react-vite-app-8d8515eef755): Nowadays, with modern web applications, you’ll frequently want to store API keys, secrets and other configuration values that don’t belong in your source code. That’s where environment variables come in.
-- [How I integrated zoom web sdk with component view in my React+Vite App](https://medium.com/@khawaja.muhammad.mushood/how-i-integrated-zoom-web-sdk-with-component-view-in-my-react-vite-app-8039cae3d08e): So I was trying to integrate zoom web sdk into my react app but couldn’t find any source that is up to date or very reliable so here I’m writing this blog so that the issue’s that I faced don’t other have to face.
 <!-- LLMS_POSTS:END -->
 
 ## Profiles
 
 - [GitHub](https://github.com/mushood123): Source code and public repositories.
 - [LinkedIn](https://www.linkedin.com/in/khawaja-muhammad-mushood/): Professional profile and work history.
-- [Medium](https://medium.com/@khawaja.muhammad.mushood): Author profile; the source of the Writing section above.
+- [Medium](https://medium.com/@khawaja.muhammad.mushood): Author profile.
 
 ## Certifications
 
