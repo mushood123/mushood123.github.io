@@ -1745,6 +1745,7 @@ a.btn:hover .icon {
 
   .resume .page-band {
     --fg: var(--ink);
+    --fg-soft: var(--ink);
     --rule: var(--line);
 
     margin: 0;
