@@ -168,6 +168,10 @@ markdown.renderer.rules.image = (tokens, index, options, env, self) => {
   return token.meta?.figure && caption ? `${image}<figcaption>${escapeHtml(caption)}</figcaption>` : image;
 };
 
+/** Wide tables scroll inside their own focusable box, so the keyboard can reach all of them. */
+markdown.renderer.rules.table_open = () => '<div class="table-scroll" role="region" aria-label="Table" tabindex="0">\n<table>\n';
+markdown.renderer.rules.table_close = () => "</table>\n</div>\n";
+
 const buildExcerpt = (html) => {
   const blocks = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)]
     .map((match) => collapse(decodeEntities(match[1].replace(/<[^>]+>/g, ""))))
@@ -492,6 +496,9 @@ writePage({
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Khawaja Muhammad Mushood, Senior AI Engineer, founder of Axentra" />
     <meta name="twitter:image:alt" content="Khawaja Muhammad Mushood, Senior AI Engineer, founder of Axentra" />
+    <meta name="twitter:url" content="${SITE_URL}/" />
+    <meta name="twitter:creator" content="@mushood" />
+    <meta name="twitter:site" content="@mushood" />
     <meta name="keywords" content="Senior AI Engineer, AI Engineer, Founder of Axentra, Software Engineer, Full-stack Developer, React Developer, Node.js Developer, Mobile Developer, React Native, TypeScript, PostgreSQL, AWS, Mushood, Khawaja Muhammad Mushood, Web Development, AI Automation" />`,
   headScript: `<script>
       // Resume, Portfolio and Blog used to be tabs at /#resume, /#portfolio, /#blog and /#blog/2.

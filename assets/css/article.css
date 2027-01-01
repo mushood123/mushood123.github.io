@@ -190,12 +190,12 @@
   text-align: center;
 }
 
-/* a wide table scrolls by itself rather than widening the page */
-.post-body table {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
+/* a wide table scrolls in its own box rather than widening the page */
+.table-scroll {
   overflow-x: auto;
+}
+
+.post-body table {
   border-collapse: collapse;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
