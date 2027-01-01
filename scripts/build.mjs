@@ -367,7 +367,7 @@ ${posts.filter((post) => post.date.getUTCFullYear() === year).map(renderPostRow)
 
 const renderPagerLink = (item, label, rel) =>
   item
-    ? `<a class="post-pager-link" href="${item.path}" rel="${rel}"><span class="post-pager-label">${icon("arrow")} ${label}</span> ${escapeHtml(item.title)}</a>`
+    ? `<a class="post-pager-link" href="${item.path}" rel="${rel}"><span class="post-pager-label">${rel === "prev" ? `${icon("arrow")} ${label}` : `${label} ${icon("arrow")}`}</span> ${escapeHtml(item.title)}</a>`
     : "";
 
 const NAV = [
@@ -403,7 +403,7 @@ const sitemap = [];
  * One page: the layout around a body template. `path` is its URL; a path ending
  * in .html (the 404) is not indexed.
  */
-const writePage = ({ path, body, values = {}, title, socialTitle = title, description, image = SOCIAL_IMAGE, ogType = "website", meta = "", headScript = "", article = false, home = false, lastmod, schemas = [] }) => {
+const writePage = ({ path, body, values = {}, title, socialTitle = title, description, image = SOCIAL_IMAGE, ogType = "website", meta = "", headScript = "", article = false, lastmod, schemas = [] }) => {
   const indexed = !path.endsWith(".html");
   const url = `${SITE_URL}${path}`;
   write(
@@ -420,8 +420,9 @@ const writePage = ({ path, body, values = {}, title, socialTitle = title, descri
       index: indexed
         ? `<link rel="canonical" href="${url}" />\n    <meta name="robots" content="index, follow" />`
         : '<meta name="robots" content="noindex" />',
-      themeColor: home ? "#2b36f5" : "#f1efe9",
-      headerState: home ? ' data-over="cobalt"' : "",
+      // every page but the articles opens on a cobalt field, which the header joins
+      themeColor: article ? "#f1efe9" : "#2b36f5",
+      headerState: article ? "" : " data-over",
       styles: article ? '<link rel="stylesheet" href="/assets/css/article.css" />' : "",
       scripts: article ? '<script src="/assets/js/article.js" defer></script>' : "",
       nav: renderNav(path),
@@ -487,7 +488,6 @@ const HOME_DESCRIPTION =
 
 writePage({
   path: "/",
-  home: true,
   body: "home.html",
   title: "Mushood | Senior AI Engineer, Founder of Axentra",
   description: HOME_DESCRIPTION,
