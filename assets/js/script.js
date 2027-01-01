@@ -1,87 +1,5 @@
 "use strict";
 
-// theme preference
-const THEME_STORAGE_KEY = "themePreference";
-const themeMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const themeButtons = document.querySelectorAll("[data-theme-option]");
-const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-
-const getStoredThemePreference = function () {
-  try {
-    const preference = localStorage.getItem(THEME_STORAGE_KEY);
-    return ["system", "light", "dark"].includes(preference)
-      ? preference
-      : "system";
-  } catch (error) {
-    return "system";
-  }
-};
-
-const storeThemePreference = function (preference) {
-  try {
-    if (preference === "system") {
-      localStorage.setItem(THEME_STORAGE_KEY, "system");
-    } else {
-      localStorage.setItem(THEME_STORAGE_KEY, preference);
-    }
-  } catch (error) {
-    // Ignore storage failures so the visible theme control still works.
-  }
-};
-
-const getResolvedTheme = function (preference) {
-  if (preference === "light" || preference === "dark") return preference;
-  return themeMediaQuery.matches ? "dark" : "light";
-};
-
-const applyThemePreference = function (preference) {
-  const resolvedTheme = getResolvedTheme(preference);
-
-  if (preference === "light" || preference === "dark") {
-    document.documentElement.dataset.theme = preference;
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-  }
-
-  document.documentElement.dataset.activeTheme = resolvedTheme;
-
-  if (themeColorMeta) {
-    themeColorMeta.setAttribute(
-      "content",
-      resolvedTheme === "dark" ? "#100F0E" : "#F8F6F2",
-    );
-  }
-
-  for (let i = 0; i < themeButtons.length; i++) {
-    const isActive = themeButtons[i].dataset.themeOption === preference;
-    themeButtons[i].classList.toggle("active", isActive);
-    themeButtons[i].setAttribute("aria-pressed", String(isActive));
-  }
-};
-
-let currentThemePreference = getStoredThemePreference();
-applyThemePreference(currentThemePreference);
-
-for (let i = 0; i < themeButtons.length; i++) {
-  themeButtons[i].addEventListener("click", function () {
-    currentThemePreference = this.dataset.themeOption;
-    storeThemePreference(currentThemePreference);
-    applyThemePreference(currentThemePreference);
-  });
-}
-
-const handleSystemThemeChange = function () {
-  if (currentThemePreference === "system") {
-    applyThemePreference(currentThemePreference);
-  }
-};
-
-if (themeMediaQuery.addEventListener) {
-  themeMediaQuery.addEventListener("change", handleSystemThemeChange);
-} else {
-  themeMediaQuery.addListener(handleSystemThemeChange);
-}
-
 // element toggle function
 const elementToggleFunc = function (elem) {
   elem.classList.toggle("active");
@@ -106,235 +24,241 @@ sidebarBtn.addEventListener("click", function () {
   sidebarBtnLabel.textContent = label;
 });
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// The portfolio and contact sections exist only on the homepage; an article's
+// own page loads this script without them.
+if (document.querySelector("[data-select]")) {
+  // custom select variables
+  const select = document.querySelector("[data-select]");
+  const selectItems = document.querySelectorAll("[data-select-item]");
+  const selectValue = document.querySelector("[data-selecct-value]");
+  const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
-const selectBox = select.closest(".filter-select-box");
+  const selectBox = select.closest(".filter-select-box");
 
-// the .active class drives the list's visibility, aria-expanded mirrors it
-const setSelectOpen = function (isOpen) {
-  select.classList.toggle("active", isOpen);
-  select.setAttribute("aria-expanded", String(isOpen));
-};
+  // the .active class drives the list's visibility, aria-expanded mirrors it
+  const setSelectOpen = function (isOpen) {
+    select.classList.toggle("active", isOpen);
+    select.setAttribute("aria-expanded", String(isOpen));
+  };
 
-select.addEventListener("click", function () {
-  setSelectOpen(!select.classList.contains("active"));
-});
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-    setSelectOpen(false);
-    // the item is hidden along with the list, so hand focus back to the trigger
-    select.focus();
-    setCategory(this.innerText);
+  select.addEventListener("click", function () {
+    setSelectOpen(!select.classList.contains("active"));
   });
-}
 
-// Esc closes an open list, unless focus is somewhere else that owns Esc (the
-// chat panel). Focus on <body> counts as ours: a mouse click on a button does
-// not focus it in Safari.
-document.addEventListener("keydown", function (event) {
-  if (event.key !== "Escape" || !select.classList.contains("active")) return;
-
-  const active = document.activeElement;
-  if (selectBox.contains(active) || active === document.body) {
-    // mark the key as handled so the chat panel's Esc handler leaves it alone:
-    // one Esc closes one layer
-    event.preventDefault();
-    setSelectOpen(false);
-    select.focus();
-  }
-});
-
-// Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
-// left open with no key that dismisses it. relatedTarget is the element gaining
-// focus: null for a click on the list's padding, or in Safari, where a mouse
-// click doesn't focus a button, so those never count as leaving.
-selectBox.addEventListener("focusout", function (event) {
-  if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
-    setSelectOpen(false);
-  }
-});
-
-// Back/Forward changes the section without a click, so close the list there too
-window.addEventListener("hashchange", function () {
-  setSelectOpen(false);
-});
-
-// a click anywhere outside the dropdown closes it; focus stays where the
-// visitor clicked
-document.addEventListener("click", function (event) {
-  if (!selectBox.contains(event.target)) {
-    setSelectOpen(false);
-  }
-});
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-  for (let i = 0; i < filterItems.length; i++) {
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-  }
-};
-
-// The selected category is one piece of state shown by two controls (the button
-// bar from 768px up, the dropdown below), and only one of them is visible at a
-// time. Every selection goes through here so both always say the same thing.
-const setCategory = function (category) {
-  const selectedValue = category.trim().toLowerCase();
-
-  filterFunc(selectedValue);
-
-  for (let i = 0; i < filterBtn.length; i++) {
-    const isSelected =
-      filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
-    filterBtn[i].classList.toggle("active", isSelected);
-    filterBtn[i].setAttribute("aria-pressed", String(isSelected));
-  }
-
-  selectValue.innerText = category.trim();
-};
-
-// add event in all filter button items for large screen
-for (let i = 0; i < filterBtn.length; i++) {
-  filterBtn[i].addEventListener("click", function () {
-    setCategory(this.innerText);
-  });
-}
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-const formBtnLabel = document.querySelector("[data-form-btn-label]");
-const formStatus = document.querySelector("[data-form-status]");
-
-const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
-
-// `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
-// A custom validity error counts for checkValidity() (button stays disabled)
-// and for :user-invalid (the field shows the error style after interaction).
-// Empty values are left to `required`; email fields are already stripped.
-const checkBlankInput = function (input) {
-  const isBlank = input.value !== "" && input.value.trim() === "";
-  input.setCustomValidity(isBlank ? "This field can't be blank." : "");
-};
-
-// True while a submission is in flight. The button stays disabled for that
-// whole time, whatever the visitor types, so a second request can't be sent.
-let isFormSending = false;
-
-// The button is enabled only for a valid form and never mid-send. Every change
-// to either goes through here so the two can't disagree.
-const syncFormBtn = function () {
-  formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
-};
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-    checkBlankInput(this);
-
-    // check form validation
-    syncFormBtn();
-  });
-}
-
-const setFormStatus = function (message, state) {
-  formStatus.textContent = message;
-  formStatus.classList.remove("is-success", "is-error");
-  if (state) {
-    formStatus.classList.add(state);
-  }
-};
-
-// Disabling the focused submit button (and resetting the form) drops focus on
-// <body>, so keyboard and screen-reader users lose their place. Put it back on
-// the given element, unless the visitor has already moved focus somewhere else
-// while the request was in flight.
-const restoreFocus = function (target) {
-  const active = document.activeElement;
-  if (active === document.body || active === formBtn) {
-    target.focus();
-  }
-};
-
-// submit over fetch so the page never navigates away from the answer
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  // one request at a time (Enter in a field can still submit mid-send)
-  if (isFormSending) return;
-
-  for (let i = 0; i < formInputs.length; i++) {
-    checkBlankInput(formInputs[i]);
-  }
-
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
-  // send the text the visitor meant, without stray leading/trailing spaces
-  const formData = new FormData(form);
-  for (let i = 0; i < formInputs.length; i++) {
-    formData.set(formInputs[i].name, formInputs[i].value.trim());
-  }
-
-  isFormSending = true;
-  syncFormBtn();
-  formBtnLabel.textContent = "Sending";
-  setFormStatus("");
-
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: formData,
+  // add event in all select items
+  for (let i = 0; i < selectItems.length; i++) {
+    selectItems[i].addEventListener("click", function () {
+      setSelectOpen(false);
+      // the item is hidden along with the list, so hand focus back to the trigger
+      select.focus();
+      setCategory(this.innerText);
     });
+  }
 
-    if (!response.ok) {
-      throw new Error("Form endpoint returned " + response.status);
+  // Esc closes an open list, unless focus is somewhere else that owns Esc (the
+  // chat panel). Focus on <body> counts as ours: a mouse click on a button does
+  // not focus it in Safari.
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !select.classList.contains("active")) return;
+
+    const active = document.activeElement;
+    if (selectBox.contains(active) || active === document.body) {
+      // mark the key as handled so the chat panel's Esc handler leaves it alone:
+      // one Esc closes one layer
+      event.preventDefault();
+      setSelectOpen(false);
+      select.focus();
+    }
+  });
+
+  // Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
+  // left open with no key that dismisses it. relatedTarget is the element gaining
+  // focus: null for a click on the list's padding, or in Safari, where a mouse
+  // click doesn't focus a button, so those never count as leaving.
+  selectBox.addEventListener("focusout", function (event) {
+    if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
+      setSelectOpen(false);
+    }
+  });
+
+  // Back/Forward changes the section without a click, so close the list there too
+  window.addEventListener("hashchange", function () {
+    setSelectOpen(false);
+  });
+
+  // a click anywhere outside the dropdown closes it; focus stays where the
+  // visitor clicked
+  document.addEventListener("click", function (event) {
+    if (!selectBox.contains(event.target)) {
+      setSelectOpen(false);
+    }
+  });
+
+  // filter variables
+  const filterItems = document.querySelectorAll("[data-filter-item]");
+
+  const filterFunc = function (selectedValue) {
+    for (let i = 0; i < filterItems.length; i++) {
+      if (selectedValue === "all") {
+        filterItems[i].classList.add("active");
+      } else if (selectedValue === filterItems[i].dataset.category) {
+        filterItems[i].classList.add("active");
+      } else {
+        filterItems[i].classList.remove("active");
+      }
+    }
+  };
+
+  // The selected category is one piece of state shown by two controls (the button
+  // bar from 768px up, the dropdown below), and only one of them is visible at a
+  // time. Every selection goes through here so both always say the same thing.
+  const setCategory = function (category) {
+    const selectedValue = category.trim().toLowerCase();
+
+    filterFunc(selectedValue);
+
+    for (let i = 0; i < filterBtn.length; i++) {
+      const isSelected =
+        filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
+      filterBtn[i].classList.toggle("active", isSelected);
+      filterBtn[i].setAttribute("aria-pressed", String(isSelected));
     }
 
-    form.reset();
-    // reset empties the fields but not a custom error set while sending
+    selectValue.innerText = category.trim();
+  };
+
+  // add event in all filter button items for large screen
+  for (let i = 0; i < filterBtn.length; i++) {
+    filterBtn[i].addEventListener("click", function () {
+      setCategory(this.innerText);
+    });
+  }
+}
+
+if (document.querySelector("[data-form]")) {
+  // contact form variables
+  const form = document.querySelector("[data-form]");
+  const formInputs = document.querySelectorAll("[data-form-input]");
+  const formBtn = document.querySelector("[data-form-btn]");
+  const formBtnLabel = document.querySelector("[data-form-btn-label]");
+  const formStatus = document.querySelector("[data-form-status]");
+
+  const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
+
+  // `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
+  // A custom validity error counts for checkValidity() (button stays disabled)
+  // and for :user-invalid (the field shows the error style after interaction).
+  // Empty values are left to `required`; email fields are already stripped.
+  const checkBlankInput = function (input) {
+    const isBlank = input.value !== "" && input.value.trim() === "";
+    input.setCustomValidity(isBlank ? "This field can't be blank." : "");
+  };
+
+  // True while a submission is in flight. The button stays disabled for that
+  // whole time, whatever the visitor types, so a second request can't be sent.
+  let isFormSending = false;
+
+  // The button is enabled only for a valid form and never mid-send. Every change
+  // to either goes through here so the two can't disagree.
+  const syncFormBtn = function () {
+    formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
+  };
+
+  // add event to all form input field
+  for (let i = 0; i < formInputs.length; i++) {
+    formInputs[i].addEventListener("input", function () {
+      checkBlankInput(this);
+
+      // check form validation
+      syncFormBtn();
+    });
+  }
+
+  const setFormStatus = function (message, state) {
+    formStatus.textContent = message;
+    formStatus.classList.remove("is-success", "is-error");
+    if (state) {
+      formStatus.classList.add(state);
+    }
+  };
+
+  // Disabling the focused submit button (and resetting the form) drops focus on
+  // <body>, so keyboard and screen-reader users lose their place. Put it back on
+  // the given element, unless the visitor has already moved focus somewhere else
+  // while the request was in flight.
+  const restoreFocus = function (target) {
+    const active = document.activeElement;
+    if (active === document.body || active === formBtn) {
+      target.focus();
+    }
+  };
+
+  // submit over fetch so the page never navigates away from the answer
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    // one request at a time (Enter in a field can still submit mid-send)
+    if (isFormSending) return;
+
     for (let i = 0; i < formInputs.length; i++) {
       checkBlankInput(formInputs[i]);
     }
-    isFormSending = false;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // send the text the visitor meant, without stray leading/trailing spaces
+    const formData = new FormData(form);
+    for (let i = 0; i < formInputs.length; i++) {
+      formData.set(formInputs[i].name, formInputs[i].value.trim());
+    }
+
+    isFormSending = true;
     syncFormBtn();
-    setFormStatus(
-      "Message sent. I'll reply within a couple of days.",
-      "is-success",
-    );
-    // the button is disabled again (empty form), so the message takes focus
-    restoreFocus(formStatus);
-  } catch (error) {
-    console.error("Contact form error:", error);
-    isFormSending = false;
-    syncFormBtn();
-    setFormStatus(
-      "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
-      "is-error",
-    );
-    // the button is live again for a retry
-    restoreFocus(formBtn);
-  } finally {
-    formBtnLabel.textContent = "Send message";
-  }
-});
+    formBtnLabel.textContent = "Sending";
+    setFormStatus("");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Form endpoint returned " + response.status);
+      }
+
+      form.reset();
+      // reset empties the fields but not a custom error set while sending
+      for (let i = 0; i < formInputs.length; i++) {
+        checkBlankInput(formInputs[i]);
+      }
+      isFormSending = false;
+      syncFormBtn();
+      setFormStatus(
+        "Message sent. I'll reply within a couple of days.",
+        "is-success",
+      );
+      // the button is disabled again (empty form), so the message takes focus
+      restoreFocus(formStatus);
+    } catch (error) {
+      console.error("Contact form error:", error);
+      isFormSending = false;
+      syncFormBtn();
+      setFormStatus(
+        "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
+        "is-error",
+      );
+      // the button is live again for a retry
+      restoreFocus(formBtn);
+    } finally {
+      formBtnLabel.textContent = "Send message";
+    }
+  });
+}
 
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
@@ -421,31 +345,70 @@ const pageFromHash = function () {
   if (raw === "") return "about";
 
   try {
-    return decodeURIComponent(raw).toLowerCase();
+    const name = decodeURIComponent(raw).toLowerCase();
+    // #blog/2 is the Blog section on its second page of posts
+    return name.startsWith("blog/") ? "blog" : name;
   } catch (error) {
     return "";
+  }
+};
+
+/**
+ * Make the page match the address: an article at /blog/<slug>/, otherwise the
+ * section named by the hash.
+ */
+const route = function () {
+  if (isArticlePath(window.location.pathname)) {
+    showPage("blog");
+    showArticle(window.location.pathname);
+    return;
+  }
+
+  const wasReading = closeArticle();
+  const name = pageFromHash();
+  const wasOnBlog = blogPost.closest("[data-page]").classList.contains("active");
+  if (!showPage(name)) return;
+
+  const pageChanged = name === "blog" && showListPage(listPageFromHash());
+
+  if (name === "blog" && wasReading && !pageChanged) {
+    restoreListPosition();
+  } else if (pageChanged && wasOnBlog) {
+    scrollToBlogPanel();
+  } else {
+    window.scrollTo(0, 0);
   }
 };
 
 // add event to all nav link
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
-    // writing the hash drives showPage through the hashchange handler and
-    // leaves a history entry, so the back button walks the sections
-    window.location.hash = this.dataset.navLink;
+    const target = "/#" + this.dataset.navLink;
+
+    // an article's own page has no other sections to switch to
+    if (!blogList) {
+      window.location.assign(target);
+      return;
+    }
+
+    // from an open article, the tab means the top of the section
+    listScroll = 0;
+
+    // a history entry per section, so the back button walks them
+    if (window.location.pathname + window.location.hash !== target) {
+      window.history.pushState(null, "", target);
+      route();
+    }
   });
 }
 
-window.addEventListener("hashchange", function () {
-  if (showPage(pageFromHash())) {
-    window.scrollTo(0, 0);
-  }
-});
+// Back/Forward, and hashes typed into the address bar
+window.addEventListener("popstate", route);
 
 // honour a deep link like /#resume on first paint
-const initialPage = pageFromHash();
-if (initialPage) {
-  showPage(initialPage);
+if (blogList) {
+  showPage(pageFromHash());
+  showListPage(listPageFromHash());
 }
 
 // chat variables

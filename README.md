@@ -58,10 +58,9 @@ A modern, responsive personal portfolio website showcasing professional experien
 
 #### Blog Section
 
-- Generated from the Medium RSS feed — see the **Blog Sync** section below
-- Banner images, categories, dates and excerpts pulled straight from the feed
-- Static HTML plus `Blog` structured data, so posts stay crawlable
-- External links to full articles
+- Articles are Markdown files in this repo. They open inside the Blog panel, and each also has its own page at `/blog/<slug>/`
+- Syntax highlighting, copy buttons, light and dark themes
+- `sitemap.xml`, `feed.xml`, `llms.txt` and `BlogPosting` structured data generated from the posts
 
 #### Contact Section
 
@@ -86,59 +85,69 @@ A modern, responsive personal portfolio website showcasing professional experien
 ### External Services
 
 
-- **Medium**: Blog content hosting
+- **GitHub Pages**: Hosting, deployed by GitHub Actions
 
 ## 📁 Project Structure
 
 ```
-Portfolio-FE/
+├── content/blog/              # Blog posts, one Markdown file each
 ├── assets/
-│   ├── css/
-│   │   └── style.css          # Main stylesheet (1882 lines)
-│   ├── images/
-│   │   ├── my-avatar.png      # Profile picture
-│   │   ├── logo.ico           # Favicon
-│   │   ├── icon-*.svg         # Service icons
-│   │   ├── project-*.jpg/png  # Portfolio project images
-│   │   ├── blog-*.jpg         # Blog post thumbnails
-│   │   ├── blog/              # Banners synced from Medium (generated)
-│   │   └── avatar-*.png       # Testimonial avatars
-│   └── js/
-│       └── script.js          # Main JavaScript file
+│   ├── css/style.css          # Site styles
+│   ├── css/article.css        # Article page styles
+│   ├── js/theme.js            # Theme switcher (all pages)
+│   ├── js/script.js           # Homepage behaviour
+│   ├── js/article.js          # Opens articles inside the Blog panel, copy buttons
+│   └── images/blog/<slug>/    # Images used by a post
 ├── scripts/
-│   ├── update-blog.mjs        # Rebuilds the blog section from the Medium feed
-│   └── extra-posts.json       # Posts older than the feed's 10-item window
+│   ├── build.mjs              # Builds the site into _site/
+│   ├── check.mjs              # Fails on broken local links
+│   └── templates/             # Article markup and its <head> tags
 ├── .github/workflows/
-│   └── sync-medium-posts.yml  # Daily blog sync
-├── index.html                 # Main HTML file (1149 lines)
-└── README.md                  # Project documentation
+│   └── deploy.yml             # Build and deploy on push to master
+└── index.html                 # Homepage
 ```
 
-## 📰 Blog Sync
+## 📝 Writing a post
 
-The blog cards in `index.html` are generated from
-[the Medium RSS feed](https://medium.com/feed/@khawaja.muhammad.mushood), so publishing a
-story is the only step needed to get it on the site.
+Create `content/blog/my-post-title.md`. The file name becomes the URL: `/blog/my-post-title/`.
+
+```markdown
+---
+title: "My post title"
+date: 2027-01-15
+category: "Node.js"
+---
+
+The first paragraph is used as the excerpt.
+```
+
+| Field      | Required | Meaning                                              |
+| ---------- | -------- | ---------------------------------------------------- |
+| `title`    | yes      | Page and card title                                  |
+| `date`     | yes      | Publish date, used for ordering                      |
+| `category` | no       | Label on the card (default `Engineering`)            |
+| `excerpt`  | no       | Card and search description                          |
+| `cover`    | no       | Card and social image, e.g. `/assets/images/blog/…`  |
+| `updated`  | no       | Last edit date, used in the sitemap                  |
+| `medium`   | no       | URL of a Medium copy; shows "Also on Medium"         |
+| `draft`    | no       | `true` keeps the post out of the built site          |
+
+Body rules:
+
+- Start headings at `##`; the title is already the page's `<h1>`.
+- Give code blocks a language (` ```bash `). An unknown language fails the build.
+- Put images in `assets/images/blog/<slug>/` and link them from the root. A quoted title becomes a caption: `![alt text](/assets/images/blog/<slug>/1.webp "Caption")`.
+- Raw HTML is not rendered.
+
+The Blog tab shows 6 posts per page; change `POSTS_PER_PAGE` in `scripts/build.mjs` to adjust it.
+
+Preview, then push to `master`:
 
 ```bash
-node scripts/update-blog.mjs
+npm install
+npm run dev      # http://localhost:8000
+npm run check    # broken-link check
 ```
-
-The script rewrites everything between the `BLOG_POSTS` and `BLOG_JSONLD` markers in
-`index.html`, and downloads each banner into `assets/images/blog/` (resized to 800px and
-converted to WebP by Medium's image CDN) so the published page never hotlinks Medium.
-
-`.github/workflows/sync-medium-posts.yml` runs it daily at 06:00 UTC and commits the result
-only when something actually changed. It can also be triggered by hand from the **Actions**
-tab.
-
-Two things are worth knowing when a card looks wrong:
-
-- **The feed only returns the 10 most recent stories.** Anything older has to live in
-  `scripts/extra-posts.json`, which is merged in and sorted by date.
-- **Categories are inferred from Medium tags.** When the guess is off — or a story has no
-  banner image in the feed — add an entry to `OVERRIDES` in `scripts/update-blog.mjs`, keyed
-  by the post id (the hash at the end of the Medium URL).
 
 ## 🎯 Key Features Implementation
 
@@ -212,32 +221,14 @@ Two things are worth knowing when a card looks wrong:
 
 ### Installation
 
-1. **Clone the repository**
+Requires Node.js 22+.
 
-   ```bash
-   git clone <repository-url>
-   cd Portfolio-FE
-   ```
+```bash
+npm install
+npm run dev
+```
 
-2. **Open the project**
-
-   - Simply open `index.html` in your web browser, or
-   - Use a local development server:
-
-   ```bash
-   # Using Python
-   python -m http.server 8000
-
-   # Using Node.js (http-server)
-   npx http-server
-
-   # Using PHP
-   php -S localhost:8000
-   ```
-
-3. **Access the portfolio**
-   - Direct file: `file:///path/to/Portfolio-FE/index.html`
-   - Local server: `http://localhost:8000`
+Then open `http://localhost:8000`. Opening `index.html` directly shows an empty blog, because posts are added at build time.
 
 ## 📝 Customization Guide
 
@@ -267,10 +258,7 @@ Two things are worth knowing when a card looks wrong:
    - Update project images in `assets/images/`
    - Modify project categories
 
-5. **Blog Posts** (`index.html` lines 850-1067)
-   - Add new blog entries
-   - Update Medium article links
-   - Change blog thumbnails
+5. **Blog Posts**: see [Writing a post](#-writing-a-post)
 
 ### Styling Customization
 

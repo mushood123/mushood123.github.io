@@ -3036,3 +3036,88 @@ textarea.form-input::-webkit-resizer {
     scroll-behavior: auto !important;
   }
 }
+
+/* cover for posts that have no image of their own */
+.blog-banner-text {
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, hsla(42, 98%, 58%, 0.22), hsla(42, 98%, 58%, 0.03) 60%),
+    var(--color-surface-muted);
+}
+
+.blog-post-item .blog-banner-text {
+  height: 200px;
+}
+
+.blog-banner-text span {
+  color: var(--color-accent-ink);
+  font-family: var(--ff-display);
+  font-size: var(--fs-1);
+  font-weight: var(--fw-700);
+}
+
+/* pages of the blog list */
+.blog-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-7);
+  white-space: nowrap;
+  color: var(--light-gray);
+}
+
+.blog-pagination a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 6px;
+  color: var(--light-gray);
+  border: 1px solid var(--jet);
+  border-radius: 10px;
+  transition:
+    color var(--transition-1),
+    border-color var(--transition-1);
+}
+
+.blog-pagination a[href]:hover {
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent-ink);
+}
+
+.blog-pagination a[aria-disabled="true"] {
+  opacity: 0.45;
+}
+
+.blog-pagination a[aria-current="page"] {
+  color: var(--color-accent-contrast);
+  background: var(--orange-yellow-crayola);
+  border-color: transparent;
+}
+
+.blog-pagination-numbers {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .blog-pagination a {
+    padding: 0 12px;
+  }
+
+  .blog-pagination-numbers {
+    display: flex;
+  }
+
+  .blog-pagination-status {
+    display: none;
+  }
+}

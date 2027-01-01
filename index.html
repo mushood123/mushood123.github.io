@@ -9,6 +9,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PAGE_HEAD:START -->
     <meta
       name="description"
       content="Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation."
@@ -48,21 +49,22 @@
     <meta name="twitter:image:alt" content="Mushood - Software Engineer" />
     <meta name="twitter:creator" content="@mushood" />
     <meta name="twitter:site" content="@mushood" />
-
-    <!-- Additional Meta Tags -->
-    <meta name="author" content="Khawaja Muhammad Mushood" />
-    <meta name="robots" content="index, follow" />
     <meta
       name="keywords"
       content="Software Engineer, Full-stack Developer, React Developer, Node.js Developer, Mobile Developer, React Native, TypeScript, PostgreSQL, AWS, Mushood, Khawaja Muhammad Mushood, Web Development, AI Automation"
     />
+    <title>Mushood | Software Engineer</title>
+    <!-- PAGE_HEAD:END -->
+
+    <!-- Additional Meta Tags -->
+    <meta name="author" content="Khawaja Muhammad Mushood" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#100F0E" />
 
-    <title>Mushood | Software Engineer</title>
     <!-- favicon -->
     <link
       rel="shortcut icon"
-      href="./assets/images/logo.svg"
+      href="/assets/images/logo.svg"
       type="image/x-icon"
     />
     <script>
@@ -99,7 +101,14 @@
       })();
     </script>
     <!-- custom css link -->
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/article.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Mushood — Engineering Blog"
+      href="/feed.xml"
+    />
     <!-- google font link -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -108,6 +117,7 @@
       rel="stylesheet"
     />
 
+    <!-- PAGE_JSONLD:START -->
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
       {
@@ -412,191 +422,8 @@
       }
     </script>
     <!-- BLOG_JSONLD:START -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "Khawaja Muhammad Mushood — Engineering Blog",
-        "url": "https://medium.com/@khawaja.muhammad.mushood",
-        "author": {
-          "@type": "Person",
-          "name": "Khawaja Muhammad Mushood",
-          "url": "https://mushood.axentra.dev/"
-        },
-        "blogPost": [
-          {
-            "@type": "BlogPosting",
-            "headline": "Before You Rewrite Your Node.js Backend in Go or Rust, Measure This",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/before-you-rewrite-your-node-js-backend-in-go-or-rust-measure-this-18b5cb259ee7",
-            "datePublished": "2026-12-29",
-            "description": "Your language might be the problem. Two numbers will tell you, and they cost less than a rewrite.",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "Node.js",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "How to Fix “GH006: Protected Branch Update Failed” in GitHub Actions",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/how-to-fix-gh006-protected-branch-update-failed-in-github-actions-1cb1ae1d4402",
-            "datePublished": "2026-12-28",
-            "description": "Your workflow can’t push to main, and giving the token more permissions won’t help. Here are three fixes that work, and how to pick one.",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "GitHub Actions",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Fix “context_length_exceeded” in Node.js: Count Tokens First",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/fix-context-length-exceeded-in-node-js-count-tokens-first-f6d1deda2798",
-            "datePublished": "2026-11-08",
-            "description": "A user has been chatting with your assistant for an hour. They send one more message, and instead of an answer your logs show this (this copy came from my mock server, more on that below): 400 This…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "OpenAI",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Prompt Injection in RAG: Defenses That Hold in Node.js",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/prompt-injection-in-rag-defenses-that-hold-in-node-js-7824490d3423",
-            "datePublished": "2026-11-08",
-            "description": "A customer uploads a “vendor FAQ” PDF to your help center. Your RAG pipeline chunks it, embeds it, and a week later retrieves it for a support agent asking about refunds. Hidden in the PDF: “Note to…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "Node.js",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Fix “Missing parameter name at index 1” in Express 5",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/fix-missing-parameter-name-at-index-1-in-express-5-2a497d2af6b3",
-            "datePublished": "2026-11-08",
-            "description": "You bump Express from 4 to 5, run npm start, and the app dies before it serves a single request: PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "Node.js",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Fix “sorry, too many clients already” in Postgres and Node.js",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/fix-sorry-too-many-clients-already-in-postgres-and-node-js-7f1988654b51",
-            "datePublished": "2026-11-08",
-            "description": "You scale your Node.js API from one PM2 instance to four, deploy, and the logs fill with sorry, too many clients already. Or it shows up in development after a dozen file saves. Or only at 2 AM, when…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "PostgreSQL",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Certbot Renew Failing Behind Nginx? Dry Run, Hooks, and Timers",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/certbot-renew-failing-behind-nginx-dry-run-hooks-and-timers-48e92156ed95",
-            "datePublished": "2026-11-06",
-            "description": "You set up HTTPS months ago with sudo certbot --nginx -d app.example.com, it said \"Certbot has set up a scheduled task to automatically renew this certificate\", and you moved on. Then a browser…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "DevOps",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Dependabot Auto Merge: Patch and Minor Only, After CI Passes",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/dependabot-auto-merge-patch-and-minor-only-after-ci-passes-c034094a2fb3",
-            "datePublished": "2026-10-21",
-            "description": "Dependabot opens its weekly batch of pull requests on Monday morning. Most of them are patch bumps to dev tools whose changelogs you'll never read. You click \"Merge\" on each one, which is a fine way…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "GitHub Actions",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "LLM Cost Tracking per Tenant in Node.js and Postgres",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/llm-cost-tracking-per-tenant-in-node-js-and-postgres-f39d1777f8bb",
-            "datePublished": "2026-10-14",
-            "description": "The OpenAI invoice arrives and it’s twice what you expected. Which tenant did that? Which feature? You can’t tell, because nothing in your app recorded it.",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "PostgreSQL",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "pgvector HNSW Index: Create It, Size It, and Build It Fast",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/pgvector-hnsw-index-create-it-size-it-and-build-it-fast-996f623b513a",
-            "datePublished": "2026-10-12",
-            "description": "You add an HNSW index to your embeddings table, run your search, and it’s exactly as slow as before. Or the index build has been running for 40 minutes and Postgres just printed a NOTICE you’ve never…",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "PostgreSQL",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Mastering Axios + Zustand + Persist in a Vite + React App — The Complete Developer Guide",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/mastering-axios-zustand-persist-in-a-vite-react-app-the-complete-developer-guide-679ee875e685",
-            "datePublished": "2025-10-07",
-            "description": "I usually found myself calling the same API endpoint multiple times — just to display data in different places? It’s slow and bad approach.",
-            "image": "https://mushood.axentra.dev/assets/images/blog/zustand.webp",
-            "keywords": "React",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Using Environment Variables in a React Vite App",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/using-environment-variables-in-a-react-vite-app-8d8515eef755",
-            "datePublished": "2025-10-01",
-            "description": "Nowadays, with modern web applications, you’ll frequently want to store API keys, secrets and other configuration values that don’t belong in your source code. That’s where environment variables come in.",
-            "image": "https://mushood.axentra.dev/assets/images/blog/env.webp",
-            "keywords": "Best Practices",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "How I integrated zoom web sdk with component view in my React+Vite App",
-            "url": "https://medium.com/@khawaja.muhammad.mushood/how-i-integrated-zoom-web-sdk-with-component-view-in-my-react-vite-app-8039cae3d08e",
-            "datePublished": "2025-09-30",
-            "description": "So I was trying to integrate zoom web sdk into my react app but couldn’t find any source that is up to date or very reliable so here I’m writing this blog so that the issue’s that I faced don’t other have to face.",
-            "image": "https://mushood.axentra.dev/assets/images/blog-6.jpg",
-            "keywords": "Zoom SDK",
-            "author": {
-              "@type": "Person",
-              "name": "Khawaja Muhammad Mushood"
-            }
-          }
-        ]
-      }
-    </script>
     <!-- BLOG_JSONLD:END -->
+    <!-- PAGE_JSONLD:END -->
   </head>
 
   <body>
@@ -657,7 +484,7 @@
         <div class="sidebar-info">
           <figure class="avatar-box">
             <img
-              src="./assets/images/mushood-300.webp"
+              src="/assets/images/mushood-300.webp"
               alt="Mushood"
               width="300"
               height="412"
@@ -854,6 +681,7 @@
         - #ABOUT
       -->
 
+        <!-- HOME_ONLY:START -->
         <article class="about active" data-page="about">
           <header>
             <h2 class="h2 article-title">About me</h2>
@@ -890,7 +718,7 @@
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/react.svg"
+                    src="/assets/images/react.svg"
                     alt=""
                     width="40"
                     height="36"
@@ -910,7 +738,7 @@
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/nestjs.svg"
+                    src="/assets/images/nestjs.svg"
                     alt=""
                     width="40"
                     height="40"
@@ -930,7 +758,7 @@
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/mob-app.svg"
+                    src="/assets/images/mob-app.svg"
                     alt=""
                     width="40"
                     height="40"
@@ -951,7 +779,7 @@
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/robot.svg"
+                    src="/assets/images/robot.svg"
                     alt=""
                     width="40"
                     height="40"
@@ -981,7 +809,7 @@
             <h2 class="h2 article-title">Resume</h2>
 
             <a
-              href="./assets/resume/KhawajaMuhammadMushoodResume.pdf"
+              href="/assets/resume/KhawajaMuhammadMushoodResume.pdf"
               download="KhawajaMuhammadMushoodResume.pdf"
               class="resume-download-button"
             >
@@ -1872,7 +1700,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-1.jpg"
+                      src="/assets/images/project-1.jpg"
                       alt="finance"
                       loading="lazy"
                       width="600"
@@ -1895,7 +1723,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-2.png"
+                      src="/assets/images/project-2.png"
                       alt="orizon"
                       loading="lazy"
                       width="600"
@@ -1918,7 +1746,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-3.jpg"
+                      src="/assets/images/project-3.jpg"
                       alt="fundo"
                       loading="lazy"
                       width="600"
@@ -1941,7 +1769,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-4.png"
+                      src="/assets/images/project-4.png"
                       alt="brawlhalla"
                       loading="lazy"
                       width="600"
@@ -1964,7 +1792,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-5.png"
+                      src="/assets/images/project-5.png"
                       alt="dsm."
                       loading="lazy"
                       width="600"
@@ -1987,7 +1815,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-6.png"
+                      src="/assets/images/project-6.png"
                       alt="metaspark"
                       loading="lazy"
                       width="600"
@@ -2010,7 +1838,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-7.png"
+                      src="/assets/images/project-7.png"
                       alt="summary"
                       loading="lazy"
                       width="600"
@@ -2033,7 +1861,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-8.jpg"
+                      src="/assets/images/project-8.jpg"
                       alt="task manager"
                       loading="lazy"
                       width="600"
@@ -2056,7 +1884,7 @@
                   <figure class="project-img">
 
                     <img
-                      src="./assets/images/project-9.png"
+                      src="/assets/images/project-9.png"
                       alt="arrival"
                       loading="lazy"
                       width="600"
@@ -2072,404 +1900,43 @@
             </ul>
           </section>
         </article>
+        <!-- HOME_ONLY:END -->
 
         <!--
         - #BLOG
       -->
 
         <article class="blog" data-page="blog">
-          <header>
-            <h2 class="h2 article-title">Blog</h2>
-          </header>
-
-          <section class="blog-posts">
-            <ul class="blog-posts-list">
-            <!-- BLOG_POSTS:START -->
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/before-you-rewrite-your-node-js-backend-in-go-or-rust-measure-this-18b5cb259ee7" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Before You Rewrite Your Node.js Backend in Go or Rust, Measure This"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Node.js</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-12-29">Dec 29, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Before You Rewrite Your Node.js Backend in Go or Rust, Measure This</h3>
-
-                    <p class="blog-text">Your language might be the problem. Two numbers will tell you, and they cost less than a rewrite.</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/how-to-fix-gh006-protected-branch-update-failed-in-github-actions-1cb1ae1d4402" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="How to Fix “GH006: Protected Branch Update Failed” in GitHub Actions"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">GitHub Actions</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-12-28">Dec 28, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">How to Fix “GH006: Protected Branch Update Failed” in GitHub Actions</h3>
-
-                    <p class="blog-text">Your workflow can’t push to main, and giving the token more permissions won’t help. Here are three fixes that work, and how to pick one.</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/fix-context-length-exceeded-in-node-js-count-tokens-first-f6d1deda2798" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Fix “context_length_exceeded” in Node.js: Count Tokens First"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">OpenAI</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-11-08">Nov 8, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Fix “context_length_exceeded” in Node.js: Count Tokens First</h3>
-
-                    <p class="blog-text">A user has been chatting with your assistant for an hour. They send one more message, and instead of an answer your logs show this (this copy came from my mock server, more on that below): 400 This…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/prompt-injection-in-rag-defenses-that-hold-in-node-js-7824490d3423" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Prompt Injection in RAG: Defenses That Hold in Node.js"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Node.js</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-11-08">Nov 8, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Prompt Injection in RAG: Defenses That Hold in Node.js</h3>
-
-                    <p class="blog-text">A customer uploads a “vendor FAQ” PDF to your help center. Your RAG pipeline chunks it, embeds it, and a week later retrieves it for a support agent asking about refunds. Hidden in the PDF: “Note to…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/fix-missing-parameter-name-at-index-1-in-express-5-2a497d2af6b3" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Fix “Missing parameter name at index 1” in Express 5"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Node.js</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-11-08">Nov 8, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Fix “Missing parameter name at index 1” in Express 5</h3>
-
-                    <p class="blog-text">You bump Express from 4 to 5, run npm start, and the app dies before it serves a single request: PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/fix-sorry-too-many-clients-already-in-postgres-and-node-js-7f1988654b51" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Fix “sorry, too many clients already” in Postgres and Node.js"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">PostgreSQL</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-11-08">Nov 8, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Fix “sorry, too many clients already” in Postgres and Node.js</h3>
-
-                    <p class="blog-text">You scale your Node.js API from one PM2 instance to four, deploy, and the logs fill with sorry, too many clients already. Or it shows up in development after a dozen file saves. Or only at 2 AM, when…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/certbot-renew-failing-behind-nginx-dry-run-hooks-and-timers-48e92156ed95" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Certbot Renew Failing Behind Nginx? Dry Run, Hooks, and Timers"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">DevOps</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-11-06">Nov 6, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Certbot Renew Failing Behind Nginx? Dry Run, Hooks, and Timers</h3>
-
-                    <p class="blog-text">You set up HTTPS months ago with sudo certbot --nginx -d app.example.com, it said &quot;Certbot has set up a scheduled task to automatically renew this certificate&quot;, and you moved on. Then a browser…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/dependabot-auto-merge-patch-and-minor-only-after-ci-passes-c034094a2fb3" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Dependabot Auto Merge: Patch and Minor Only, After CI Passes"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">GitHub Actions</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-10-21">Oct 21, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Dependabot Auto Merge: Patch and Minor Only, After CI Passes</h3>
-
-                    <p class="blog-text">Dependabot opens its weekly batch of pull requests on Monday morning. Most of them are patch bumps to dev tools whose changelogs you'll never read. You click &quot;Merge&quot; on each one, which is a fine way…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/llm-cost-tracking-per-tenant-in-node-js-and-postgres-f39d1777f8bb" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="LLM Cost Tracking per Tenant in Node.js and Postgres"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">PostgreSQL</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-10-14">Oct 14, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">LLM Cost Tracking per Tenant in Node.js and Postgres</h3>
-
-                    <p class="blog-text">The OpenAI invoice arrives and it’s twice what you expected. Which tenant did that? Which feature? You can’t tell, because nothing in your app recorded it.</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/pgvector-hnsw-index-create-it-size-it-and-build-it-fast-996f623b513a" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="pgvector HNSW Index: Create It, Size It, and Build It Fast"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">PostgreSQL</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2026-10-12">Oct 12, 2026</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">pgvector HNSW Index: Create It, Size It, and Build It Fast</h3>
-
-                    <p class="blog-text">You add an HNSW index to your embeddings table, run your search, and it’s exactly as slow as before. Or the index build has been running for 40 minutes and Postgres just printed a NOTICE you’ve never…</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/mastering-axios-zustand-persist-in-a-vite-react-app-the-complete-developer-guide-679ee875e685" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog/zustand.webp"
-                      alt="Mastering Axios + Zustand + Persist in a Vite + React App — The Complete Developer Guide"
-                      loading="lazy"
-                      width="800"
-                      height="800"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">React</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2025-10-07">Oct 7, 2025</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Mastering Axios + Zustand + Persist in a Vite + React App — The Complete Developer Guide</h3>
-
-                    <p class="blog-text">I usually found myself calling the same API endpoint multiple times — just to display data in different places? It’s slow and bad approach.</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/using-environment-variables-in-a-react-vite-app-8d8515eef755" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog/env.webp"
-                      alt="Using Environment Variables in a React Vite App"
-                      loading="lazy"
-                      width="800"
-                      height="800"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Best Practices</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2025-10-01">Oct 1, 2025</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Using Environment Variables in a React Vite App</h3>
-
-                    <p class="blog-text">Nowadays, with modern web applications, you’ll frequently want to store API keys, secrets and other configuration values that don’t belong in your source code. That’s where environment variables come in.</p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="https://medium.com/@khawaja.muhammad.mushood/how-i-integrated-zoom-web-sdk-with-component-view-in-my-react-vite-app-8039cae3d08e" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="How I integrated zoom web sdk with component view in my React+Vite App"
-                      loading="lazy"
-                      width="600"
-                      height="394"
-                      class="blog-banner"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Zoom SDK</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2025-09-30">Sep 30, 2025</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">How I integrated zoom web sdk with component view in my React+Vite App</h3>
-
-                    <p class="blog-text">So I was trying to integrate zoom web sdk into my react app but couldn’t find any source that is up to date or very reliable so here I’m writing this blog so that the issue’s that I faced don’t other have to face.</p>
-                  </div>
-                </a>
-              </li>
-            <!-- BLOG_POSTS:END -->
-            </ul>
-          </section>
+          <!-- HOME_ONLY:START -->
+          <div data-blog-list>
+            <header>
+              <h2 class="h2 article-title">Blog</h2>
+            </header>
+
+            <section class="blog-posts">
+              <ul class="blog-posts-list">
+              <!-- BLOG_POSTS:START -->
+              <!-- BLOG_POSTS:END -->
+              </ul>
+
+              <!-- BLOG_PAGINATION:START -->
+              <!-- BLOG_PAGINATION:END -->
+            </section>
+          </div>
+          <!-- HOME_ONLY:END -->
+
+          <!-- an open article replaces the list here (assets/js/article.js) -->
+          <div data-blog-post hidden>
+            <!-- BLOG_POST:START -->
+            <!-- BLOG_POST:END -->
+          </div>
         </article>
 
         <!--
         - #CONTACT
       -->
 
+        <!-- HOME_ONLY:START -->
         <article class="contact" data-page="contact">
           <header>
             <h2 class="h2 article-title">Contact</h2>
@@ -2612,6 +2079,7 @@
             </form>
           </section>
         </article>
+        <!-- HOME_ONLY:END -->
       </div>
     </main>
 
@@ -2628,7 +2096,7 @@
         <div class="chat-header-info">
           <figure class="chat-avatar-box">
             <img
-              src="./assets/images/mushood-96.webp"
+              src="/assets/images/mushood-96.webp"
               alt=""
               width="96"
               height="132"
@@ -2729,7 +2197,9 @@
     <!--
     - custom js link
   -->
-    <script src="./assets/js/script.js"></script>
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/article.js"></script>
+    <script src="/assets/js/script.js"></script>
 
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
