@@ -6,9 +6,12 @@ About, Resume, Portfolio, Blog and Contact are switched client-side on the
 homepage, so they share its one URL. The facts that have no URL of their own are
 recorded here instead. Each blog post has its own page under /blog/.
 
-Currently Software Engineer at [Texagon](https://texagon.io/) (Aug 2025 –
-present): full-stack React and Node.js/Nest.js work, high-speed REST APIs with
-Redis caching, and Supabase integration. Previously Web Developer at
+Currently Senior Software Engineer at [Axentra](https://axentra.dev/) (Dec 2026 –
+present), an AI-native software development agency: full-stack work from React
+Native mobile apps and React/Next.js web interfaces to Node.js/Nest.js backends
+and AI features. Previously Software Engineer at [Texagon](https://texagon.io/)
+(Aug 2025 – Dec 2026): full-stack React and Node.js/Nest.js work, high-speed REST APIs with
+Redis caching, and Supabase integration; before that Web Developer at
 [Code To Kloud](https://codetokloud.com/) (Apr 2025 – Aug 2025), building a
 HIPAA-aligned platform with JWT authentication and a React Native app with token
 refresh and centralised error handling; before that Software Engineer Intern at
@@ -45,7 +48,6 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 
 - [Blog RSS feed](https://mushood.axentra.dev/feed.xml): New posts as they are published.
 - [Portfolio](https://mushood.axentra.dev/): The homepage. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
-- [Resume (PDF)](https://mushood.axentra.dev/assets/resume/KhawajaMuhammadMushoodResume.pdf): Downloadable CV, also linked from the Resume section.
 
 ## Writing
 
@@ -80,5 +82,5 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 ## Optional
 
 - [Site source](https://github.com/mushood123/mushood123.github.io): The repository behind this site — vanilla HTML, CSS and JavaScript, no build step. See its README for structure and local setup.
-- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page and the resume PDF.
+- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page and blog posts.
 - [robots.txt](https://mushood.axentra.dev/robots.txt): Crawl directives.

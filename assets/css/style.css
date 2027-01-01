@@ -1135,46 +1135,6 @@ main {
 /* Stacked, not a title-left / button-right row: from 1024px up the nav bar is
    absolutely positioned over this card's top-right corner, so anything placed
    at the end of the header row lands underneath it. */
-.resume-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 30px;
-}
-
-.resume-header .article-title {
-  margin-bottom: 20px;
-}
-
-/* The CV is the highest-intent action on the page. It used to be a small grey
-   chip floated next to "My skills", about 2,700px down. */
-.resume-download-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: var(--orange-yellow-crayola);
-  color: var(--color-accent-contrast);
-  font-family: var(--ff-mono);
-  font-size: var(--fs-8);
-  font-weight: var(--fw-500);
-  letter-spacing: 0.04em;
-  box-shadow: var(--shadow-2);
-  transition: var(--transition-1);
-}
-
-.resume-download-button:hover,
-.resume-download-button:focus-visible {
-  background: var(--vegas-gold);
-  transform: translateY(-2px);
-}
-
-.resume-download-button .icon {
-  font-size: 14px;
-}
-
 .skill .title-wrapper {
   display: flex;
   align-items: center;

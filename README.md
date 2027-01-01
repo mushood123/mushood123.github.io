@@ -36,7 +36,8 @@ A modern, responsive personal portfolio website showcasing professional experien
 
 - **Education**: BSc in Computer Science from University of Management and Technology (CGPA: 3.7/4.0)
 - **Professional Experience**:
-  - Software Engineer at Texagon (Aug 2025 - Present)
+  - Senior Software Engineer at Axentra (Dec 2026 - Present)
+  - Software Engineer at Texagon (Aug 2025 - Dec 2026)
   - Web Developer at Code To Kloud (April 2025 - Aug 2025)
   - Software Engineer Intern at Arbisoft (July 2024 - Sep 2024)
 - **Skills Visualization**: Interactive progress bars for technical skills including:
