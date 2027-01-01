@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T21:15:12Z",
+  "title": "Design System: Mushood portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f1efe9",
+        "tonalRamp": [
+          "#2d2920",
+          "#514a34",
+          "#736949",
+          "#96885f",
+          "#b0a482",
+          "#c7c0a8",
+          "#dfdbcd",
+          "#f4f3f0"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#e7e4dc",
+        "tonalRamp": [
+          "#2c2921",
+          "#4f4836",
+          "#70664d",
+          "#918564",
+          "#aca286",
+          "#c5beaa",
+          "#dedacf",
+          "#f4f3f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0e0e0c",
+        "tonalRamp": [
+          "#282824",
+          "#47473d",
+          "#666657",
+          "#848471",
+          "#a1a191",
+          "#bdbdb2",
+          "#d9d9d3",
+          "#f3f3f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5f5c55",
+        "tonalRamp": [
+          "#282725",
+          "#46443f",
+          "#646059",
+          "#817d74",
+          "#9f9b93",
+          "#bcb9b4",
+          "#d8d7d4",
+          "#f3f2f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d4d0c5",
+        "tonalRamp": [
+          "#2b2822",
+          "#4c4738",
+          "#6c6550",
+          "#8d8368",
+          "#a8a08a",
+          "#c2bdad",
+          "#dcd9d0",
+          "#f4f3f1"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#2b36f5",
+        "tonalRamp": [
+          "#0c0f40",
+          "#060d7f",
+          "#0812b4",
+          "#0b17ea",
+          "#3c46f6",
+          "#777ef9",
+          "#b1b5fb",
+          "#eaeafb"
+        ]
+      },
+      "cobalt-600": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "#1f28c9",
+        "tonalRamp": [
+          "#11133b",
+          "#121773",
+          "#1921a3",
+          "#212ad4",
+          "#4e56e4",
+          "#8389ec",
+          "#b8bbf4",
+          "#ebecf9"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime",
+        "canonical": "#d4ff3f",
+        "tonalRamp": [
+          "#36430a",
+          "#678500",
+          "#92bd00",
+          "#bef500",
+          "#d1ff33",
+          "#dfff70",
+          "#edffad",
+          "#f8fce9"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#c2261d",
+        "tonalRamp": [
+          "#3b1311",
+          "#731711",
+          "#a42019",
+          "#d52a20",
+          "#e4564e",
+          "#ec8983",
+          "#f4bbb8",
+          "#f9eceb"
+        ]
+      },
+      "fg-soft-on-dark": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "canonical": "rgb(255 255 255 / 0.78)"
+      },
+      "rule-on-dark": {
+        "role": "neutral",
+        "displayName": "Faint White",
+        "canonical": "rgb(255 255 255 / 0.25)"
+      },
+      "control-on-dark": {
+        "role": "neutral",
+        "displayName": "Control White",
+        "canonical": "rgb(255 255 255 / 0.75)"
+      },
+      "error-on-dark": {
+        "role": "status",
+        "displayName": "Pale Error",
+        "canonical": "#ffd1cc",
+        "tonalRamp": [
+          "#430f0a",
+          "#850d00",
+          "#bd1200",
+          "#f51800",
+          "#ff4733",
+          "#ff7e70",
+          "#ffb5ad",
+          "#fcebe9"
+        ]
+      },
+      "code-comment": {
+        "role": "syntax",
+        "displayName": "Code Comment",
+        "canonical": "#a29e94",
+        "tonalRamp": [
+          "#282724",
+          "#47443e",
+          "#656158",
+          "#837e72",
+          "#a09c92",
+          "#bdbab3",
+          "#d9d7d3",
+          "#f3f3f2"
+        ]
+      },
+      "code-keyword": {
+        "role": "syntax",
+        "displayName": "Code Keyword",
+        "canonical": "#aab1ff",
+        "tonalRamp": [
+          "#0a0e43",
+          "#000b85",
+          "#0010bd",
+          "#0014f5",
+          "#3344ff",
+          "#707cff",
+          "#adb4ff",
+          "#e9eafc"
+        ]
+      },
+      "code-number": {
+        "role": "syntax",
+        "displayName": "Code Number",
+        "canonical": "#ffb08a",
+        "tonalRamp": [
+          "#431c0a",
+          "#852b00",
+          "#bd3d00",
+          "#f55000",
+          "#ff7533",
+          "#ff9f70",
+          "#ffc8ad",
+          "#fcefe9"
+        ]
+      },
+      "code-name": {
+        "role": "syntax",
+        "displayName": "Code Name",
+        "canonical": "#86dcea",
+        "tonalRamp": [
+          "#12353a",
+          "#146471",
+          "#1c8ea1",
+          "#24b8d1",
+          "#51cde1",
+          "#85dcea",
+          "#b9ebf3",
+          "#ecf7f9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero name only."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "h1 of work, writing, resume and project pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "post-title": {
+        "displayName": "Post Title",
+        "purpose": "Article h1."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Project rows, service headings, latest post."
+      },
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Cards, roles, footer name."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "About opening and project taglines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Metadata."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Dates and role periods."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chat-float",
+        "value": "0 24px 60px -20px rgb(14 14 12 / 0.5)",
+        "purpose": "Floating chat panel from 768px; the only shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared easing."
+      },
+      {
+        "name": "fast",
+        "value": "0.2s",
+        "purpose": "Colour transitions."
+      },
+      {
+        "name": "view-transition",
+        "value": "0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cover grows into its project page."
+      },
+      {
+        "name": "settle",
+        "value": "translateY(2.5rem) to 0; name 1s (second line delayed 0.06s), portrait 1.2s delayed 0.1s",
+        "purpose": "Home hero, once on load."
+      },
+      {
+        "name": "cover-zoom",
+        "value": "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cover hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "description": "Default action on paper.",
+      "html": "<button class=\"ds-btn ds-primary\">Get in touch</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.6rem 1.4rem;border:1.5px solid transparent;border-radius:999px;font:600 .95rem/1.1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}.ds-primary{background:#0e0e0c;color:#f1efe9}.ds-primary:hover{background:#2b36f5;color:#fff}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "description": "Secondary action.",
+      "html": "<button class=\"ds-btn ds-outline\">Full resume</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.6rem 1.4rem;border:1.5px solid transparent;border-radius:999px;font:600 .95rem/1.1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}.ds-outline{background:none;color:#0e0e0c;border-color:#0e0e0c}.ds-outline:hover{background:#0e0e0c;color:#f1efe9}",
+      "refersTo": "button-outline"
+    },
+    {
+      "name": "Lime button",
+      "kind": "button",
+      "description": "Main action on cobalt or ink only.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn ds-lime\">See the work</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.6rem 1.4rem;border:1.5px solid transparent;border-radius:999px;font:600 .95rem/1.1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}.ds-field{background:#2b36f5;padding:1.5rem}.ds-lime{background:#d4ff3f;color:#0e0e0c}.ds-lime:hover{background:#fff}.ds-lime:focus-visible{outline-color:#d4ff3f}",
+      "refersTo": "button-lime"
+    },
+    {
+      "name": "Filter chip",
+      "kind": "chip",
+      "description": "Portfolio filter; pressed fills ink.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Education</button>",
+      "css": ".ds-chip{min-height:44px;padding:.4rem 1rem;border:1px solid #5f5c55;border-radius:999px;background:none;color:#0e0e0c;font:500 .95rem Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-chip:hover,.ds-chip[aria-pressed=true]{border-color:#0e0e0c;background:#0e0e0c;color:#f1efe9}.ds-chip:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}",
+      "refersTo": "chip"
+    },
+    {
+      "name": "Underline field",
+      "kind": "input",
+      "description": "Contact form field.",
+      "html": "<label class=\"ds-label\">Full name<input class=\"ds-input\" type=\"text\"></label>",
+      "css": ".ds-label{display:block;color:#0e0e0c;font:600 .875rem Inter,system-ui,sans-serif}.ds-input{display:block;width:100%;min-height:48px;padding:.6rem 0;border:0;border-bottom:1.5px solid #5f5c55;border-radius:0;background:none;font:400 1.0625rem Inter,system-ui,sans-serif}.ds-input:focus-visible{outline:2px solid #2b36f5;outline-offset:3px;border-color:#2b36f5}.ds-input:user-invalid{border-bottom:3px solid #c2261d}",
+      "refersTo": "input"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "description": "Wordmark and links on paper.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">Mushood</a><a href=\"#\">Work</a><a href=\"#\" aria-current=\"page\">Writing</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2rem;padding:.75rem 2rem;background:#f1efe9}.ds-nav a{color:#0e0e0c;font:500 .95rem Inter,system-ui,sans-serif;text-decoration:underline 1.5px transparent;text-underline-offset:.2em}.ds-nav a:hover,.ds-nav a[aria-current]{text-decoration-color:currentColor}.ds-nav a:hover{color:#2b36f5}.ds-nav a:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}.ds-nav .ds-mark{font:700 1.5rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em}"
+    },
+    {
+      "name": "Index row",
+      "kind": "custom",
+      "description": "Project by name, between hairlines.",
+      "html": "<a class=\"ds-row\" href=\"#\"><b>Marshal</b><span>Evidence-backed drafting for construction project documents.</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:1.5rem;padding:1.35rem 0;border-block:1px solid #d4d0c5;color:#0e0e0c;text-decoration:none;font:400 1.0625rem/1.6 Inter,system-ui,sans-serif}.ds-row b{font:650 2rem/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em}.ds-row span{color:#5f5c55}.ds-row svg{transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1)}.ds-row:hover{color:#2b36f5}.ds-row:hover svg{transform:translateX(4px)}.ds-row:focus-visible{outline:2px solid #2b36f5;outline-offset:3px}"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "description": "Article code with copy button.",
+      "html": "<div class=\"ds-code\"><button class=\"ds-copy\">Copy</button><pre><code>const total = items.length;</code></pre></div>",
+      "css": ".ds-code{position:relative;border-radius:20px;background:#0e0e0c;color:#f1efe9;padding:3rem 1.25rem 1.25rem}.ds-code pre{overflow-x:auto;font:400 .8125rem/1.7 'JetBrains Mono',ui-monospace,monospace;font-variant-ligatures:none}.ds-copy{position:absolute;top:.625rem;right:.625rem;min-width:4.5rem;min-height:32px;border:1px solid rgb(255 255 255/.4);border-radius:999px;background:#0e0e0c;color:#fff;font:600 .8125rem Inter,system-ui,sans-serif;cursor:pointer}.ds-copy:hover{border-color:#d4ff3f;background:#d4ff3f;color:#0e0e0c}.ds-copy:focus-visible{outline:2px solid #d4ff3f;outline-offset:3px}",
+      "refersTo": "code-block"
+    }
+  ],
+  "narrative": {
+    "northStar": "The engineer in front of his own name",
+    "overview": "On the home page the cut-out portrait stands in front of the name, on a cobalt field. The picture is the idea: an individual inside the Axentra brand. Mushood founded Axentra, so the site takes its palette and type from axentra.dev, but it is a personal site. The name is the wordmark and the Axentra logo is not used.\n\nThe pages are built from flat fields (paper, cobalt, ink), large Bricolage Grotesque titles, pill controls and hairline rows. Articles are quieter: one narrow column on paper, with ink code blocks. The theme is light only, by choice.\n\nThese differences from Axentra are deliberate:\n\n- No marquee, rotating phrase, count-up statistics, carousel or stacked closing calls to action.\n- No small label above headings and no 01 to 04 numbering.\n- Form borders use `muted`, not `line`. `line` is 1.34:1 on paper and fails the WCAG 3:1 minimum for controls.\n- The name is the wordmark.\n- The home hero name is larger than the usual display cap, because of the layout Mushood chose.",
+    "keyCharacteristics": [
+      "Paper ground, cobalt and ink fields, lime only on the dark ones.",
+      "Poster-size titles in Bricolage Grotesque, text in Inter.",
+      "Pill buttons and chips, underline form fields.",
+      "Rows separated by 1px rules instead of boxes.",
+      "Flat surfaces.",
+      "Works without JavaScript."
+    ],
+    "rules": [
+      {
+        "name": "The Lime on Dark Rule",
+        "body": "Lime sits only on ink or cobalt. On paper it is about 1:1 and invisible. A lime button is allowed on those fields; lime text on paper is not.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Variables Rule",
+        "body": "Components use `--fg`, `--fg-soft`, `--rule`, `--control`, `--accent`, `--accent-hover` and `--invalid`. The `.on-dark` class redefines them, so a component never names a colour twice. `.on-dark` paints ink; `.hero`, `.contact`, `.page-band` and `.not-found` override the background to cobalt.",
+        "section": "colors"
+      },
+      {
+        "name": "The 96px Rule",
+        "body": "Display type stops at 96px (6rem). The home hero name is the only exception, up to 216px.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Ligatures Rule",
+        "body": "Code sets `font-variant-ligatures: none`, so `<=>` and `!=` read as typed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Rule",
+        "body": "Do not add shadows, gradients or blur to page content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put lime only on ink or cobalt.",
+      "**Do** use the role variables and `.on-dark` for anything that can sit on a dark field.",
+      "**Do** use `--control` (`muted` on paper) for form and chip borders.",
+      "**Do** separate list items with 1px `--rule` lines.",
+      "**Do** keep display type at 96px or less outside the home hero name.",
+      "**Do** keep pages usable without JavaScript and honour `prefers-reduced-motion`.",
+      "**Do** keep text and controls at WCAG 2.2 AA."
+    ],
+    "donts": [
+      "**Don't** use `line` as the border of a control.",
+      "**Don't** add shadows, gradients or glass to page content.",
+      "**Don't** add a marquee, rotating phrase, count-up statistics, carousel or stacked closing calls to action.",
+      "**Don't** put a small label above a heading, or number sections 01 to 04.",
+      "**Don't** use the Axentra logo as the wordmark.",
+      "**Don't** add a dark theme; light only is a choice.",
+      "**Don't** add scroll-triggered animation."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "088e6f4b1c726e797cf7aa1e3cfcfe17d5ad382a2147bbcf19082e611464d852"
+  }
+}

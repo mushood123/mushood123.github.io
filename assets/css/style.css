@@ -1688,9 +1688,9 @@ a.btn:hover .icon {
 }
 
 .not-found-title {
-  font-size: clamp(4.25rem, 13vw, 12rem);
+  font-size: var(--size-page);
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.04em;
 }
 
