@@ -1,1 +1,20 @@
-<h1>portfolio</h1>
+      <header class="wrap page-head">
+        <h1 class="page-title">Work</h1>
+        <p class="page-intro">
+          Web, mobile and AI products built by the team at
+          <a href="https://axentra.dev/" target="_blank" rel="noopener noreferrer">Axentra</a>.
+        </p>
+      </header>
+
+      <div class="wrap portfolio">
+        <div class="filter-bar">
+          <ul class="filters" aria-label="Filter projects by category">
+{{filters}}
+          </ul>
+          <p class="filter-status" data-filter-status role="status">{{count}} projects</p>
+        </div>
+
+        <ul class="covers covers-large">
+{{projects}}
+        </ul>
+      </div>

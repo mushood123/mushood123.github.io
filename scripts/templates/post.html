@@ -1,13 +1,15 @@
-<div class="post">
-  <a class="post-back" href="/blog/">← All posts</a>
+<article class="post">
+  <p class="post-back">
+    <a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg> All posts</a>
+  </p>
 
   <header class="post-header">
-    <p class="post-meta">
-      <span class="post-category">{{category}}</span>
+    <p class="post-row-meta">
+      <span>{{category}}</span>
       <time datetime="{{published}}">{{date}}</time>
       <span>{{minutes}} min read</span>
     </p>
-    <h1 class="post-title" tabindex="-1">{{title}}</h1>
+    <h1 class="post-title">{{title}}</h1>
   </header>
 
   <div class="post-body">
@@ -16,8 +18,8 @@
 
   <footer class="post-footer">
     <p class="post-author">
-      <img src="/assets/images/mushood-96.webp" alt="" width="48" height="48" loading="lazy" />
-      <span>Written by <a href="/">Khawaja Muhammad Mushood</a>, a full-stack software engineer.</span>
+      <img src="/assets/images/mushood-96.webp" alt="" width="56" height="56" loading="lazy" />
+      <span>Written by <a href="/">Khawaja Muhammad Mushood</a>, Senior AI Engineer and founder of Axentra.</span>
     </p>
     {{medium}}
   </footer>
@@ -26,4 +28,4 @@
     {{older}}
     {{newer}}
   </nav>
-</div>
+</article>

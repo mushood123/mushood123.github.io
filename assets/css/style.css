@@ -1415,6 +1415,370 @@ a.btn:hover .icon {
   font-size: 1.1875rem;
 }
 
+.page-intro a {
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.page-intro a:hover {
+  color: var(--accent);
+}
+
+/* Label on the left, value on the right: resume and project pages */
+.facts > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  color: var(--fg-soft);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.facts a {
+  display: inline-block;
+}
+
+/* Resume */
+.resume-head {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.resume-section {
+  gap: 2rem;
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.resume-section:last-child {
+  padding-bottom: var(--section);
+}
+
+.skill-group {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.skill-group:last-child {
+  padding-bottom: 0;
+}
+
+.skill-group h3 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.skill-group p {
+  color: var(--fg-soft);
+}
+
+.skill-group p + p {
+  margin-top: 0.75rem;
+}
+
+.skill-name {
+  display: block;
+  color: var(--fg);
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.certificate-groups h3 {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.125rem;
+}
+
+.certificates + h3 {
+  margin-top: 2rem;
+}
+
+.certificates {
+  columns: 2 16rem;
+  column-gap: 2rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.certificates li {
+  break-inside: avoid;
+  padding-block: 0.6rem;
+}
+
+.certificates a {
+  display: inline-block;
+  padding-block: 1px;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+}
+
+.certificates span {
+  display: block;
+  color: var(--fg-soft);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 768px) {
+  .skill-group {
+    grid-template-columns: 12.5rem 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .resume-head {
+    align-items: end;
+  }
+
+  .resume-section {
+    gap: 2.5rem;
+  }
+
+  .resume-section > .section-title {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
+  }
+}
+
+/* the right column is too narrow here for a second column of its own */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .resume .role,
+  .resume .skill-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Portfolio */
+.portfolio {
+  padding-bottom: var(--section);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.filters {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.js .filters {
+  display: flex;
+}
+
+.filters .chip {
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.chip-count {
+  margin-left: 0.3rem;
+  font-size: var(--size-small);
+  opacity: 0.75;
+}
+
+.filter-status {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 768px) {
+  .covers-large {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem 2rem;
+  }
+}
+
+.covers-large .cover h2 {
+  font-size: var(--size-row);
+  letter-spacing: -0.03em;
+}
+
+.covers-large .cover > .icon {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+}
+
+/* Writing: the year holds the left column while its posts pass */
+.archive {
+  padding-bottom: var(--section);
+}
+
+.post-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+}
+
+/* titles can hold one long token, such as an error name */
+.post-year h3 {
+  overflow-wrap: anywhere;
+}
+
+.post-year + .post-year {
+  margin-top: 5rem;
+}
+
+.post-year h2 {
+  font-size: var(--size-title);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 1024px) {
+  .post-year {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .post-year h2 {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
+    padding-top: 1.25rem;
+  }
+}
+
+/* 404 */
+.not-found {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header));
+  padding-block: var(--section);
+  background: var(--cobalt);
+}
+
+.not-found-title {
+  font-size: clamp(4.25rem, 13vw, 12rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.not-found-text {
+  margin-block: 2rem;
+  font-size: 1.1875rem;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Print: the resume as a plain black and white document */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    min-height: 0;
+    background: var(--white);
+  }
+
+  .site-header,
+  .site-footer,
+  .chat-container,
+  .skip-link {
+    display: none !important;
+  }
+
+  .resume {
+    --fg-soft: var(--ink);
+  }
+
+  .resume a {
+    text-decoration: none;
+  }
+
+  .resume .split {
+    display: block;
+  }
+
+  .resume.resume .wrap {
+    width: 100%;
+  }
+
+  .resume .page-head {
+    padding-block: 0 1.5rem;
+  }
+
+  .resume .page-title {
+    font-size: 2.5rem;
+  }
+
+  .resume .page-intro {
+    margin-block: 0.5rem 1rem;
+  }
+
+  .resume .facts > div {
+    padding-block: 0.25rem;
+  }
+
+  .resume-section,
+  .resume-section:last-child {
+    padding-bottom: 1.75rem;
+  }
+
+  .resume .section-title {
+    position: static;
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+    break-after: avoid;
+  }
+
+  .resume .role,
+  .resume .skill-group {
+    grid-template-columns: 10rem 1fr;
+    padding-block: 0.75rem;
+    break-inside: avoid;
+  }
+
+  .resume .role h3 + p {
+    max-width: none;
+  }
+
+  .resume .skill-name {
+    display: inline;
+    margin-right: 0.5em;
+    font-size: inherit;
+  }
+
+  .resume .skill-group p + p {
+    margin-top: 0.25rem;
+  }
+
+  .certificate-groups h3 {
+    break-after: avoid;
+  }
+
+  .resume .certificates {
+    columns: 3;
+    font-size: 0.875rem;
+  }
+
+  .resume .certificates li {
+    padding-block: 0.35rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,28 +1,52 @@
-<div class="post">
-  <a class="post-back" href="/portfolio/">← All projects</a>
+<article class="post project">
+  <p class="post-back wrap">
+    <a href="/portfolio/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg> All projects</a>
+  </p>
 
-  <header class="post-header">
-    <p class="post-meta">
-      <span class="post-category">{{category}}</span>
-      <span>{{type}}</span>
-    </p>
-    <h1 class="post-title project-page-title" tabindex="-1">{{title}}</h1>
-    <p class="project-tagline">{{tagline}}</p>
-    <p class="project-links">
-      <a href="{{live}}" target="_blank" rel="noopener noreferrer">Visit {{title}} ↗</a>
-      <a href="{{caseStudy}}" target="_blank" rel="noopener noreferrer">Axentra case study ↗</a>
-    </p>
+  <header class="project-head wrap">
+    <div>
+      <h1 class="page-title">{{title}}</h1>
+      <p class="project-tagline">{{tagline}}</p>
+    </div>
+
+    <div>
+      <dl class="facts">
+        <div>
+          <dt>Category</dt>
+          <dd>{{category}}</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>{{type}}</dd>
+        </div>
+      </dl>
+      <p class="project-links">
+        <a class="btn btn-primary" href="{{live}}" target="_blank" rel="noopener noreferrer">Visit {{title}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"></use></svg></a>
+        <a class="btn btn-outline" href="{{caseStudy}}" target="_blank" rel="noopener noreferrer">Axentra case study <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"></use></svg></a>
+      </p>
+    </div>
   </header>
 
-  <div class="post-body">
+  <img
+    class="project-cover wrap"
+    src="{{coverSmall}}"
+    srcset="{{coverSmall}} 800w, {{cover}} {{coverWidth}}w"
+    sizes="(min-width: 1440px) 1320px, 92vw"
+    alt="{{coverAlt}}"
+    width="{{coverWidth}}"
+    height="{{coverHeight}}"
+    fetchpriority="high"
+    style="view-transition-name: cover-{{slug}}"
+  />
 
+  <div class="post-body">
 {{content}}
   </div>
 
   <footer class="post-footer">
     <p class="post-author">
-      <img src="/assets/images/mushood-96.webp" alt="" width="48" height="48" loading="lazy" />
-      <span>Built by the team at <a href="https://axentra.dev/" target="_blank" rel="noopener noreferrer">Axentra</a>, where <a href="/">Khawaja Muhammad Mushood</a> is a Senior Software Engineer.</span>
+      <img src="/assets/images/mushood-96.webp" alt="" width="56" height="56" loading="lazy" />
+      <span>Built by the team at <a href="https://axentra.dev/" target="_blank" rel="noopener noreferrer">Axentra</a>, founded by <a href="/">Khawaja Muhammad Mushood</a>.</span>
     </p>
   </footer>
 
@@ -30,4 +54,4 @@
     {{previous}}
     {{next}}
   </nav>
-</div>
+</article>

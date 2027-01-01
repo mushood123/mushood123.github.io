@@ -310,8 +310,7 @@ ${group.items
   .map(
     (item) => `              <li>
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a>
-                <span class="certificate-issuer">${escapeHtml(item.issuer)}</span>
-                <span class="certificate-topics">${escapeHtml(item.topics)}</span>
+${item.issuer === group.name ? "" : `                <span class="certificate-issuer">${escapeHtml(item.issuer)}</span>\n`}                <span class="certificate-topics">${escapeHtml(item.topics)}</span>
               </li>`,
   )
   .join("\n")}
@@ -324,9 +323,11 @@ const renderSkills = (groups) =>
     .map(
       (group) => `            <div class="skill-group">
               <h3>${escapeHtml(group.name)}</h3>
+              <div>
 ${group.groups
-  .map(({ name, items }) => `              <p>${name ? `<span class="skill-name">${escapeHtml(name)}</span> ` : ""}${escapeHtml(items.join(", "))}</p>`)
+  .map(({ name, items }) => `                <p>${name ? `<span class="skill-name">${escapeHtml(name)}</span> ` : ""}${escapeHtml(items.join(", "))}</p>`)
   .join("\n")}
+              </div>
             </div>`,
     )
     .join("\n");
@@ -361,7 +362,9 @@ ${posts.filter((post) => post.date.getUTCFullYear() === year).map(renderPostRow)
     .join("\n");
 
 const renderPagerLink = (item, label, rel) =>
-  item ? `<a class="post-pager-link" href="${item.path}" rel="${rel}"><span>${label}</span>${escapeHtml(item.title)}</a>` : "";
+  item
+    ? `<a class="post-pager-link" href="${item.path}" rel="${rel}"><span class="post-pager-label">${icon("arrow")} ${label}</span> ${escapeHtml(item.title)}</a>`
+    : "";
 
 const NAV = [
   ["/portfolio/", "Work"],
