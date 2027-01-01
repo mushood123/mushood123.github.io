@@ -286,6 +286,10 @@ button {
   transform: none;
 }
 
+.skip-link:hover {
+  color: var(--lime);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
