@@ -1733,6 +1733,7 @@ a.btn:hover .icon {
 
   .resume a {
     text-decoration: none;
+    transition: none; /* or a print can catch the screen colour */
   }
 
   .resume .split {
