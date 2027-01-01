@@ -1,0 +1,410 @@
+{
+  "education": {
+    "school": "University of Management and Technology",
+    "period": "2021 — 2025",
+    "degree": "BSc in Computer Science",
+    "description": "Graduated with a Bachelor’s in Computer Science (CGPA: 3.7/4.0), where I built a strong foundation in software development, data structures, algorithms, databases, computer networks, and AI/ML. My degree helped me develop a deep understanding of how systems work end-to-end, sharpened my problem-solving skills, and strengthened my ability to design scalable, efficient solutions."
+  },
+  "experience": [
+    {
+      "title": "Founder & Senior AI Engineer",
+      "company": "Axentra",
+      "url": "https://axentra.dev/",
+      "period": "Dec 2026 — Present",
+      "start": "2026-12",
+      "summary": "Works across the full stack, from React Native mobile apps and React/Next.js web interfaces to Node.js and Nest.js backend services and AI features.",
+      "description": "I work across the full stack at Axentra, an AI-native software development agency, from mobile apps to AI features. That covers cross-platform apps in React Native, web interfaces in React and Next.js, backend services and APIs in Node.js and Nest.js with PostgreSQL, and AI features built into the products themselves."
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Texagon",
+      "url": "https://texagon.io/",
+      "period": "Aug 2025 — Dec 2026",
+      "start": "2025-08",
+      "end": "2026-12",
+      "summary": "Built and delivered full-stack web applications using React and Node.js with Nest.js, focusing on performance, scalability, and clean architecture.",
+      "description": "I have built and delivered full-stack web applications using React and Node.js with Nest.js, focusing on performance, scalability, and clean architecture. My work includes implementing high-speed RESTful APIs with Redis caching, optimizing frontend performance, and integrating Supabase services to enhance reliability. Through effective collaboration with cross-functional teams, I successfully delivered multiple projects on time while improving overall system efficiency and user experience."
+    },
+    {
+      "title": "Web Developer",
+      "company": "Code To Kloud",
+      "url": "https://codetokloud.com/",
+      "period": "April 2025 — Aug 2025",
+      "start": "2025-04",
+      "end": "2025-08",
+      "summary": "Developed secure and scalable full-stack applications using React and Node.js with Express, implementing JWT-based authentication and HIPAA-aligned secure coding practices.",
+      "description": "I have developed secure and scalable full-stack applications using React and Node.js with Express, implementing JWT-based authentication and HIPAA-aligned secure coding practices. With PostgreSQL and Prisma ORM, I designed efficient database models and built a high-performance frontend architecture using Redux Toolkit and smart caching. I also developed a complete React Native mobile app with JWT authentication, Context API state management, and a scalable Axios setup for token refreshing and centralized error handling, ensuring reliability and a seamless user experience."
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Arbisoft",
+      "url": "https://arbisoft.com/",
+      "period": "July 2024 — Sep 2024",
+      "start": "2024-07",
+      "end": "2024-09",
+      "summary": "Built mobile applications with secure authentication, mapping integrations, and optimized real-time data flows using Firebase.",
+      "description": "I have hands-on experience building mobile applications with secure authentication, mapping integrations, and optimized real-time data flows using Firebase. My work includes managing state with Redux, Redux Toolkit, and Context API, implementing side effects with Redux Sagas, and ensuring code reliability through snapshot and unit testing with Jest. I designed dynamic UI themes using Styled Components, integrated smooth animations, configured push notifications, and streamlined development through GitHub version control, automated workflows, and CI/CD pipelines using CircleCI. Additionally, I managed dependencies with npm/Yarn and contributed to scalable, maintainable mobile app architectures."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Courses & programs",
+      "items": [
+        {
+          "name": "Supervised Machine Learning: Regression and Classification",
+          "issuer": "DeepLearning.AI & Stanford Online",
+          "topics": "Linear & Logistic Regression · Gradient Descent",
+          "url": "https://coursera.org/share/29d3edf31ce5711670a0f5e8a07f055d"
+        },
+        {
+          "name": "Claude Code in Action",
+          "issuer": "Anthropic",
+          "topics": "Agentic Coding · Claude Code Workflows",
+          "url": "https://verify.skilljar.com/c/6afrbdejsjm4"
+        },
+        {
+          "name": "Introduction to Prompt Engineering",
+          "issuer": "Simplilearn",
+          "topics": "Prompt Design · LLM Fundamentals",
+          "url": "https://certificates.simplicdn.net/share/9681451_9948612_1767617536882.pdf"
+        }
+      ]
+    },
+    {
+      "name": "HackerRank",
+      "items": [
+        {
+          "name": "Software Engineer",
+          "issuer": "HackerRank",
+          "topics": "Problem Solving · SQL · REST API",
+          "url": "https://www.hackerrank.com/certificates/ac7f2f546ae3"
+        },
+        {
+          "name": "Software Engineer Intern",
+          "issuer": "HackerRank",
+          "topics": "Problem Solving · SQL",
+          "url": "https://www.hackerrank.com/certificates/68b51de9692e"
+        },
+        {
+          "name": "Frontend Developer (React)",
+          "issuer": "HackerRank",
+          "topics": "React · CSS · JavaScript",
+          "url": "https://www.hackerrank.com/certificates/90d5010006fe"
+        },
+        {
+          "name": "Problem Solving (Intermediate)",
+          "issuer": "HackerRank",
+          "topics": "HashMaps · Stacks · Queues · Optimal Solutions",
+          "url": "https://www.hackerrank.com/certificates/cd27a1e9e943"
+        },
+        {
+          "name": "Problem Solving (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Arrays · Strings · Sorting · Searching",
+          "url": "https://www.hackerrank.com/certificates/772fead918a8"
+        },
+        {
+          "name": "JavaScript (Intermediate)",
+          "issuer": "HackerRank",
+          "topics": "Design Patterns · Memory Management · Event Loop",
+          "url": "https://www.hackerrank.com/certificates/8fdab235213c"
+        },
+        {
+          "name": "JavaScript (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Functions · Currying · Hoisting · Scope · Inheritance",
+          "url": "https://www.hackerrank.com/certificates/9b6705b5a023"
+        },
+        {
+          "name": "Node.js (Intermediate)",
+          "issuer": "HackerRank",
+          "topics": "Event-Driven Architecture · Concurrency Models",
+          "url": "https://www.hackerrank.com/certificates/97904064388c"
+        },
+        {
+          "name": "SQL (Intermediate)",
+          "issuer": "HackerRank",
+          "topics": "Complex Joins · Unions · Sub-queries",
+          "url": "https://www.hackerrank.com/certificates/8994b39f5570"
+        },
+        {
+          "name": "SQL (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Simple Queries · Relationships · Aggregators",
+          "url": "https://www.hackerrank.com/certificates/07cdf08a0ef0"
+        },
+        {
+          "name": "Angular (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Components · TypeScript · Two-Way Binding · Form Validation",
+          "url": "https://www.hackerrank.com/certificates/fdd96ac55604"
+        },
+        {
+          "name": "Python (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Scalar Types · Control Flow · Collections · Classes",
+          "url": "https://www.hackerrank.com/certificates/843286cfdb88"
+        },
+        {
+          "name": "CSS (Basic)",
+          "issuer": "HackerRank",
+          "topics": "Cascading · Inheritance · Layouts · Box Model",
+          "url": "https://www.hackerrank.com/certificates/ec1cb12a408c"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "groups": [
+        {
+          "items": [
+            "JavaScript",
+            "TypeScript",
+            "Python",
+            "C++",
+            "Bash",
+            "HTML5",
+            "CSS",
+            "JSON",
+            "YAML"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "groups": [
+        {
+          "name": "Frameworks",
+          "items": [
+            "React",
+            "Next.js",
+            "Vite",
+            "Angular"
+          ]
+        },
+        {
+          "name": "Mobile",
+          "items": [
+            "React Native",
+            "Expo",
+            "Push notifications"
+          ]
+        },
+        {
+          "name": "State management",
+          "items": [
+            "Redux",
+            "Redux Toolkit",
+            "Redux Saga",
+            "Zustand",
+            "Context API"
+          ]
+        },
+        {
+          "name": "Routing",
+          "items": [
+            "React Router",
+            "React Navigation",
+            "App Router",
+            "TanStack Router"
+          ]
+        },
+        {
+          "name": "Styling & data fetching",
+          "items": [
+            "Tailwind CSS",
+            "Styled Components",
+            "TanStack Query",
+            "RTK Query",
+            "Axios"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Backend & APIs",
+      "groups": [
+        {
+          "name": "Runtime & frameworks",
+          "items": [
+            "Node.js",
+            "NestJS",
+            "Express",
+            "Fastify",
+            "FastAPI"
+          ]
+        },
+        {
+          "name": "APIs",
+          "items": [
+            "REST API",
+            "GraphQL",
+            "WebSockets",
+            "Webhooks"
+          ]
+        },
+        {
+          "name": "Auth, cache & queues",
+          "items": [
+            "JWT",
+            "AWS Cognito",
+            "Clerk",
+            "BetterAuth",
+            "Redis",
+            "Valkey",
+            "BullMQ"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Databases & ORMs",
+      "groups": [
+        {
+          "name": "Databases",
+          "items": [
+            "PostgreSQL",
+            "MySQL",
+            "MongoDB",
+            "Amazon Aurora",
+            "DynamoDB",
+            "Firebase Realtime DB",
+            "Supabase Realtime"
+          ]
+        },
+        {
+          "name": "ORMs & validation",
+          "items": [
+            "Prisma",
+            "TypeORM",
+            "Mongoose",
+            "Drizzle",
+            "Zod",
+            "Joi",
+            "Yup",
+            "Express Validator",
+            "Lodash"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "groups": [
+        {
+          "items": [
+            "Unit tests",
+            "E2E",
+            "Jest",
+            "Vitest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cloud & deployment",
+      "groups": [
+        {
+          "name": "Cloud platforms",
+          "items": [
+            "Firebase",
+            "Supabase",
+            "AWS",
+            "Google Cloud",
+            "Azure"
+          ]
+        },
+        {
+          "name": "Services",
+          "items": [
+            "Firestore",
+            "Firebase Auth",
+            "Edge Functions",
+            "Supabase Storage",
+            "AWS RDS",
+            "AWS EC2",
+            "AWS S3",
+            "Cloud Storage",
+            "Google Maps",
+            "Google Calendar"
+          ]
+        },
+        {
+          "name": "Hosting",
+          "items": [
+            "Vercel",
+            "Railway",
+            "Netlify"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DevOps & tooling",
+      "groups": [
+        {
+          "name": "Version control & CI/CD",
+          "items": [
+            "Git",
+            "GitHub",
+            "GitLab",
+            "Bitbucket",
+            "GitHub Actions",
+            "CircleCI"
+          ]
+        },
+        {
+          "name": "Containers & servers",
+          "items": [
+            "Docker",
+            "Nginx",
+            "PM2"
+          ]
+        },
+        {
+          "name": "API tooling",
+          "items": [
+            "Postman",
+            "Swagger UI",
+            "Thunder Client"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Environment & practices",
+      "groups": [
+        {
+          "name": "Mobile & editors",
+          "items": [
+            "Android Studio",
+            "Xcode",
+            "VS Code",
+            "Cursor",
+            "Antigravity",
+            "nano"
+          ]
+        },
+        {
+          "name": "Coding agents",
+          "items": [
+            "Claude",
+            "Codex",
+            "AGY CLI"
+          ]
+        },
+        {
+          "name": "Compliance",
+          "items": [
+            "HIPAA",
+            "GDPR (EU)",
+            "EU AI Act"
+          ]
+        }
+      ]
+    }
+  ]
+}

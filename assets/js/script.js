@@ -1,139 +1,106 @@
 "use strict";
 
-// element toggle function
-const elementToggleFunc = function (elem) {
-  elem.classList.toggle("active");
+// The header sits on the cobalt hero until the hero has scrolled past it.
+const header = document.querySelector("[data-header]");
+const hero = document.querySelector("[data-hero]");
+
+if (hero && window.IntersectionObserver) {
+  new IntersectionObserver(
+    function (entries) {
+      header.toggleAttribute("data-over", entries[0].isIntersecting);
+    },
+    // 1px more than the header: two edges that only touch count as intersecting
+    { rootMargin: "-" + (header.offsetHeight + 1) + "px 0px 0px 0px" },
+  ).observe(hero);
+}
+
+// Below 1024px the navigation is a full-screen panel, and below 768px so is the
+// chat. Everything behind an open one is inert, so focus can't go where it covers.
+const menuToggle = document.querySelector("[data-menu-toggle]");
+const siteNav = document.getElementById("siteNav");
+const chatFab = document.getElementById("chatFab");
+const chatContainer = document.getElementById("chatContainer");
+const behindPanels = document.querySelectorAll("main, footer");
+const phone = window.matchMedia("(max-width: 767px)");
+
+const isMenuOpen = function () {
+  return menuToggle.getAttribute("aria-expanded") === "true";
 };
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-const sidebarBtnLabel = document.querySelector("[data-sidebar-btn-label]");
+const isChatOpen = function () {
+  return chatFab.getAttribute("aria-expanded") === "true";
+};
 
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () {
-  elementToggleFunc(sidebar);
+const updateInert = function () {
+  const isCovered = isMenuOpen() || (isChatOpen() && phone.matches);
+  behindPanels.forEach(function (element) {
+    element.inert = isCovered;
+  });
+};
 
-  // read the state back from the class, which is the single source of truth.
-  // The visible text only shows from 580px up; below that the aria-label is the
-  // button's only name, so both are kept in step.
-  const isExpanded = sidebar.classList.contains("active");
-  const label = isExpanded ? "Hide Contacts" : "Show Contacts";
-  sidebarBtn.setAttribute("aria-expanded", String(isExpanded));
-  sidebarBtn.setAttribute("aria-label", label);
-  sidebarBtnLabel.textContent = label;
+const setMenuOpen = function (isOpen) {
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  document.documentElement.classList.toggle("menu-open", isOpen);
+  updateInert();
+};
+
+const setChatOpen = function (isOpen) {
+  chatFab.setAttribute("aria-expanded", String(isOpen));
+  chatContainer.classList.toggle("active", isOpen);
+  document.documentElement.classList.toggle("chat-open", isOpen);
+  updateInert();
+};
+
+menuToggle.addEventListener("click", function () {
+  const isOpen = !isMenuOpen();
+  setChatOpen(false);
+  setMenuOpen(isOpen);
+  // the links come before the button in the page, so Tab alone would miss them
+  if (isOpen) siteNav.querySelector("a").focus();
 });
 
-// The portfolio and contact sections exist only on the homepage; an article's
-// own page loads this script without them.
-if (document.querySelector("[data-select]")) {
-  // custom select variables
-  const select = document.querySelector("[data-select]");
-  const selectItems = document.querySelectorAll("[data-select-item]");
-  const selectValue = document.querySelector("[data-selecct-value]");
-  const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// links to a section of this same page don't load a new one, so close by hand
+header.addEventListener("click", function (event) {
+  if (!event.target.closest("a")) return;
+  setMenuOpen(false);
+  setChatOpen(false);
+});
 
-  const selectBox = select.closest(".filter-select-box");
-
-  // the .active class drives the list's visibility, aria-expanded mirrors it
-  const setSelectOpen = function (isOpen) {
-    select.classList.toggle("active", isOpen);
-    select.setAttribute("aria-expanded", String(isOpen));
-  };
-
-  select.addEventListener("click", function () {
-    setSelectOpen(!select.classList.contains("active"));
-  });
-
-  // add event in all select items
-  for (let i = 0; i < selectItems.length; i++) {
-    selectItems[i].addEventListener("click", function () {
-      setSelectOpen(false);
-      // the item is hidden along with the list, so hand focus back to the trigger
-      select.focus();
-      setCategory(this.textContent);
-    });
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && isMenuOpen()) {
+    setMenuOpen(false);
+    menuToggle.focus();
   }
+});
 
-  // Esc closes an open list, unless focus is somewhere else that owns Esc (the
-  // chat panel). Focus on <body> counts as ours: a mouse click on a button does
-  // not focus it in Safari.
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || !select.classList.contains("active")) return;
+window.matchMedia("(min-width: 1024px)").addEventListener("change", function () {
+  setMenuOpen(false);
+});
 
-    const active = document.activeElement;
-    if (selectBox.contains(active) || active === document.body) {
-      // mark the key as handled so the chat panel's Esc handler leaves it alone:
-      // one Esc closes one layer
-      event.preventDefault();
-      setSelectOpen(false);
-      select.focus();
-    }
-  });
+phone.addEventListener("change", updateInert);
 
-  // Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
-  // left open with no key that dismisses it. relatedTarget is the element gaining
-  // focus: null for a click on the list's padding, or in Safari, where a mouse
-  // click doesn't focus a button, so those never count as leaving.
-  selectBox.addEventListener("focusout", function (event) {
-    if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
-      setSelectOpen(false);
-    }
-  });
+// project filters
+const filterButtons = document.querySelectorAll("[data-filter-btn]");
+const filterItems = document.querySelectorAll("[data-filter-item]");
+const filterStatus = document.querySelector("[data-filter-status]");
 
-  // Back/Forward changes the section without a click, so close the list there too
-  window.addEventListener("hashchange", function () {
-    setSelectOpen(false);
-  });
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const category = button.dataset.filterBtn;
+    let shown = 0;
 
-  // a click anywhere outside the dropdown closes it; focus stays where the
-  // visitor clicked
-  document.addEventListener("click", function (event) {
-    if (!selectBox.contains(event.target)) {
-      setSelectOpen(false);
-    }
-  });
-
-  // filter variables
-  const filterItems = document.querySelectorAll("[data-filter-item]");
-
-  const filterFunc = function (selectedValue) {
-    for (let i = 0; i < filterItems.length; i++) {
-      if (selectedValue === "all") {
-        filterItems[i].classList.add("active");
-      } else if (selectedValue === filterItems[i].dataset.category) {
-        filterItems[i].classList.add("active");
-      } else {
-        filterItems[i].classList.remove("active");
-      }
-    }
-  };
-
-  // The selected category is one piece of state shown by two controls (the button
-  // bar from 768px up, the dropdown below), and only one of them is visible at a
-  // time. Every selection goes through here so both always say the same thing.
-  const setCategory = function (category) {
-    const selectedValue = category.trim().toLowerCase();
-
-    filterFunc(selectedValue);
-
-    for (let i = 0; i < filterBtn.length; i++) {
-      const isSelected =
-        filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
-      filterBtn[i].classList.toggle("active", isSelected);
-      filterBtn[i].setAttribute("aria-pressed", String(isSelected));
-    }
-
-    selectValue.innerText = category.trim();
-  };
-
-  // add event in all filter button items for large screen
-  for (let i = 0; i < filterBtn.length; i++) {
-    filterBtn[i].addEventListener("click", function () {
-      setCategory(this.textContent);
+    filterItems.forEach(function (item) {
+      item.hidden = category !== "" && item.dataset.filterItem !== category;
+      if (!item.hidden) shown += 1;
     });
-  }
-}
+
+    filterButtons.forEach(function (other) {
+      other.setAttribute("aria-pressed", String(other === button));
+    });
+
+    filterStatus.textContent = shown + (shown === 1 ? " project" : " projects");
+  });
+});
 
 if (document.querySelector("[data-form]")) {
   // contact form variables
@@ -145,51 +112,45 @@ if (document.querySelector("[data-form]")) {
 
   const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
 
-  // `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
-  // A custom validity error counts for checkValidity() (button stays disabled)
-  // and for :user-invalid (the field shows the error style after interaction).
-  // Empty values are left to `required`; email fields are already stripped.
-  const checkBlankInput = function (input) {
+  // The browser's own message, shown under the field and tied to it, so it stays
+  // readable and a screen reader repeats it. `required` accepts "   ", so text
+  // that is only spaces is flagged here.
+  const checkField = function (input) {
     const isBlank = input.value !== "" && input.value.trim() === "";
     input.setCustomValidity(isBlank ? "This field can't be blank." : "");
+    const message = input.validationMessage;
+    document.getElementById(input.id + "-error").textContent = message;
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
   };
 
-  // True while a submission is in flight. The button stays disabled for that
-  // whole time, whatever the visitor types, so a second request can't be sent.
+  // without scripts the browser still checks the fields itself
+  form.noValidate = true;
+
+  formInputs.forEach(function (input) {
+    input.addEventListener("change", function () {
+      checkField(input);
+    });
+    // an error clears as soon as it is fixed, but none appears mid-word
+    input.addEventListener("input", function () {
+      if (input.getAttribute("aria-invalid") === "true") checkField(input);
+    });
+  });
+
+  // aria-disabled, not disabled: a disabled button drops the focus it holds
   let isFormSending = false;
 
-  // The button is enabled only for a valid form and never mid-send. Every change
-  // to either goes through here so the two can't disagree.
-  const syncFormBtn = function () {
-    formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
+  const setFormSending = function (sending) {
+    isFormSending = sending;
+    formBtn.setAttribute("aria-disabled", String(sending));
+    formBtnLabel.textContent = sending ? "Sending" : "Send message";
   };
-
-  // add event to all form input field
-  for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener("input", function () {
-      checkBlankInput(this);
-
-      // check form validation
-      syncFormBtn();
-    });
-  }
 
   const setFormStatus = function (message, state) {
     formStatus.textContent = message;
     formStatus.classList.remove("is-success", "is-error");
     if (state) {
       formStatus.classList.add(state);
-    }
-  };
-
-  // Disabling the focused submit button (and resetting the form) drops focus on
-  // <body>, so keyboard and screen-reader users lose their place. Put it back on
-  // the given element, unless the visitor has already moved focus somewhere else
-  // while the request was in flight.
-  const restoreFocus = function (target) {
-    const active = document.activeElement;
-    if (active === document.body || active === formBtn) {
-      target.focus();
     }
   };
 
@@ -200,12 +161,11 @@ if (document.querySelector("[data-form]")) {
     // one request at a time (Enter in a field can still submit mid-send)
     if (isFormSending) return;
 
-    for (let i = 0; i < formInputs.length; i++) {
-      checkBlankInput(formInputs[i]);
-    }
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    const invalid = Array.from(formInputs).filter(function (input) {
+      return !checkField(input);
+    });
+    if (invalid.length > 0) {
+      invalid[0].focus();
       return;
     }
 
@@ -215,9 +175,7 @@ if (document.querySelector("[data-form]")) {
       formData.set(formInputs[i].name, formInputs[i].value.trim());
     }
 
-    isFormSending = true;
-    syncFormBtn();
-    formBtnLabel.textContent = "Sending";
+    setFormSending(true);
     setFormStatus("");
 
     try {
@@ -232,193 +190,23 @@ if (document.querySelector("[data-form]")) {
       }
 
       form.reset();
-      // reset empties the fields but not a custom error set while sending
-      for (let i = 0; i < formInputs.length; i++) {
-        checkBlankInput(formInputs[i]);
-      }
-      isFormSending = false;
-      syncFormBtn();
       setFormStatus(
         "Message sent. I'll reply within a couple of days.",
         "is-success",
       );
-      // the button is disabled again (empty form), so the message takes focus
-      restoreFocus(formStatus);
     } catch (error) {
       console.error("Contact form error:", error);
-      isFormSending = false;
-      syncFormBtn();
       setFormStatus(
         "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
         "is-error",
       );
-      // the button is live again for a retry
-      restoreFocus(formBtn);
     } finally {
-      formBtnLabel.textContent = "Send message";
+      setFormSending(false);
     }
   });
-}
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-const navbar = document.querySelector("[data-navbar]");
-
-// the About page is the default and keeps the plain title
-const baseTitle = document.title;
-
-// Publish the nav bar's real height so the chat button and the page's bottom
-// margin can clear it. The bar rewraps on narrow screens and its type scale
-// changes at 580px and 768px, so a hard-coded offset drifts out of date.
-const setNavHeight = function () {
-  document.documentElement.style.setProperty(
-    "--nav-h",
-    navbar.offsetHeight + "px",
-  );
-};
-
-setNavHeight();
-
-if (window.ResizeObserver) {
-  new ResizeObserver(setNavHeight).observe(navbar);
-} else {
-  window.addEventListener("resize", setNavHeight);
-}
-
-/**
- * Show one section and light up its nav link.
- *
- * Matching is on data-nav-link / data-page, not on the button's innerHTML —
- * the old version compared rendered text and indexed the nav links by page
- * position from a loop variable that shadowed the outer one, so it only ever
- * worked because the two lists happened to be in the same order.
- *
- * Returns false for an unknown name so a junk hash leaves the page alone.
- */
-const showPage = function (name) {
-  // Confirm the section exists before touching anything. Deactivating first
-  // and bailing out afterwards leaves every section hidden, so a hash like
-  // #nonsense would render a blank page.
-  let matched = false;
-
-  for (let i = 0; i < pages.length; i++) {
-    if (pages[i].dataset.page === name) {
-      matched = true;
-      break;
-    }
-  }
-
-  if (!matched) return false;
-
-  for (let i = 0; i < pages.length; i++) {
-    pages[i].classList.toggle("active", pages[i].dataset.page === name);
-  }
-
-  for (let i = 0; i < navigationLinks.length; i++) {
-    const isCurrent = navigationLinks[i].dataset.navLink === name;
-    navigationLinks[i].classList.toggle("active", isCurrent);
-
-    // expose the current tab to assistive technology, and put the section in
-    // the title so a switch is perceivable without sight
-    if (isCurrent) {
-      navigationLinks[i].setAttribute("aria-current", "page");
-      document.title =
-        name === "about"
-          ? baseTitle
-          : navigationLinks[i].textContent.trim() + " | " + baseTitle;
-    } else {
-      navigationLinks[i].removeAttribute("aria-current");
-    }
-  }
-
-  return true;
-};
-
-// A hand-typed or mangled hash like #%E0%A4%A is not valid percent-encoding and
-// makes decodeURIComponent throw; at load that would halt the whole script.
-// Treat it like any other unknown hash: no page name. No hash at all (or a bare
-// "#") is not unknown, it is the default URL, so it maps to About: Back to the
-// entry before the first tab click lands there.
-const pageFromHash = function () {
-  const raw = window.location.hash.replace(/^#/, "");
-  if (raw === "") return "about";
-
-  try {
-    const name = decodeURIComponent(raw).toLowerCase();
-    // #blog/2 is the Blog section on its second page of posts
-    return name.startsWith("blog/") ? "blog" : name;
-  } catch (error) {
-    return "";
-  }
-};
-
-/**
- * Make the page match the address: an article at /blog/<slug>/ or a project at
- * /portfolio/<slug>/, otherwise the section named by the hash.
- */
-const route = function () {
-  const panel = panelForPath(window.location.pathname);
-  if (panel) {
-    showPage(panel.name);
-    showArticle(window.location.pathname);
-    return;
-  }
-
-  const closed = closeArticle();
-  const name = pageFromHash();
-  const wasOnBlog = blogPanel.post
-    .closest("[data-page]")
-    .classList.contains("active");
-  if (!showPage(name)) return;
-
-  const pageChanged = name === "blog" && showListPage(listPageFromHash());
-
-  if (closed && closed.panel.name === name && !pageChanged) {
-    restoreListPosition(closed);
-  } else if (pageChanged && wasOnBlog) {
-    scrollToPanel(blogPanel);
-  } else {
-    window.scrollTo(0, 0);
-  }
-};
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    const target = "/#" + this.dataset.navLink;
-
-    // an article's own page has no other sections to switch to
-    if (!isHomepage) {
-      window.location.assign(target);
-      return;
-    }
-
-    // from an open article, the tab means the top of the section
-    articlePanels.forEach(function (panel) {
-      panel.listScroll = 0;
-    });
-
-    // a history entry per section, so the back button walks them
-    if (window.location.pathname + window.location.hash !== target) {
-      window.history.pushState(null, "", target);
-      route();
-    }
-  });
-}
-
-// Back/Forward, and hashes typed into the address bar
-window.addEventListener("popstate", route);
-
-// honour a deep link like /#resume on first paint
-if (isHomepage) {
-  showPage(pageFromHash());
-  showListPage(listPageFromHash());
 }
 
 // chat variables
-const chatFab = document.getElementById("chatFab");
-const chatContainer = document.getElementById("chatContainer");
 const chatCloseBtn = document.getElementById("chatCloseBtn");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
@@ -428,53 +216,34 @@ const chatSuggestions = document.getElementById("chatSuggestions");
 
 const CHAT_API_URL = "https://portfolio-be-qwif.onrender.com/chat";
 
-// toggle chat
-function toggleChat() {
-  chatFab.classList.toggle("active");
-  chatContainer.classList.toggle("active");
+const openChat = function () {
+  setMenuOpen(false);
+  setChatOpen(true);
+  // preventScroll: the panel is fixed
+  chatInput.focus({ preventScroll: true });
+};
 
-  const isOpen = chatContainer.classList.contains("active");
-  chatFab.setAttribute("aria-expanded", String(isOpen));
-  chatFab.setAttribute(
-    "aria-label",
-    isOpen ? "Close chat" : "Ask about Mushood's work",
-  );
-
-  if (isOpen) {
-    // .chat-container.active flips visibility immediately (see the CSS), so the
-    // input is focusable right now. preventScroll: the panel is fixed.
-    chatInput.focus({ preventScroll: true });
-  } else {
-    // hand focus back to the trigger rather than dropping it on <body>
-    chatFab.focus();
-  }
-}
-
-chatFab.addEventListener("click", toggleChat);
-chatCloseBtn.addEventListener("click", toggleChat);
-
-// Escape closes the panel, the way every other dialog on the web does, unless
-// something above it (the category dropdown) already used the key. The panel is
-// not modal, so it only answers to Esc while focus is in it, on its button, or
-// nowhere (<body>); in the contact form or the nav, Esc is not meant for it and
-// closing would also yank focus out of the field the visitor is typing in.
-document.addEventListener("keydown", function (event) {
-  if (
-    event.key !== "Escape" ||
-    event.defaultPrevented ||
-    !chatContainer.classList.contains("active")
-  ) {
-    return;
-  }
-
+// Focus returns to the button, unless the visitor has moved on to the page: then
+// closing must not pull them out of the field they are in.
+const closeChat = function () {
   const active = document.activeElement;
-  if (
-    chatContainer.contains(active) ||
-    active === chatFab ||
-    active === document.body
-  ) {
-    toggleChat();
+  const isFocusInChat =
+    chatContainer.contains(active) || active === document.body;
+  setChatOpen(false);
+  if (isFocusInChat) chatFab.focus();
+};
+
+chatFab.addEventListener("click", function () {
+  if (isChatOpen()) {
+    closeChat();
+  } else {
+    openChat();
   }
+});
+chatCloseBtn.addEventListener("click", closeChat);
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && isChatOpen()) closeChat();
 });
 
 // add message to chat
@@ -484,8 +253,13 @@ function addMessage(content, isUser = false) {
   const messageDiv = document.createElement("div");
   messageDiv.className = `chat-message ${isUser ? "user" : "bot"}`;
 
+  // on screen, colour and side say who is speaking
+  const speaker = document.createElement("span");
+  speaker.className = "visually-hidden";
+  speaker.textContent = isUser ? "You: " : "Assistant: ";
+
   const paragraph = document.createElement("p");
-  paragraph.textContent = content;
+  paragraph.append(speaker, content);
   messageDiv.appendChild(paragraph);
 
   chatMessages.appendChild(messageDiv);
@@ -623,7 +397,7 @@ chatForm.addEventListener("submit", async function (e) {
   // is announced through the live region either way.
   const active = document.activeElement;
   if (
-    chatContainer.classList.contains("active") &&
+    isChatOpen() &&
     (chatContainer.contains(active) || active === document.body)
   ) {
     chatInput.focus();

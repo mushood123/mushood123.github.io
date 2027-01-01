@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    {{index}}
+    <meta name="author" content="Khawaja Muhammad Mushood" />
+    <meta name="theme-color" content="{{themeColor}}" />
+    <meta name="google-site-verification" content="8fPvozrnefZjwf3NPsVkqAMQUFLFXwsZjfnM-Nns-Tg" />
+    <meta name="msvalidate.01" content="5A1B2D3BE00187946FDA88F15F80DFF5" />
+
+    <meta property="og:type" content="{{ogType}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{socialTitle}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="{{image}}" />
+    <meta property="og:site_name" content="Mushood Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{socialTitle}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="{{image}}" />
+    {{meta}}
+
+    <script>
+      // Marks that scripts run, so controls that need them can stay hidden without.
+      document.documentElement.classList.add("js");
+    </script>
+    {{headScript}}
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    {{styles}}
+    <link rel="alternate" type="application/rss+xml" title="Mushood — Engineering Blog" href="/feed.xml" />
+    {{schemas}}
+  </head>
+
+  <body>
+    {{icons}}
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header{{headerState}}>
+      <div class="wrap site-header-row">
+        <a class="wordmark" href="/">Mushood</a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Main">
+          <ul>
+            {{nav}}
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn-quiet chat-toggle" id="chatFab" type="button" aria-expanded="false" aria-controls="chatContainer">
+            <svg class="icon" aria-hidden="true"><use href="#i-chatbubble-ellipses"></use></svg>
+            <span class="chat-toggle-label">Ask about my work</span>
+          </button>
+          <a class="btn btn-primary header-contact" href="/#contact">Get in touch</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" data-menu-toggle>
+            <span class="visually-hidden">Menu</span>
+            <span class="menu-toggle-bars" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="chat-container" id="chatContainer" role="dialog" aria-label="Ask about Mushood's work">
+      <div class="chat-header">
+        <img src="/assets/images/portrait-face.webp" alt="" width="40" height="40" class="chat-avatar" loading="lazy" />
+        <div>
+          <p class="chat-header-title">Mushood</p>
+          <p class="chat-status">AI assistant</p>
+        </div>
+        <button class="chat-close-btn" id="chatCloseBtn" type="button" aria-label="Close chat">
+          <svg class="icon" aria-hidden="true"><use href="#i-close-outline"></use></svg>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" role="log" aria-label="Chat messages" tabindex="0">
+        <div class="chat-message bot">
+          <p>
+            I answer questions about Mushood's work — the stack he uses, what he has worked on at Axentra, Texagon,
+            Code To Kloud and Arbisoft, or anything on his resume.
+          </p>
+        </div>
+
+        <ul class="chat-suggestions" id="chatSuggestions">
+          <li><button type="button" class="chat-suggestion" data-chat-suggestion>What has he built with Redis?</button></li>
+          <li><button type="button" class="chat-suggestion" data-chat-suggestion>Does he ship mobile apps?</button></li>
+          <li><button type="button" class="chat-suggestion" data-chat-suggestion>Is he open to work?</button></li>
+        </ul>
+      </div>
+
+      <form class="chat-input-form" id="chatForm">
+        <label class="visually-hidden" for="chatInput">Your message</label>
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question" autocomplete="off" />
+        <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+        </button>
+      </form>
+    </div>
+
+    <main id="main" tabindex="-1">
+{{main}}
+    </main>
+
+    <footer class="site-footer on-dark">
+      <div class="wrap site-footer-grid">
+        <div>
+          <p class="site-footer-name">Khawaja Muhammad Mushood</p>
+          <p>Senior AI Engineer, founder of <a href="https://axentra.dev/" target="_blank" rel="noopener noreferrer">Axentra</a></p>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/portfolio/">Work</a></li>
+            <li><a href="/resume/">Resume</a></li>
+            <li><a href="/blog/">Writing</a></li>
+            <li><a href="/#about">About</a></li>
+          </ul>
+        </nav>
+
+        <ul>
+          <li><a href="https://www.linkedin.com/in/khawaja-muhammad-mushood/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/mushood123" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://medium.com/@khawaja.muhammad.mushood" target="_blank" rel="noopener noreferrer">Medium</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+        </ul>
+
+        <ul>
+          <li><a href="mailto:khawaja.muhammad.mushood@gmail.com">khawaja.<wbr />muhammad.<wbr />mushood<wbr />@gmail.com</a></li>
+          <li><a href="tel:+923024202082">+92 302 4202082</a></li>
+          <li>Lahore, Pakistan</li>
+        </ul>
+      </div>
+    </footer>
+
+    {{scripts}}
+    <script src="/assets/js/script.js" defer></script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "74c45089b9914625b7bfe71b1ed97f97"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
