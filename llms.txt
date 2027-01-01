@@ -1,13 +1,12 @@
 # Mushood
 
-> Khawaja Muhammad Mushood is a full-stack software engineer in Lahore, Pakistan, building web and mobile products with React, React Native, Node.js/Nest.js and PostgreSQL. This file indexes his portfolio site, his published writing, and his public credentials.
+> Khawaja Muhammad Mushood is a Senior AI Engineer in Lahore, Pakistan, and the founder of Axentra, building web, mobile and AI products with React, React Native, Node.js/Nest.js and PostgreSQL. This file indexes his portfolio site, his published writing, and his public credentials.
 
-About, Resume, Portfolio, Blog and Contact are switched client-side on the
-homepage, so they share its one URL. The facts that have no URL of their own are
-recorded here instead. Each blog post has its own page under /blog/, and each
-project under /portfolio/.
+The homepage introduces him and his work, and has the contact form. His full
+resume is at /resume/, his projects at /portfolio/ and his articles at /blog/;
+each project and article also has its own page under those paths.
 
-Currently Senior Software Engineer at [Axentra](https://axentra.dev/) (Dec 2026 –
+Currently founder and Senior AI Engineer at [Axentra](https://axentra.dev/) (Dec 2026 –
 present), an AI-native software development agency: full-stack work from React
 Native mobile apps and React/Next.js web interfaces to Node.js/Nest.js backends
 and AI features. Previously Software Engineer at [Texagon](https://texagon.io/)
@@ -36,7 +35,7 @@ Skills, as grouped on the site:
 Services offered: frontend development, backend development, cross-platform
 mobile apps, and AI/automation work.
 
-The Portfolio section shows projects built by the team at Axentra; each has its
+The Portfolio page shows projects built by the team at Axentra; each has its
 own page under /portfolio/ and is listed below. The
 writing listed below is published on this site; recurring subjects are CI/CD and
 deployment, backend architecture and caching, databases, AI engineering, React
@@ -47,7 +46,10 @@ Contact: khawaja.muhammad.mushood@gmail.com, Lahore, Pakistan.
 ## Site
 
 - [Blog RSS feed](https://mushood.axentra.dev/feed.xml): New posts as they are published.
-- [Portfolio](https://mushood.axentra.dev/): The homepage. Full-stack software engineer crafting scalable web and mobile solutions with React, Node.js & AI automation. Includes a light/dark theme switcher and an AI assistant widget that answers questions about his work by calling a separate backend service.
+- [Home](https://mushood.axentra.dev/): Senior AI Engineer and founder of Axentra, crafting scalable web, mobile and AI products with React, Node.js & AI automation. Includes an AI assistant widget that answers questions about his work by calling a separate backend service.
+- [Resume](https://mushood.axentra.dev/resume/): Experience, education, skills and certifications.
+- [Portfolio](https://mushood.axentra.dev/portfolio/): Every project, by category.
+- [Blog](https://mushood.axentra.dev/blog/): Every article, by year.
 
 ## Projects
 
@@ -88,6 +90,6 @@ Built by the team at [Axentra](https://axentra.dev/).
 
 ## Optional
 
-- [Site source](https://github.com/mushood123/mushood123.github.io): The repository behind this site — vanilla HTML, CSS and JavaScript, no build step. See its README for structure and local setup.
-- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home page, blog posts and projects.
+- [Site source](https://github.com/mushood123/mushood123.github.io): The repository behind this site — vanilla HTML, CSS and JavaScript with a small Node build script. See its README for structure and local setup.
+- [Sitemap](https://mushood.axentra.dev/sitemap.xml): The site's only sitemap; covers the home, resume, portfolio and blog pages, and every post and project.
 - [robots.txt](https://mushood.axentra.dev/robots.txt): Crawl directives.
