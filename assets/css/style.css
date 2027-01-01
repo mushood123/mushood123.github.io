@@ -889,6 +889,10 @@ a.btn:hover .icon {
     border-radius: 0;
     box-shadow: none;
   }
+
+  .chat-open {
+    overflow: hidden;
+  }
 }
 
 .chat-header {
@@ -1140,7 +1144,7 @@ a.btn:hover .icon {
 
 /* --name sets both lines of the name and where the portrait stands: in front of its last letters. */
 .hero-stage {
-  --name: calc((100vw - 2 * var(--gutter)) * 0.244);
+  --name: min((100vw - 2 * var(--gutter)) * 0.244, 30svh);
 
   position: relative;
   padding-top: 1.5rem;
@@ -1211,12 +1215,12 @@ a.btn:hover .icon {
 
 @media (min-width: 768px) {
   .hero-stage {
-    --name: min(15vw, 13.5rem);
+    --name: min(15vw, 30svh, 13.5rem);
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: clamp(520px, 100svh - var(--header) - 13rem, 620px);
+    min-height: clamp(min(520px, 100svh - var(--header)), 100svh - var(--header) - 13rem, 620px);
     padding-block: 2.25rem 3rem;
   }
 
@@ -1256,6 +1260,7 @@ a.btn:hover .icon {
 }
 
 .work {
+  scroll-margin-top: -1rem; /* no strip of the hero left above it */
   padding-block: 2rem var(--section);
 }
 
@@ -1370,6 +1375,7 @@ a.btn:hover .icon {
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long text must not widen the page */
   gap: 1.75rem 2rem;
 }
 
@@ -1400,6 +1406,7 @@ a.btn:hover .icon {
 .field textarea {
   resize: vertical;
   field-sizing: content;
+  overflow-wrap: anywhere;
 }
 
 .field :focus-visible {
@@ -1430,6 +1437,8 @@ a.btn:hover .icon {
 
 .form-status {
   flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 500;
 }
 
@@ -1443,7 +1452,7 @@ a.btn:hover .icon {
 
 @media (min-width: 768px) {
   .form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .field-wide,
@@ -1500,6 +1509,13 @@ a.btn:hover .icon {
   gap: 1rem;
   padding-block: 0.75rem;
   border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 359px) {
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .facts dt {

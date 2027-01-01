@@ -9,7 +9,8 @@ if (hero && window.IntersectionObserver) {
     function (entries) {
       header.toggleAttribute("data-over", entries[0].isIntersecting);
     },
-    { rootMargin: "-" + header.offsetHeight + "px 0px 0px 0px" },
+    // 1px more than the header: two edges that only touch count as intersecting
+    { rootMargin: "-" + (header.offsetHeight + 1) + "px 0px 0px 0px" },
   ).observe(hero);
 }
 
@@ -46,6 +47,7 @@ const setMenuOpen = function (isOpen) {
 const setChatOpen = function (isOpen) {
   chatFab.setAttribute("aria-expanded", String(isOpen));
   chatContainer.classList.toggle("active", isOpen);
+  document.documentElement.classList.toggle("chat-open", isOpen);
   updateInert();
 };
 

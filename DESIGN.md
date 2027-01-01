@@ -23,7 +23,7 @@ colors:
 typography:
   display:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "min(15vw, 13.5rem)"
+    fontSize: "min(15vw, 30svh, 13.5rem)"
     fontWeight: 700
     lineHeight: 0.82
     letterSpacing: "-0.04em"
@@ -230,7 +230,7 @@ All three are self-hosted latin subsets under SIL OFL 1.1, with `font-display: s
 
 ### Hierarchy
 
-- **Display** (`display`): the home hero name only. The first line is 0.5em of the second (0.405em below 768px, where the size is `(100vw - 2 * gutter) * 0.244`).
+- **Display** (`display`): the home hero name only. The first line is 0.5em of the second (0.405em below 768px, where the size is `(100vw - 2 * gutter) * 0.244`). On short screens it is at most 30svh.
 - **Page title** (`page-title`): the `h1` of work, writing, resume, project and 404 pages.
 - **Headline** (`headline`): section titles and the years on the writing page.
 - **Post title** (`post-title`): article `h1`.
