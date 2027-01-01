@@ -83,6 +83,8 @@ cwebp -q 80 -resize 800 0 01-cover.webp -o 01-cover-800.webp
 
 The body follows the same rules as a post. Its first paragraph is the search description. The three projects with covers on the homepage are `FEATURED_PROJECTS` in `build.mjs`.
 
+`portrait-360.webp`, `portrait-640.webp` and `portrait-face.webp` are crops of `assets/images/mushood.png`, and `social.png` is a rendered layout that uses the same portrait. Replace them together if the portrait changes.
+
 ## Write a post
 
 Create `content/blog/my-post-title.md`. The file name becomes the URL: `/blog/my-post-title/`.
