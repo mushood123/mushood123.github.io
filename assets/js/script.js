@@ -1,139 +1,77 @@
 "use strict";
 
-// element toggle function
-const elementToggleFunc = function (elem) {
-  elem.classList.toggle("active");
+// The header sits on the cobalt hero until the hero has scrolled past it.
+const header = document.querySelector("[data-header]");
+const hero = document.querySelector("[data-hero]");
+
+if (hero && window.IntersectionObserver) {
+  new IntersectionObserver(
+    function (entries) {
+      header.toggleAttribute("data-over", entries[0].isIntersecting);
+    },
+    { rootMargin: "-" + header.offsetHeight + "px 0px 0px 0px" },
+  ).observe(hero);
+}
+
+// Below 1024px the navigation is a full-screen panel. Everything behind it is
+// inert while it is open, so focus stays in the header.
+const menuToggle = document.querySelector("[data-menu-toggle]");
+const behindMenu = document.querySelectorAll("main, footer");
+
+const setMenuOpen = function (isOpen) {
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  document.documentElement.classList.toggle("menu-open", isOpen);
+  behindMenu.forEach(function (element) {
+    element.inert = isOpen;
+  });
 };
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-const sidebarBtnLabel = document.querySelector("[data-sidebar-btn-label]");
+const isMenuOpen = function () {
+  return menuToggle.getAttribute("aria-expanded") === "true";
+};
 
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () {
-  elementToggleFunc(sidebar);
-
-  // read the state back from the class, which is the single source of truth.
-  // The visible text only shows from 580px up; below that the aria-label is the
-  // button's only name, so both are kept in step.
-  const isExpanded = sidebar.classList.contains("active");
-  const label = isExpanded ? "Hide Contacts" : "Show Contacts";
-  sidebarBtn.setAttribute("aria-expanded", String(isExpanded));
-  sidebarBtn.setAttribute("aria-label", label);
-  sidebarBtnLabel.textContent = label;
+menuToggle.addEventListener("click", function () {
+  setMenuOpen(!isMenuOpen());
 });
 
-// The portfolio and contact sections exist only on the homepage; an article's
-// own page loads this script without them.
-if (document.querySelector("[data-select]")) {
-  // custom select variables
-  const select = document.querySelector("[data-select]");
-  const selectItems = document.querySelectorAll("[data-select-item]");
-  const selectValue = document.querySelector("[data-selecct-value]");
-  const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// links to a section of this same page don't load a new one, so close by hand
+document.getElementById("siteNav").addEventListener("click", function (event) {
+  if (event.target.closest("a")) setMenuOpen(false);
+});
 
-  const selectBox = select.closest(".filter-select-box");
-
-  // the .active class drives the list's visibility, aria-expanded mirrors it
-  const setSelectOpen = function (isOpen) {
-    select.classList.toggle("active", isOpen);
-    select.setAttribute("aria-expanded", String(isOpen));
-  };
-
-  select.addEventListener("click", function () {
-    setSelectOpen(!select.classList.contains("active"));
-  });
-
-  // add event in all select items
-  for (let i = 0; i < selectItems.length; i++) {
-    selectItems[i].addEventListener("click", function () {
-      setSelectOpen(false);
-      // the item is hidden along with the list, so hand focus back to the trigger
-      select.focus();
-      setCategory(this.textContent);
-    });
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && isMenuOpen()) {
+    setMenuOpen(false);
+    menuToggle.focus();
   }
+});
 
-  // Esc closes an open list, unless focus is somewhere else that owns Esc (the
-  // chat panel). Focus on <body> counts as ours: a mouse click on a button does
-  // not focus it in Safari.
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || !select.classList.contains("active")) return;
+window.matchMedia("(min-width: 1024px)").addEventListener("change", function () {
+  setMenuOpen(false);
+});
 
-    const active = document.activeElement;
-    if (selectBox.contains(active) || active === document.body) {
-      // mark the key as handled so the chat panel's Esc handler leaves it alone:
-      // one Esc closes one layer
-      event.preventDefault();
-      setSelectOpen(false);
-      select.focus();
-    }
-  });
+// project filters
+const filterButtons = document.querySelectorAll("[data-filter-btn]");
+const filterItems = document.querySelectorAll("[data-filter-item]");
+const filterStatus = document.querySelector("[data-filter-status]");
 
-  // Tabbing (or Shift+Tabbing) out of the box closes the list, so it can't be
-  // left open with no key that dismisses it. relatedTarget is the element gaining
-  // focus: null for a click on the list's padding, or in Safari, where a mouse
-  // click doesn't focus a button, so those never count as leaving.
-  selectBox.addEventListener("focusout", function (event) {
-    if (event.relatedTarget && !selectBox.contains(event.relatedTarget)) {
-      setSelectOpen(false);
-    }
-  });
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const category = button.dataset.filterBtn;
+    let shown = 0;
 
-  // Back/Forward changes the section without a click, so close the list there too
-  window.addEventListener("hashchange", function () {
-    setSelectOpen(false);
-  });
-
-  // a click anywhere outside the dropdown closes it; focus stays where the
-  // visitor clicked
-  document.addEventListener("click", function (event) {
-    if (!selectBox.contains(event.target)) {
-      setSelectOpen(false);
-    }
-  });
-
-  // filter variables
-  const filterItems = document.querySelectorAll("[data-filter-item]");
-
-  const filterFunc = function (selectedValue) {
-    for (let i = 0; i < filterItems.length; i++) {
-      if (selectedValue === "all") {
-        filterItems[i].classList.add("active");
-      } else if (selectedValue === filterItems[i].dataset.category) {
-        filterItems[i].classList.add("active");
-      } else {
-        filterItems[i].classList.remove("active");
-      }
-    }
-  };
-
-  // The selected category is one piece of state shown by two controls (the button
-  // bar from 768px up, the dropdown below), and only one of them is visible at a
-  // time. Every selection goes through here so both always say the same thing.
-  const setCategory = function (category) {
-    const selectedValue = category.trim().toLowerCase();
-
-    filterFunc(selectedValue);
-
-    for (let i = 0; i < filterBtn.length; i++) {
-      const isSelected =
-        filterBtn[i].textContent.trim().toLowerCase() === selectedValue;
-      filterBtn[i].classList.toggle("active", isSelected);
-      filterBtn[i].setAttribute("aria-pressed", String(isSelected));
-    }
-
-    selectValue.innerText = category.trim();
-  };
-
-  // add event in all filter button items for large screen
-  for (let i = 0; i < filterBtn.length; i++) {
-    filterBtn[i].addEventListener("click", function () {
-      setCategory(this.textContent);
+    filterItems.forEach(function (item) {
+      item.hidden = category !== "" && item.dataset.filterItem !== category;
+      if (!item.hidden) shown += 1;
     });
-  }
-}
+
+    filterButtons.forEach(function (other) {
+      other.setAttribute("aria-pressed", String(other === button));
+    });
+
+    filterStatus.textContent = shown + (shown === 1 ? " project" : " projects");
+  });
+});
 
 if (document.querySelector("[data-form]")) {
   // contact form variables
@@ -146,7 +84,7 @@ if (document.querySelector("[data-form]")) {
   const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
 
   // `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
-  // A custom validity error counts for checkValidity() (button stays disabled)
+  // A custom validity error counts for checkValidity()
   // and for :user-invalid (the field shows the error style after interaction).
   // Empty values are left to `required`; email fields are already stripped.
   const checkBlankInput = function (input) {
@@ -154,23 +92,19 @@ if (document.querySelector("[data-form]")) {
     input.setCustomValidity(isBlank ? "This field can't be blank." : "");
   };
 
-  // True while a submission is in flight. The button stays disabled for that
-  // whole time, whatever the visitor types, so a second request can't be sent.
+  // True while a submission is in flight. The button is disabled only then: for an
+  // incomplete form it stays live, and pressing it points at the field to fix.
   let isFormSending = false;
 
-  // The button is enabled only for a valid form and never mid-send. Every change
-  // to either goes through here so the two can't disagree.
-  const syncFormBtn = function () {
-    formBtn.toggleAttribute("disabled", isFormSending || !form.checkValidity());
+  const setFormSending = function (sending) {
+    isFormSending = sending;
+    formBtn.disabled = sending;
   };
 
   // add event to all form input field
   for (let i = 0; i < formInputs.length; i++) {
     formInputs[i].addEventListener("input", function () {
       checkBlankInput(this);
-
-      // check form validation
-      syncFormBtn();
     });
   }
 
@@ -215,8 +149,7 @@ if (document.querySelector("[data-form]")) {
       formData.set(formInputs[i].name, formInputs[i].value.trim());
     }
 
-    isFormSending = true;
-    syncFormBtn();
+    setFormSending(true);
     formBtnLabel.textContent = "Sending";
     setFormStatus("");
 
@@ -236,18 +169,15 @@ if (document.querySelector("[data-form]")) {
       for (let i = 0; i < formInputs.length; i++) {
         checkBlankInput(formInputs[i]);
       }
-      isFormSending = false;
-      syncFormBtn();
+      setFormSending(false);
       setFormStatus(
         "Message sent. I'll reply within a couple of days.",
         "is-success",
       );
-      // the button is disabled again (empty form), so the message takes focus
       restoreFocus(formStatus);
     } catch (error) {
       console.error("Contact form error:", error);
-      isFormSending = false;
-      syncFormBtn();
+      setFormSending(false);
       setFormStatus(
         "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
         "is-error",
@@ -258,162 +188,6 @@ if (document.querySelector("[data-form]")) {
       formBtnLabel.textContent = "Send message";
     }
   });
-}
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-const navbar = document.querySelector("[data-navbar]");
-
-// the About page is the default and keeps the plain title
-const baseTitle = document.title;
-
-// Publish the nav bar's real height so the chat button and the page's bottom
-// margin can clear it. The bar rewraps on narrow screens and its type scale
-// changes at 580px and 768px, so a hard-coded offset drifts out of date.
-const setNavHeight = function () {
-  document.documentElement.style.setProperty(
-    "--nav-h",
-    navbar.offsetHeight + "px",
-  );
-};
-
-setNavHeight();
-
-if (window.ResizeObserver) {
-  new ResizeObserver(setNavHeight).observe(navbar);
-} else {
-  window.addEventListener("resize", setNavHeight);
-}
-
-/**
- * Show one section and light up its nav link.
- *
- * Matching is on data-nav-link / data-page, not on the button's innerHTML —
- * the old version compared rendered text and indexed the nav links by page
- * position from a loop variable that shadowed the outer one, so it only ever
- * worked because the two lists happened to be in the same order.
- *
- * Returns false for an unknown name so a junk hash leaves the page alone.
- */
-const showPage = function (name) {
-  // Confirm the section exists before touching anything. Deactivating first
-  // and bailing out afterwards leaves every section hidden, so a hash like
-  // #nonsense would render a blank page.
-  let matched = false;
-
-  for (let i = 0; i < pages.length; i++) {
-    if (pages[i].dataset.page === name) {
-      matched = true;
-      break;
-    }
-  }
-
-  if (!matched) return false;
-
-  for (let i = 0; i < pages.length; i++) {
-    pages[i].classList.toggle("active", pages[i].dataset.page === name);
-  }
-
-  for (let i = 0; i < navigationLinks.length; i++) {
-    const isCurrent = navigationLinks[i].dataset.navLink === name;
-    navigationLinks[i].classList.toggle("active", isCurrent);
-
-    // expose the current tab to assistive technology, and put the section in
-    // the title so a switch is perceivable without sight
-    if (isCurrent) {
-      navigationLinks[i].setAttribute("aria-current", "page");
-      document.title =
-        name === "about"
-          ? baseTitle
-          : navigationLinks[i].textContent.trim() + " | " + baseTitle;
-    } else {
-      navigationLinks[i].removeAttribute("aria-current");
-    }
-  }
-
-  return true;
-};
-
-// A hand-typed or mangled hash like #%E0%A4%A is not valid percent-encoding and
-// makes decodeURIComponent throw; at load that would halt the whole script.
-// Treat it like any other unknown hash: no page name. No hash at all (or a bare
-// "#") is not unknown, it is the default URL, so it maps to About: Back to the
-// entry before the first tab click lands there.
-const pageFromHash = function () {
-  const raw = window.location.hash.replace(/^#/, "");
-  if (raw === "") return "about";
-
-  try {
-    const name = decodeURIComponent(raw).toLowerCase();
-    // #blog/2 is the Blog section on its second page of posts
-    return name.startsWith("blog/") ? "blog" : name;
-  } catch (error) {
-    return "";
-  }
-};
-
-/**
- * Make the page match the address: an article at /blog/<slug>/ or a project at
- * /portfolio/<slug>/, otherwise the section named by the hash.
- */
-const route = function () {
-  const panel = panelForPath(window.location.pathname);
-  if (panel) {
-    showPage(panel.name);
-    showArticle(window.location.pathname);
-    return;
-  }
-
-  const closed = closeArticle();
-  const name = pageFromHash();
-  const wasOnBlog = blogPanel.post
-    .closest("[data-page]")
-    .classList.contains("active");
-  if (!showPage(name)) return;
-
-  const pageChanged = name === "blog" && showListPage(listPageFromHash());
-
-  if (closed && closed.panel.name === name && !pageChanged) {
-    restoreListPosition(closed);
-  } else if (pageChanged && wasOnBlog) {
-    scrollToPanel(blogPanel);
-  } else {
-    window.scrollTo(0, 0);
-  }
-};
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    const target = "/#" + this.dataset.navLink;
-
-    // an article's own page has no other sections to switch to
-    if (!isHomepage) {
-      window.location.assign(target);
-      return;
-    }
-
-    // from an open article, the tab means the top of the section
-    articlePanels.forEach(function (panel) {
-      panel.listScroll = 0;
-    });
-
-    // a history entry per section, so the back button walks them
-    if (window.location.pathname + window.location.hash !== target) {
-      window.history.pushState(null, "", target);
-      route();
-    }
-  });
-}
-
-// Back/Forward, and hashes typed into the address bar
-window.addEventListener("popstate", route);
-
-// honour a deep link like /#resume on first paint
-if (isHomepage) {
-  showPage(pageFromHash());
-  showListPage(listPageFromHash());
 }
 
 // chat variables
@@ -430,15 +204,11 @@ const CHAT_API_URL = "https://portfolio-be-qwif.onrender.com/chat";
 
 // toggle chat
 function toggleChat() {
-  chatFab.classList.toggle("active");
+  setMenuOpen(false);
   chatContainer.classList.toggle("active");
 
   const isOpen = chatContainer.classList.contains("active");
   chatFab.setAttribute("aria-expanded", String(isOpen));
-  chatFab.setAttribute(
-    "aria-label",
-    isOpen ? "Close chat" : "Ask about Mushood's work",
-  );
 
   if (isOpen) {
     // .chat-container.active flips visibility immediately (see the CSS), so the
@@ -453,15 +223,13 @@ function toggleChat() {
 chatFab.addEventListener("click", toggleChat);
 chatCloseBtn.addEventListener("click", toggleChat);
 
-// Escape closes the panel, the way every other dialog on the web does, unless
-// something above it (the category dropdown) already used the key. The panel is
+// Escape closes the panel, the way every other dialog on the web does. The panel is
 // not modal, so it only answers to Esc while focus is in it, on its button, or
 // nowhere (<body>); in the contact form or the nav, Esc is not meant for it and
 // closing would also yank focus out of the field the visitor is typing in.
 document.addEventListener("keydown", function (event) {
   if (
     event.key !== "Escape" ||
-    event.defaultPrevented ||
     !chatContainer.classList.contains("active")
   ) {
     return;
