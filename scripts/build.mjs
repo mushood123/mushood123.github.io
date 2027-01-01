@@ -168,6 +168,13 @@ markdown.renderer.rules.image = (tokens, index, options, env, self) => {
   return token.meta?.figure && caption ? `${image}<figcaption>${escapeHtml(caption)}</figcaption>` : image;
 };
 
+/** An article that opens on a heading is opening on its subtitle: set it as the intro, not as a section. */
+markdown.core.ruler.after("inline", "standfirst", ({ tokens }) => {
+  if (tokens[0]?.type !== "heading_open") return;
+  tokens[0].tag = tokens[2].tag = "p";
+  tokens[0].attrSet("class", "post-standfirst");
+});
+
 /** Wide tables scroll inside their own focusable box, so the keyboard can reach all of them. */
 markdown.renderer.rules.table_open = () => '<div class="table-scroll" role="region" aria-label="Table" tabindex="0">\n<table>\n';
 markdown.renderer.rules.table_close = () => "</table>\n</div>\n";

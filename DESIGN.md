@@ -230,7 +230,7 @@ All three are self-hosted latin subsets under SIL OFL 1.1, with `font-display: s
 
 ### Hierarchy
 
-- **Display** (`display`): the home hero name only. The first line is 0.5em of the second (0.405em below 768px, where the size is `(100vw - 2 * gutter) * 0.252`).
+- **Display** (`display`): the home hero name only. The first line is 0.5em of the second (0.405em below 768px, where the size is `(100vw - 2 * gutter) * 0.244`).
 - **Page title** (`page-title`): the `h1` of work, writing, resume, project and 404 pages.
 - **Headline** (`headline`): section titles and the years on the writing page.
 - **Post title** (`post-title`): article `h1`.
@@ -295,7 +295,7 @@ Solid pills with no shadow. At least 46px tall, with a 1.5px border that is tran
 - **Outline** (`.btn-outline`): border in `--fg`; hover fills ink with paper text.
 - **Lime** (`.btn-lime`): the main action on cobalt or ink; hover turns white.
 - **Quiet** (`.btn-quiet`): no fill; the chat toggle.
-- **States:** active moves down 1px; disabled is 55% opacity with a progress cursor; an icon in a link button moves 3px on hover (up and right for the external links on project pages). Focus is a 2px `--accent` outline, 3px off.
+- **States:** active moves down 1px; busy (`aria-disabled="true"`) is 55% opacity with a progress cursor; an icon in a link button moves 3px on hover (up and right for the external links on project pages). Focus is a 2px `--accent` outline, 3px off.
 
 ### Chips
 
@@ -313,7 +313,7 @@ Hairline rows (`.role`, `.post-row`): a top rule, a Bricolage title, then muted 
 
 ### Inputs
 
-Labelled underline fields: small semibold label, 48px minimum, 1.5px `--control` bottom border. Focus colours the border `--accent`. `:user-invalid` gives a 3px `--invalid` border. Form status text sits beside the button and uses `--accent` or `--invalid`.
+Labelled underline fields: small semibold label, 48px minimum, 1.5px `--control` bottom border. Focus colours the border `--accent`. An invalid field (`aria-invalid="true"`) gets a 3px `--invalid` border and its message below it in `--invalid`. Form status text sits beside the button and uses `--accent` or `--invalid`.
 
 ### Navigation
 

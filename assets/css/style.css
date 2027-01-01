@@ -150,6 +150,7 @@ h4 {
   line-height: 1.1;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 p {
@@ -359,7 +360,7 @@ a.btn:hover .icon {
   background: none;
 }
 
-.btn:disabled {
+.btn[aria-disabled="true"] {
   opacity: 0.55;
   cursor: progress;
 }
@@ -761,8 +762,7 @@ a.btn:hover .icon {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 2px;
-    background: currentColor;
+    border-top: 2px solid; /* a border, so it survives forced colours */
     transition: transform 0.3s var(--ease);
   }
 
@@ -1048,6 +1048,14 @@ a.btn:hover .icon {
   color: var(--paper);
 }
 
+@media (forced-colors: active) {
+  .chip[aria-pressed="true"] {
+    background: SelectedItem;
+    color: SelectedItemText;
+    forced-color-adjust: none;
+  }
+}
+
 .chat-input-form {
   display: flex;
   align-items: center;
@@ -1103,6 +1111,26 @@ a.btn:hover .icon {
   cursor: progress;
 }
 
+/* a phone on its side, or 400% zoom: leave the room to the messages */
+@media (max-height: 420px) {
+  .chat-header {
+    padding-block: 0;
+  }
+
+  .chat-avatar,
+  .chat-status {
+    display: none;
+  }
+
+  .chat-messages {
+    padding-block: 0.5rem;
+  }
+
+  .chat-input-form {
+    padding-block: 0.25rem;
+  }
+}
+
 /* ---------- Home ---------- */
 
 .hero {
@@ -1112,7 +1140,7 @@ a.btn:hover .icon {
 
 /* --name sets both lines of the name and where the portrait stands: in front of its last letters. */
 .hero-stage {
-  --name: calc((100vw - 2 * var(--gutter)) * 0.252);
+  --name: calc((100vw - 2 * var(--gutter)) * 0.244);
 
   position: relative;
   padding-top: 1.5rem;
@@ -1123,7 +1151,7 @@ a.btn:hover .icon {
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.04em;
-  text-wrap: nowrap;
+  text-wrap: wrap; /* never needed, unless a visitor widens the letter spacing */
 }
 
 .hero-name span {
@@ -1378,9 +1406,19 @@ a.btn:hover .icon {
   border-color: var(--accent);
 }
 
-.field :user-invalid {
+.field [aria-invalid="true"] {
   border-bottom-color: var(--invalid);
   border-bottom-width: 3px;
+}
+
+.field-error {
+  color: var(--invalid);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.field-error:not(:empty) {
+  margin-top: 0.5rem;
 }
 
 .form-footer {
@@ -1393,10 +1431,6 @@ a.btn:hover .icon {
 .form-status {
   flex: 1 1 14rem;
   font-weight: 500;
-}
-
-.form-status:empty {
-  display: none;
 }
 
 .form-status.is-success {
@@ -1822,6 +1856,6 @@ a.btn:hover .icon {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important; /* not 0.01ms: that delays visibility past focus() */
   }
 }

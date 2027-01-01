@@ -103,6 +103,13 @@
   margin-top: 1rem;
 }
 
+.post-standfirst {
+  color: var(--fg-soft);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 .post-body > :first-child {
   margin-top: 0;
 }

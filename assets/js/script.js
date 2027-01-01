@@ -13,30 +13,55 @@ if (hero && window.IntersectionObserver) {
   ).observe(hero);
 }
 
-// Below 1024px the navigation is a full-screen panel. Everything behind it is
-// inert while it is open, so focus stays in the header.
+// Below 1024px the navigation is a full-screen panel, and below 768px so is the
+// chat. Everything behind an open one is inert, so focus can't go where it covers.
 const menuToggle = document.querySelector("[data-menu-toggle]");
-const behindMenu = document.querySelectorAll("main, footer");
-
-const setMenuOpen = function (isOpen) {
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  document.documentElement.classList.toggle("menu-open", isOpen);
-  behindMenu.forEach(function (element) {
-    element.inert = isOpen;
-  });
-};
+const siteNav = document.getElementById("siteNav");
+const chatFab = document.getElementById("chatFab");
+const chatContainer = document.getElementById("chatContainer");
+const behindPanels = document.querySelectorAll("main, footer");
+const phone = window.matchMedia("(max-width: 767px)");
 
 const isMenuOpen = function () {
   return menuToggle.getAttribute("aria-expanded") === "true";
 };
 
+const isChatOpen = function () {
+  return chatFab.getAttribute("aria-expanded") === "true";
+};
+
+const updateInert = function () {
+  const isCovered = isMenuOpen() || (isChatOpen() && phone.matches);
+  behindPanels.forEach(function (element) {
+    element.inert = isCovered;
+  });
+};
+
+const setMenuOpen = function (isOpen) {
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  document.documentElement.classList.toggle("menu-open", isOpen);
+  updateInert();
+};
+
+const setChatOpen = function (isOpen) {
+  chatFab.setAttribute("aria-expanded", String(isOpen));
+  chatContainer.classList.toggle("active", isOpen);
+  updateInert();
+};
+
 menuToggle.addEventListener("click", function () {
-  setMenuOpen(!isMenuOpen());
+  const isOpen = !isMenuOpen();
+  setChatOpen(false);
+  setMenuOpen(isOpen);
+  // the links come before the button in the page, so Tab alone would miss them
+  if (isOpen) siteNav.querySelector("a").focus();
 });
 
 // links to a section of this same page don't load a new one, so close by hand
-document.getElementById("siteNav").addEventListener("click", function (event) {
-  if (event.target.closest("a")) setMenuOpen(false);
+header.addEventListener("click", function (event) {
+  if (!event.target.closest("a")) return;
+  setMenuOpen(false);
+  setChatOpen(false);
 });
 
 document.addEventListener("keydown", function (event) {
@@ -49,6 +74,8 @@ document.addEventListener("keydown", function (event) {
 window.matchMedia("(min-width: 1024px)").addEventListener("change", function () {
   setMenuOpen(false);
 });
+
+phone.addEventListener("change", updateInert);
 
 // project filters
 const filterButtons = document.querySelectorAll("[data-filter-btn]");
@@ -83,47 +110,45 @@ if (document.querySelector("[data-form]")) {
 
   const CONTACT_EMAIL = "khawaja.muhammad.mushood@gmail.com";
 
-  // `required` accepts "   ", so flag whitespace-only text as invalid ourselves.
-  // A custom validity error counts for checkValidity()
-  // and for :user-invalid (the field shows the error style after interaction).
-  // Empty values are left to `required`; email fields are already stripped.
-  const checkBlankInput = function (input) {
+  // The browser's own message, shown under the field and tied to it, so it stays
+  // readable and a screen reader repeats it. `required` accepts "   ", so text
+  // that is only spaces is flagged here.
+  const checkField = function (input) {
     const isBlank = input.value !== "" && input.value.trim() === "";
     input.setCustomValidity(isBlank ? "This field can't be blank." : "");
+    const message = input.validationMessage;
+    document.getElementById(input.id + "-error").textContent = message;
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
   };
 
-  // True while a submission is in flight. The button is disabled only then: for an
-  // incomplete form it stays live, and pressing it points at the field to fix.
+  // without scripts the browser still checks the fields itself
+  form.noValidate = true;
+
+  formInputs.forEach(function (input) {
+    input.addEventListener("change", function () {
+      checkField(input);
+    });
+    // an error clears as soon as it is fixed, but none appears mid-word
+    input.addEventListener("input", function () {
+      if (input.getAttribute("aria-invalid") === "true") checkField(input);
+    });
+  });
+
+  // aria-disabled, not disabled: a disabled button drops the focus it holds
   let isFormSending = false;
 
   const setFormSending = function (sending) {
     isFormSending = sending;
-    formBtn.disabled = sending;
+    formBtn.setAttribute("aria-disabled", String(sending));
+    formBtnLabel.textContent = sending ? "Sending" : "Send message";
   };
-
-  // add event to all form input field
-  for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener("input", function () {
-      checkBlankInput(this);
-    });
-  }
 
   const setFormStatus = function (message, state) {
     formStatus.textContent = message;
     formStatus.classList.remove("is-success", "is-error");
     if (state) {
       formStatus.classList.add(state);
-    }
-  };
-
-  // Disabling the focused submit button (and resetting the form) drops focus on
-  // <body>, so keyboard and screen-reader users lose their place. Put it back on
-  // the given element, unless the visitor has already moved focus somewhere else
-  // while the request was in flight.
-  const restoreFocus = function (target) {
-    const active = document.activeElement;
-    if (active === document.body || active === formBtn) {
-      target.focus();
     }
   };
 
@@ -134,12 +159,11 @@ if (document.querySelector("[data-form]")) {
     // one request at a time (Enter in a field can still submit mid-send)
     if (isFormSending) return;
 
-    for (let i = 0; i < formInputs.length; i++) {
-      checkBlankInput(formInputs[i]);
-    }
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    const invalid = Array.from(formInputs).filter(function (input) {
+      return !checkField(input);
+    });
+    if (invalid.length > 0) {
+      invalid[0].focus();
       return;
     }
 
@@ -150,7 +174,6 @@ if (document.querySelector("[data-form]")) {
     }
 
     setFormSending(true);
-    formBtnLabel.textContent = "Sending";
     setFormStatus("");
 
     try {
@@ -165,34 +188,23 @@ if (document.querySelector("[data-form]")) {
       }
 
       form.reset();
-      // reset empties the fields but not a custom error set while sending
-      for (let i = 0; i < formInputs.length; i++) {
-        checkBlankInput(formInputs[i]);
-      }
-      setFormSending(false);
       setFormStatus(
         "Message sent. I'll reply within a couple of days.",
         "is-success",
       );
-      restoreFocus(formStatus);
     } catch (error) {
       console.error("Contact form error:", error);
-      setFormSending(false);
       setFormStatus(
         "Couldn't send that. Email me at " + CONTACT_EMAIL + " instead.",
         "is-error",
       );
-      // the button is live again for a retry
-      restoreFocus(formBtn);
     } finally {
-      formBtnLabel.textContent = "Send message";
+      setFormSending(false);
     }
   });
 }
 
 // chat variables
-const chatFab = document.getElementById("chatFab");
-const chatContainer = document.getElementById("chatContainer");
 const chatCloseBtn = document.getElementById("chatCloseBtn");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
@@ -202,47 +214,34 @@ const chatSuggestions = document.getElementById("chatSuggestions");
 
 const CHAT_API_URL = "https://portfolio-be-qwif.onrender.com/chat";
 
-// toggle chat
-function toggleChat() {
+const openChat = function () {
   setMenuOpen(false);
-  chatContainer.classList.toggle("active");
+  setChatOpen(true);
+  // preventScroll: the panel is fixed
+  chatInput.focus({ preventScroll: true });
+};
 
-  const isOpen = chatContainer.classList.contains("active");
-  chatFab.setAttribute("aria-expanded", String(isOpen));
-
-  if (isOpen) {
-    // .chat-container.active flips visibility immediately (see the CSS), so the
-    // input is focusable right now. preventScroll: the panel is fixed.
-    chatInput.focus({ preventScroll: true });
-  } else {
-    // hand focus back to the trigger rather than dropping it on <body>
-    chatFab.focus();
-  }
-}
-
-chatFab.addEventListener("click", toggleChat);
-chatCloseBtn.addEventListener("click", toggleChat);
-
-// Escape closes the panel, the way every other dialog on the web does. The panel is
-// not modal, so it only answers to Esc while focus is in it, on its button, or
-// nowhere (<body>); in the contact form or the nav, Esc is not meant for it and
-// closing would also yank focus out of the field the visitor is typing in.
-document.addEventListener("keydown", function (event) {
-  if (
-    event.key !== "Escape" ||
-    !chatContainer.classList.contains("active")
-  ) {
-    return;
-  }
-
+// Focus returns to the button, unless the visitor has moved on to the page: then
+// closing must not pull them out of the field they are in.
+const closeChat = function () {
   const active = document.activeElement;
-  if (
-    chatContainer.contains(active) ||
-    active === chatFab ||
-    active === document.body
-  ) {
-    toggleChat();
+  const isFocusInChat =
+    chatContainer.contains(active) || active === document.body;
+  setChatOpen(false);
+  if (isFocusInChat) chatFab.focus();
+};
+
+chatFab.addEventListener("click", function () {
+  if (isChatOpen()) {
+    closeChat();
+  } else {
+    openChat();
   }
+});
+chatCloseBtn.addEventListener("click", closeChat);
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && isChatOpen()) closeChat();
 });
 
 // add message to chat
@@ -252,8 +251,13 @@ function addMessage(content, isUser = false) {
   const messageDiv = document.createElement("div");
   messageDiv.className = `chat-message ${isUser ? "user" : "bot"}`;
 
+  // on screen, colour and side say who is speaking
+  const speaker = document.createElement("span");
+  speaker.className = "visually-hidden";
+  speaker.textContent = isUser ? "You: " : "Assistant: ";
+
   const paragraph = document.createElement("p");
-  paragraph.textContent = content;
+  paragraph.append(speaker, content);
   messageDiv.appendChild(paragraph);
 
   chatMessages.appendChild(messageDiv);
@@ -391,7 +395,7 @@ chatForm.addEventListener("submit", async function (e) {
   // is announced through the live region either way.
   const active = document.activeElement;
   if (
-    chatContainer.classList.contains("active") &&
+    isChatOpen() &&
     (chatContainer.contains(active) || active === document.body)
   ) {
     chatInput.focus();
