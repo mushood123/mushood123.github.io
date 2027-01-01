@@ -362,7 +362,6 @@ const renderSitemap = (posts) => {
   const entries = [
     { loc: `${SITE_URL}/`, lastmod: newest },
     ...posts.map((post) => ({ loc: post.url, lastmod: isoDate(post.updated) })),
-    { loc: `${SITE_URL}/assets/resume/KhawajaMuhammadMushoodResume.pdf` },
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
