@@ -1,0 +1,33 @@
+<div class="post">
+  <a class="post-back" href="/#portfolio" data-list-back>← All projects</a>
+
+  <header class="post-header">
+    <p class="post-meta">
+      <span class="post-category">{{category}}</span>
+      <span>{{type}}</span>
+    </p>
+    <h1 class="post-title project-page-title" tabindex="-1">{{title}}</h1>
+    <p class="project-tagline">{{tagline}}</p>
+    <p class="project-links">
+      <a href="{{live}}" target="_blank" rel="noopener noreferrer">Visit {{title}} ↗</a>
+      <a href="{{caseStudy}}" target="_blank" rel="noopener noreferrer">Axentra case study ↗</a>
+    </p>
+  </header>
+
+  <div class="post-body">
+<figure><img src="{{cover}}" alt="{{coverAlt}}"{{coverSize}}></figure>
+{{content}}
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-author">
+      <img src="/assets/images/mushood-96.webp" alt="" width="48" height="48" loading="lazy" />
+      <span>Built by the team at <a href="https://axentra.dev/" target="_blank" rel="noopener noreferrer">Axentra</a>, where <a href="/">Khawaja Muhammad Mushood</a> is a Senior Software Engineer.</span>
+    </p>
+  </footer>
+
+  <nav class="post-pager" aria-label="More projects">
+    {{previous}}
+    {{next}}
+  </nav>
+</div>

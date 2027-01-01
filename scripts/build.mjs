@@ -4,9 +4,10 @@
  *
  *   npm run build
  *
- * content/blog/*.md is the only source of blog posts. Everything derived from
- * it — article pages, homepage cards, llms.txt, sitemap.xml and feed.xml — is
- * generated here and never committed.
+ * content/blog/*.md is the only source of blog posts and content/projects/*.md
+ * of portfolio projects. Everything derived from them — detail pages, homepage
+ * cards, llms.txt, sitemap.xml and feed.xml — is generated here and never
+ * committed.
  */
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
@@ -19,12 +20,15 @@ import hljs from "highlight.js";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "_site");
 const CONTENT = join(ROOT, "content", "blog");
+const PROJECTS = join(ROOT, "content", "projects");
 const SITE_URL = "https://mushood.axentra.dev";
 const AUTHOR = "Khawaja Muhammad Mushood";
 const EXCERPT_MAX = 200;
 const WORDS_PER_MINUTE = 220;
 /** Cards shown at a time in the Blog tab. */
 const POSTS_PER_PAGE = 6;
+/** Filters in the Portfolio tab, in this order. Every project must use one. */
+const PROJECT_CATEGORIES = ["AI & LLM", "Consumer apps", "SaaS & marketing", "Education", "Corporate websites"];
 
 /** Published as-is. Anything not listed here (and not generated) stays private to the repo. */
 const STATIC_FILES = ["assets", "robots.txt", "CNAME", "BingSiteAuth.xml", "google1a6ee1d70bb049f0.html"];
@@ -184,13 +188,18 @@ const toDate = (value, field, source) => {
   return date;
 };
 
+const slugOf = (name) => {
+  const slug = basename(name, ".md");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`${name}: use lowercase-words-with-hyphens.md`);
+  return slug;
+};
+
 const loadPosts = () =>
   readdirSync(CONTENT)
     .filter((name) => name.endsWith(".md"))
     .map((name) => {
       const { data, content } = matter(readFileSync(join(CONTENT, name), "utf8"));
-      const slug = basename(name, ".md");
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`${name}: use lowercase-words-with-hyphens.md`);
+      const slug = slugOf(name);
       if (data.draft) return null;
       if (!data.title) throw new Error(`${name}: missing "title"`);
 
@@ -214,6 +223,76 @@ const loadPosts = () =>
     })
     .filter(Boolean)
     .sort((a, b) => b.date - a.date || a.title.localeCompare(b.title));
+
+const PROJECT_FIELDS = ["title", "tagline", "category", "type", "order", "cover", "coverAlt", "live", "caseStudy"];
+
+const loadProjects = () =>
+  readdirSync(PROJECTS)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => {
+      const { data, content } = matter(readFileSync(join(PROJECTS, name), "utf8"));
+      const slug = slugOf(name);
+      for (const field of PROJECT_FIELDS) if (!data[field]) throw new Error(`${name}: missing "${field}"`);
+      if (!PROJECT_CATEGORIES.includes(data.category)) throw new Error(`${name}: unknown category "${data.category}"`);
+
+      const html = markdown.render(content, { source: name });
+      return {
+        ...data,
+        slug,
+        path: `/portfolio/${slug}/`,
+        url: `${SITE_URL}/portfolio/${slug}/`,
+        excerpt: buildExcerpt(html),
+        html,
+      };
+    })
+    .sort((a, b) => a.order - b.order);
+
+const renderProjectCards = (projects) =>
+  projects
+    .map(
+      (project) => `                <li class="project-item blog-post-item active" data-filter-item data-category="${escapeHtml(project.category.toLowerCase())}">
+                  <a href="${project.path}">
+                    <figure class="blog-banner-box">
+                      <img src="${escapeHtml(project.cover)}" alt="" loading="lazy"${sizeAttrs(project.cover, project.slug)} class="blog-banner" />
+                    </figure>
+
+                    <div class="blog-content">
+                      <div class="blog-meta">
+                        <p class="blog-category">${escapeHtml(project.category)}</p>
+                      </div>
+
+                      <h3 class="h3 blog-item-title">${escapeHtml(project.title)}</h3>
+
+                      <p class="blog-text">${escapeHtml(project.tagline)}</p>
+                    </div>
+                  </a>
+                </li>`,
+    )
+    .join("\n\n");
+
+/** The button bar and the mobile dropdown offer the same categories. */
+const projectFilters = (projects) => [
+  "All",
+  ...PROJECT_CATEGORIES.filter((category) => projects.some((project) => project.category === category)),
+];
+
+const renderFilterButtons = (filters) =>
+  filters
+    .map(
+      (name, i) => `                <li class="filter-item">
+                  <button${i === 0 ? ' class="active"' : ""} data-filter-btn aria-pressed="${i === 0}">${escapeHtml(name)}</button>
+                </li>`,
+    )
+    .join("\n");
+
+const renderFilterOptions = (filters) =>
+  filters
+    .map(
+      (name) => `                  <li class="select-item">
+                    <button data-select-item>${escapeHtml(name)}</button>
+                  </li>`,
+    )
+    .join("\n");
 
 const renderCover = (post) =>
   post.cover
@@ -302,43 +381,90 @@ const renderPagerLink = (post, label, rel) =>
     ? `<a class="post-pager-link" href="${post.path}" rel="${rel}"><span>${label}</span>${escapeHtml(post.title)}</a>`
     : "";
 
-/** Article pages are the homepage shell with the article in the Blog panel. */
-const renderPost = (shell, templates, post, listPage, newer, older) => {
-  const values = {
-    title: escapeHtml(post.title),
-    description: escapeHtml(post.excerpt),
-    url: post.url,
-    image: escapeHtml(absolute(post.cover ?? "/assets/images/mushood.png")),
-    published: isoDate(post.date),
-    modified: isoDate(post.updated),
-    date: formatDate(post.date),
-    category: escapeHtml(post.category),
-    minutes: String(post.minutes),
-    list: listHref(listPage),
-    content: post.html,
-    medium: post.medium
-      ? `<a class="post-medium" href="${escapeHtml(post.medium)}" target="_blank" rel="noopener">Also on Medium</a>`
-      : "",
-    older: renderPagerLink(older, "Older post", "prev"),
-    newer: renderPagerLink(newer, "Newer post", "next"),
-  };
-  const schemas = [
-    jsonLd({ "@context": "https://schema.org", ...postSchema(post), mainEntityOfPage: post.url }),
-    jsonLd({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/#blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: post.url },
-      ],
-    }),
-  ].join("\n");
-
-  let page = replaceBlock(shell, "PAGE_HEAD", fill(templates.head, values).trimEnd(), "index.html");
-  page = replaceBlock(page, "PAGE_JSONLD", schemas, "index.html");
-  return replaceBlock(page, "BLOG_POST", fill(templates.body, values).trimEnd(), "index.html");
+/** A detail page is the homepage shell with the article in its section's panel. */
+const renderDetail = (shell, { head, body }, marker, values, schemas) => {
+  let page = replaceBlock(shell, "PAGE_HEAD", fill(head, values).trimEnd(), "index.html");
+  page = replaceBlock(page, "PAGE_JSONLD", schemas.map(jsonLd).join("\n"), "index.html");
+  return replaceBlock(page, marker, fill(body, values).trimEnd(), "index.html");
 };
+
+const breadcrumbSchema = (section, hash, { title, url }) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: section, item: `${SITE_URL}/#${hash}` },
+    { "@type": "ListItem", position: 3, name: title, item: url },
+  ],
+});
+
+const renderPost = (shell, templates, post, listPage, newer, older) =>
+  renderDetail(
+    shell,
+    templates,
+    "BLOG_POST",
+    {
+      title: escapeHtml(post.title),
+      description: escapeHtml(post.excerpt),
+      url: post.url,
+      image: escapeHtml(absolute(post.cover ?? "/assets/images/mushood.png")),
+      published: isoDate(post.date),
+      modified: isoDate(post.updated),
+      date: formatDate(post.date),
+      category: escapeHtml(post.category),
+      minutes: String(post.minutes),
+      list: listHref(listPage),
+      content: post.html,
+      medium: post.medium
+        ? `<a class="post-medium" href="${escapeHtml(post.medium)}" target="_blank" rel="noopener">Also on Medium</a>`
+        : "",
+      older: renderPagerLink(older, "Older post", "prev"),
+      newer: renderPagerLink(newer, "Newer post", "next"),
+    },
+    [
+      { "@context": "https://schema.org", ...postSchema(post), mainEntityOfPage: post.url },
+      breadcrumbSchema("Blog", "blog", post),
+    ],
+  );
+
+const renderProject = (shell, templates, project, previous, next) =>
+  renderDetail(
+    shell,
+    templates,
+    "PROJECT_POST",
+    {
+      title: escapeHtml(project.title),
+      tagline: escapeHtml(project.tagline),
+      description: escapeHtml(project.excerpt),
+      url: project.url,
+      image: escapeHtml(absolute(project.cover)),
+      category: escapeHtml(project.category),
+      type: escapeHtml(project.type),
+      live: escapeHtml(project.live),
+      caseStudy: escapeHtml(project.caseStudy),
+      cover: escapeHtml(project.cover),
+      coverAlt: escapeHtml(project.coverAlt),
+      coverSize: sizeAttrs(project.cover, project.slug),
+      content: project.html,
+      previous: renderPagerLink(previous, "Previous project", "prev"),
+      next: renderPagerLink(next, "Next project", "next"),
+    },
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: project.title,
+        headline: project.tagline,
+        description: project.excerpt,
+        url: project.url,
+        image: absolute(project.cover),
+        genre: project.category,
+        sameAs: [project.live, project.caseStudy],
+        creator: { "@type": "Organization", name: "Axentra", url: "https://axentra.dev/" },
+      },
+      breadcrumbSchema("Portfolio", "portfolio", project),
+    ],
+  );
 
 /** Swap text that must be present, so a markup change can't be missed silently. */
 const swap = (text, from, to) => {
@@ -346,22 +472,23 @@ const swap = (text, from, to) => {
   return text.replace(from, () => to);
 };
 
-/** The homepage minus its own sections, with the Blog tab open on an article. */
-const buildShell = (home) => {
+/** The homepage minus its own sections, with one tab ("blog" or "portfolio") open on an article. */
+const buildShell = (home, section) => {
   let shell = home.replace(/[ \t]*<!-- HOME_ONLY:START -->[\s\S]*?<!-- HOME_ONLY:END -->\n?/g, "");
-  shell = swap(shell, 'class="blog" data-page="blog"', 'class="blog active" data-page="blog"');
-  shell = swap(shell, "<div data-blog-post hidden>", "<div data-blog-post>");
+  shell = swap(shell, `class="${section}" data-page="${section}"`, `class="${section} active" data-page="${section}"`);
+  shell = swap(shell, `<div data-article="${section}" hidden>`, `<div data-article="${section}">`);
   shell = swap(shell, 'class="navbar-link active" data-nav-link="about" aria-current="page"', 'class="navbar-link" data-nav-link="about"');
-  shell = swap(shell, 'class="navbar-link" data-nav-link="blog"', 'class="navbar-link active" data-nav-link="blog" aria-current="page"');
+  shell = swap(shell, `class="navbar-link" data-nav-link="${section}"`, `class="navbar-link active" data-nav-link="${section}" aria-current="page"`);
   // the article title is this page's h1
   return swap(shell, '<h1 class="name" title="Mushood">Mushood</h1>', '<p class="name" title="Mushood">Mushood</p>');
 };
 
-const renderSitemap = (posts) => {
+const renderSitemap = (posts, projects) => {
   const newest = isoDate(new Date(Math.max(...posts.map((post) => post.updated))));
   const entries = [
     { loc: `${SITE_URL}/`, lastmod: newest },
     ...posts.map((post) => ({ loc: post.url, lastmod: isoDate(post.updated) })),
+    ...projects.map((project) => ({ loc: project.url })),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -407,6 +534,8 @@ const read = (path) => readFileSync(join(ROOT, path), "utf8");
 
 const posts = loadPosts();
 if (posts.length === 0) throw new Error("No posts found in content/blog — refusing to publish an empty blog");
+const projects = loadProjects();
+if (projects.length === 0) throw new Error("No projects found in content/projects — refusing to publish an empty portfolio");
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -415,19 +544,38 @@ for (const name of STATIC_FILES) cpSync(join(ROOT, name), join(OUT, name), { rec
 const source = read("index.html");
 let home = replaceBlock(source, "BLOG_POSTS", renderCards(posts), "index.html");
 home = replaceBlock(home, "BLOG_PAGINATION", renderPagination(posts), "index.html");
+const filters = projectFilters(projects);
+home = replaceBlock(home, "PROJECT_FILTERS", renderFilterButtons(filters), "index.html");
+home = replaceBlock(home, "PROJECT_SELECT", renderFilterOptions(filters), "index.html");
+home = replaceBlock(home, "PROJECTS", renderProjectCards(projects), "index.html");
 write("index.html", replaceBlock(home, "BLOG_JSONLD", renderBlogJsonLd(posts), "index.html"));
 
-const shell = buildShell(source);
-const templates = { head: read("scripts/templates/post-head.html"), body: read("scripts/templates/post.html") };
+const readTemplates = (name) => ({
+  head: read(`scripts/templates/${name}-head.html`),
+  body: read(`scripts/templates/${name}.html`),
+});
+
+const blogShell = buildShell(source, "blog");
+const postTemplates = readTemplates("post");
 posts.forEach((post, i) => {
-  write(`blog/${post.slug}/index.html`, renderPost(shell, templates, post, listPageOf(i), posts[i - 1], posts[i + 1]));
+  write(`blog/${post.slug}/index.html`, renderPost(blogShell, postTemplates, post, listPageOf(i), posts[i - 1], posts[i + 1]));
+});
+
+const portfolioShell = buildShell(source, "portfolio");
+const projectTemplates = readTemplates("project");
+projects.forEach((project, i) => {
+  write(`portfolio/${project.slug}/index.html`, renderProject(portfolioShell, projectTemplates, project, projects[i - 1], projects[i + 1]));
 });
 
 const llmsPosts = posts
   .map((post) => `- [${escapeMarkdown(post.title)}](${post.url}): ${escapeMarkdown(post.excerpt)}`)
   .join("\n");
-write("llms.txt", replaceBlock(read("llms.txt"), "LLMS_POSTS", llmsPosts, "llms.txt"));
-write("sitemap.xml", renderSitemap(posts));
+const llmsProjects = projects
+  .map((project) => `- [${escapeMarkdown(project.title)}](${project.url}): ${escapeMarkdown(project.tagline)}`)
+  .join("\n");
+const llms = replaceBlock(read("llms.txt"), "LLMS_POSTS", llmsPosts, "llms.txt");
+write("llms.txt", replaceBlock(llms, "LLMS_PROJECTS", llmsProjects, "llms.txt"));
+write("sitemap.xml", renderSitemap(posts, projects));
 write("feed.xml", renderFeed(posts));
 
-console.log(`Built ${posts.length} posts into _site/`);
+console.log(`Built ${posts.length} posts and ${projects.length} projects into _site/`);

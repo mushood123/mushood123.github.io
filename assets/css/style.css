@@ -1401,49 +1401,11 @@ main {
   }
 }
 
-/* The cards are figures, not links. The nine projects here are the template's
-   demo work with no destinations, so the anchor wrapper, the hover overlay,
-   the magnifier badge and the image zoom are gone — a card that lifts and
-   glows is promising a click that never had anywhere to go. */
-.project-card {
-  width: 100%;
-}
-
-.project-img {
-  position: relative;
-  width: 100%;
-  height: 200px;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 15px;
-}
-
-.project-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-title,
-.project-category {
-  margin-left: 10px;
-}
-
-.project-title {
-  color: var(--white-2);
-  font-family: var(--ff-display);
-  font-size: var(--fs-5);
-  font-weight: var(--fw-600);
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-
-.project-category {
-  color: var(--light-gray-70);
-  font-family: var(--ff-mono);
-  font-size: var(--fs-7);
-  font-weight: var(--fw-400);
-  letter-spacing: 0.02em;
+/* Project cards are blog cards (.blog-post-item) in the filterable grid. Covers
+   carry text, so they keep their own shape instead of being cropped. */
+.project-item .blog-banner-box {
+  height: auto;
+  aspect-ratio: 1586 / 992;
 }
 
 /*-----------------------------------*\
@@ -1789,7 +1751,6 @@ textarea.form-input::-webkit-resizer {
    * #PORTFOLIO, BLOG 
    */
 
-  .project-img,
   .blog-banner-box {
     height: auto;
   }
@@ -2079,7 +2040,6 @@ textarea.form-input::-webkit-resizer {
    * #PORTFOLIO, BLOG
    */
 
-  .project-img,
   .blog-banner-box {
     border-radius: 16px;
   }
@@ -2194,7 +2154,8 @@ textarea.form-input::-webkit-resizer {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 12px 25px;
     padding-left: 5px;
     margin-bottom: 30px;
   }
@@ -2218,7 +2179,7 @@ textarea.form-input::-webkit-resizer {
   /* portfolio and blog grid */
 
   .project-list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .blog-posts-list {
@@ -2383,14 +2344,6 @@ textarea.form-input::-webkit-resizer {
 
   .clients-item {
     min-width: calc(25% - 38px);
-  }
-
-  /**
-   * PORTFOLIO
-   */
-
-  .project-list {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   /**

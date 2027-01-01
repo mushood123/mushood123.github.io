@@ -50,11 +50,8 @@ A modern, responsive personal portfolio website showcasing professional experien
 
 #### Portfolio Section
 
-- Filterable project gallery with categories:
-  - Web Development
-  - Web Design
-  - Applications
-- Interactive project cards with hover effects
+- Filterable gallery of projects built by the Axentra team
+- Projects are Markdown files in this repo. They open inside the Portfolio panel, and each also has its own page at `/portfolio/<slug>/`
 - Custom dropdown filter for mobile devices
 
 #### Blog Section
@@ -92,21 +89,41 @@ A modern, responsive personal portfolio website showcasing professional experien
 
 ```
 ├── content/blog/              # Blog posts, one Markdown file each
+├── content/projects/          # Portfolio projects, one Markdown file each
 ├── assets/
 │   ├── css/style.css          # Site styles
 │   ├── css/article.css        # Article page styles
 │   ├── js/theme.js            # Theme switcher (all pages)
 │   ├── js/script.js           # Homepage behaviour
-│   ├── js/article.js          # Opens articles inside the Blog panel, copy buttons
-│   └── images/blog/<slug>/    # Images used by a post
+│   ├── js/article.js          # Opens articles and projects inside their panels, copy buttons
+│   ├── images/blog/<slug>/    # Images used by a post
+│   └── images/projects/<slug>/ # Images used by a project
 ├── scripts/
 │   ├── build.mjs              # Builds the site into _site/
 │   ├── check.mjs              # Fails on broken local links
-│   └── templates/             # Article markup and its <head> tags
+│   └── templates/             # Article and project markup and their <head> tags
 ├── .github/workflows/
 │   └── deploy.yml             # Build and deploy on push to master
 └── index.html                 # Homepage
 ```
+
+## 🗂 Adding a project
+
+Create `content/projects/<slug>.md`; the page is published at `/portfolio/<slug>/`. Put its images in `assets/images/projects/<slug>/`. All fields are required:
+
+| Field       | Meaning                                                        |
+| ----------- | -------------------------------------------------------------- |
+| `title`     | Project name                                                   |
+| `tagline`   | One line, shown on the card and under the title                |
+| `category`  | Filter it belongs to, from `PROJECT_CATEGORIES` in `build.mjs` |
+| `type`      | Kind of product, e.g. `Web app, AI SaaS`                       |
+| `order`     | Position in the gallery, starting at 1                         |
+| `cover`     | Card, page and social image                                    |
+| `coverAlt`  | Alt text for the cover on the project page                     |
+| `live`      | URL of the live site                                           |
+| `caseStudy` | URL of the Axentra case study                                  |
+
+The body follows the same rules as a post. Its first paragraph is the search description.
 
 ## 📝 Writing a post
 
@@ -253,11 +270,7 @@ Then open `http://localhost:8000`. Opening `index.html` directly shows an empty 
    - Update work experience
    - Modify skill percentages
 
-4. **Portfolio Projects** (`index.html` lines 572-844)
-
-   - Add new projects to the project list
-   - Update project images in `assets/images/`
-   - Modify project categories
+4. **Portfolio Projects**: see [Adding a project](#-adding-a-project)
 
 5. **Blog Posts**: see [Writing a post](#-writing-a-post)
 
